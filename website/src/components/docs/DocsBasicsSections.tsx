@@ -44,21 +44,21 @@ export function DocsBasicsSections() {
     <>
       {/* 1. Installation */}
       <section id="install" className="scroll-mt-24 space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-[#181818]">
+        <h2 className="text-xl font-extrabold tracking-tight text-brand-text">
           1. Installation
         </h2>
-        <p className="text-sm font-medium leading-relaxed text-[#8E8E93]">
+        <p className="text-sm font-medium leading-relaxed text-brand-muted">
           Install{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             reanimated-icons
           </code>{" "}
           and import{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             reanimated-icons/styles.css
           </code>{" "}
           once in your root layout or entry file.
         </p>
-        <div className="space-y-3 rounded-[22px] bg-[#F8F8F8] p-3.5">
+        <div className="space-y-3 rounded-[22px] bg-brand-bg p-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-1 rounded-full bg-white p-1">
               {PKG_MANAGERS.map((m) => (
@@ -69,8 +69,8 @@ export function DocsBasicsSections() {
                   className={cn(
                     "cursor-pointer rounded-full px-3 py-1 text-[11px] font-bold transition-colors",
                     pkg === m.id
-                      ? "bg-[#F8F8F8] text-[#181818]"
-                      : "text-[#8E8E93] hover:text-[#181818]"
+                      ? "bg-brand-bg text-brand-text"
+                      : "text-brand-muted hover:text-brand-text"
                   )}
                 >
                   {m.label}
@@ -87,7 +87,7 @@ export function DocsBasicsSections() {
             />
           </div>
 
-          <pre className="overflow-x-auto rounded-[16px] bg-[#181818] px-4 py-3 font-mono text-[13px] font-medium text-white">
+          <pre className="overflow-x-auto rounded-[16px] bg-brand-text px-4 py-3 font-mono text-[13px] font-medium text-white">
             <HighlightedCode code={activePkg.cmd} language="bash" />
           </pre>
         </div>
@@ -96,30 +96,30 @@ export function DocsBasicsSections() {
 
       {/* 2. Basic Usage */}
       <section id="basic" className="scroll-mt-24 space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-[#181818]">
+        <h2 className="text-xl font-extrabold tracking-tight text-brand-text">
           2. Basic Usage
         </h2>
-        <p className="text-sm font-medium leading-relaxed text-[#8E8E93]">
+        <p className="text-sm font-medium leading-relaxed text-brand-muted">
           Import any icon component from{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             reanimated-icons
           </code>{" "}
           and toggle its{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             active
           </code>{" "}
           prop. When{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             false
           </code>
           , it renders the outline state; when{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             true
           </code>
           , it animates into the filled state.
         </p>
 
-        <div className="flex items-center justify-around rounded-[22px] bg-[#F8F8F8] p-4">
+        <div className="flex items-center justify-around rounded-[22px] bg-brand-bg p-4">
           {(
             [
               { id: "home", icon: "Essential11", label: "Home" },
@@ -142,7 +142,7 @@ export function DocsBasicsSections() {
               <span
                 className={cn(
                   "text-[11px] font-bold",
-                  navTab === item.id ? "text-[#181818]" : "text-[#8E8E93]"
+                  navTab === item.id ? "text-brand-text" : "text-brand-muted"
                 )}
               >
                 {item.label}
@@ -156,27 +156,27 @@ export function DocsBasicsSections() {
 
       {/* 3. Colors & CSS Variables */}
       <section id="colors" className="scroll-mt-24 space-y-4">
-        <h2 className="text-xl font-extrabold tracking-tight text-[#181818]">
+        <h2 className="text-xl font-extrabold tracking-tight text-brand-text">
           3. Colors &amp; CSS Variables
         </h2>
-        <p className="text-sm font-medium leading-relaxed text-[#8E8E93]">
+        <p className="text-sm font-medium leading-relaxed text-brand-muted">
           Pass custom colors to animate from an initial color (
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             fromColor
           </code>
           ) to a destination color (
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             toColor
           </code>
           ). Both props accept hex codes, RGB values, or your app&apos;s CSS
           variables like{" "}
-          <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+          <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
             var(--primary)
           </code>
           .
         </p>
 
-        <div className="space-y-3 rounded-[22px] bg-[#F8F8F8] p-4">
+        <div className="space-y-3 rounded-[22px] bg-brand-bg p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
@@ -193,12 +193,12 @@ export function DocsBasicsSections() {
                 />
               </button>
               <div>
-                <p className="text-xs font-bold text-[#181818]">
+                <p className="text-xs font-bold text-brand-text">
                   {colorDemoActive
                     ? `Active (${demoToColor})`
                     : `Idle (${demoFromColor})`}
                 </p>
-                <p className="text-[11px] font-medium text-[#8E8E93]">
+                <p className="text-[11px] font-medium text-brand-muted">
                   Click the icon or button to animate between colors
                 </p>
               </div>
@@ -218,7 +218,7 @@ export function DocsBasicsSections() {
 
           <div className="flex flex-wrap items-center gap-5 border-t border-black/5 pt-3">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#8E8E93]">
+              <span className="text-[11px] font-bold text-brand-muted">
                 fromColor
               </span>
               {DEMO_SWATCHES.map((hex) => (
@@ -230,7 +230,7 @@ export function DocsBasicsSections() {
                   className={cn(
                     "h-5 w-5 cursor-pointer rounded-full border-2 transition-transform hover:scale-110",
                     demoFromColor === hex
-                      ? "scale-110 border-[#181818]"
+                      ? "scale-110 border-brand-text"
                       : "border-transparent"
                   )}
                   style={{ backgroundColor: hex }}
@@ -239,7 +239,7 @@ export function DocsBasicsSections() {
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-bold text-[#8E8E93]">
+              <span className="text-[11px] font-bold text-brand-muted">
                 toColor
               </span>
               {DEMO_SWATCHES.map((hex) => (
@@ -251,7 +251,7 @@ export function DocsBasicsSections() {
                   className={cn(
                     "h-5 w-5 cursor-pointer rounded-full border-2 transition-transform hover:scale-110",
                     demoToColor === hex
-                      ? "scale-110 border-[#181818]"
+                      ? "scale-110 border-brand-text"
                       : "border-transparent"
                   )}
                   style={{ backgroundColor: hex }}

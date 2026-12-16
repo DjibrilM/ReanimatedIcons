@@ -79,7 +79,7 @@ export function AnimatedIcon({
   variant = "animated",
   size = 24,
   color = "var(--accent)",
-  inactiveColor = "#8E8E93",
+  inactiveColor = "var(--brand-muted)",
   className,
 }: AnimatedIconProps) {
   const uid = useId().replace(/:/g, "");

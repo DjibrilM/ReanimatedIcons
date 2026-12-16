@@ -111,10 +111,10 @@ export function PairsView() {
       {/* Header + Controls Bento Frame */}
       <section className="space-y-4 rounded-[34px] bg-white p-4 sm:p-5">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
             Two-State Transitions
           </p>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-brand-text">
             Interactive Icon Pairs ({ICON_PAIRS.length})
           </h1>
         </div>
@@ -127,7 +127,7 @@ export function PairsView() {
                 name="Essential16"
                 variant="outline"
                 size={17}
-                color="#8E8E93"
+                color="var(--brand-muted)"
               />
             </span>
             <input
@@ -135,19 +135,19 @@ export function PairsView() {
               value={search}
               onChange={(e) => dispatch({ search: e.target.value })}
               placeholder="Search pairs (e.g. Lock, Eye, Happy, Play, Mic, Theme)..."
-              className="h-11 w-full rounded-full bg-[#F8F8F8] pl-11 pr-4 text-[13px] font-medium text-[#181818] outline-none placeholder:text-[#8E8E93] focus:bg-[#F2F2F2]"
+              className="h-11 w-full rounded-full bg-brand-bg pl-11 pr-4 text-[13px] font-medium text-brand-text outline-none placeholder:text-brand-muted focus:bg-brand-hover-subtle"
             />
           </div>
 
-          <div className="inline-flex h-11 shrink-0 items-center rounded-full bg-[#F8F8F8] p-1">
+          <div className="inline-flex h-11 shrink-0 items-center rounded-full bg-brand-bg p-1">
             <button
               type="button"
               onClick={() => dispatch({ iconStyle: "solid" })}
               className={cn(
                 "h-9 cursor-pointer rounded-full px-4 text-xs font-bold transition-colors",
                 iconStyle === "solid"
-                  ? "bg-white text-[#181818]"
-                  : "text-[#8E8E93] hover:text-[#181818]"
+                  ? "bg-white text-brand-text"
+                  : "text-brand-muted hover:text-brand-text"
               )}
             >
               Fill
@@ -158,8 +158,8 @@ export function PairsView() {
               className={cn(
                 "h-9 cursor-pointer rounded-full px-4 text-xs font-bold transition-colors",
                 iconStyle === "outline"
-                  ? "bg-white text-[#181818]"
-                  : "text-[#8E8E93] hover:text-[#181818]"
+                  ? "bg-white text-brand-text"
+                  : "text-brand-muted hover:text-brand-text"
               )}
             >
               Outline
@@ -194,19 +194,19 @@ export function PairsView() {
       {/* Pairs Grid Bento Frame */}
       <section className="rounded-[34px] bg-white p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 pb-3 pt-2">
-          <p className="text-xs font-bold text-[#8E8E93]">
-            Showing <span className="text-[#181818]">{filtered.length}</span> of{" "}
-            <span className="text-[#181818]">{ICON_PAIRS.length}</span> pairs ·
+          <p className="text-xs font-bold text-brand-muted">
+            Showing <span className="text-brand-text">{filtered.length}</span> of{" "}
+            <span className="text-brand-text">{ICON_PAIRS.length}</span> pairs ·
             Click any card to toggle state
           </p>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="rounded-[24px] bg-[#F8F8F8] py-16 text-center">
-            <p className="text-sm font-bold text-[#181818]">
+          <div className="rounded-[24px] bg-brand-bg py-16 text-center">
+            <p className="text-sm font-bold text-brand-text">
               No pairs match &ldquo;{search}&rdquo;
             </p>
-            <p className="mt-1 text-xs font-medium text-[#8E8E93]">
+            <p className="mt-1 text-xs font-medium text-brand-muted">
               Try searching for Lock, Visibility, Happy, Play, or Notifications.
             </p>
           </div>
@@ -225,10 +225,10 @@ export function PairsView() {
                   type="button"
                   onClick={() => toggleSingle(pair.id)}
                   aria-pressed={toggled}
-                  className="group flex cursor-pointer flex-col items-center justify-between gap-4 rounded-[24px] bg-[#F8F8F8] p-4 text-center transition-colors hover:bg-[#F2F2F2] active:scale-[0.99]"
+                  className="group flex cursor-pointer flex-col items-center justify-between gap-4 rounded-[24px] bg-brand-bg p-4 text-center transition-colors hover:bg-brand-hover-subtle active:scale-[0.99]"
                 >
                   <div className="flex w-full items-center justify-between">
-                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#8E8E93]">
+                    <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-brand-muted">
                       {activeAnim}
                     </span>
                     <div className="flex items-center gap-1.5">
@@ -247,7 +247,7 @@ export function PairsView() {
                             openPairInspector(pair);
                           }
                         }}
-                        className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#8E8E93] transition-colors hover:text-[#181818]"
+                        className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-brand-muted transition-colors hover:text-brand-text"
                       >
                         <AnimatedIcon
                           name="Essential43"
@@ -259,7 +259,7 @@ export function PairsView() {
                       <span
                         className="h-2 w-2 rounded-full transition-colors duration-300"
                         style={{
-                          backgroundColor: toggled ? accentColor : "#D1D1D6",
+                          backgroundColor: toggled ? accentColor : "var(--brand-border-subtle)",
                         }}
                       />
                     </div>
@@ -276,7 +276,7 @@ export function PairsView() {
                   </div>
 
                   <div className="w-full space-y-2">
-                    <p className="truncate text-[13px] font-bold text-[#181818]">
+                    <p className="truncate text-[13px] font-bold text-brand-text">
                       {pair.name}
                     </p>
 
@@ -284,7 +284,7 @@ export function PairsView() {
                       <span
                         className={cn(
                           "truncate rounded-full px-2 py-1 transition-colors duration-200",
-                          !toggled ? "text-white" : "text-[#8E8E93]"
+                          !toggled ? "text-white" : "text-brand-muted"
                         )}
                         style={
                           !toggled ? { backgroundColor: accentColor } : undefined
@@ -295,7 +295,7 @@ export function PairsView() {
                       <span
                         className={cn(
                           "truncate rounded-full px-2 py-1 transition-colors duration-200",
-                          toggled ? "text-white" : "text-[#8E8E93]"
+                          toggled ? "text-white" : "text-brand-muted"
                         )}
                         style={
                           toggled ? { backgroundColor: accentColor } : undefined

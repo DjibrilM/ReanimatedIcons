@@ -87,13 +87,13 @@ export function CopyButton({
 
   const baseBg =
     variant === "gray"
-      ? "bg-[#F8F8F8] text-[#181818] hover:bg-[#EFEFEF]"
+      ? "bg-brand-bg text-brand-text hover:bg-brand-hover"
       : variant === "light"
-      ? "bg-white text-[#181818] hover:bg-[#EFEFEF]"
+      ? "bg-white text-brand-text hover:bg-brand-hover"
       : "text-white hover:opacity-90";
 
   const bgStyle: React.CSSProperties | undefined = copied
-    ? { backgroundColor: "#10B981", color: "#FFFFFF" }
+    ? { backgroundColor: "var(--brand-success)", color: "#FFFFFF" }
     : variant === "accent"
     ? { backgroundColor: accentColor }
     : variant === "dark"
@@ -154,7 +154,7 @@ export function CopyButton({
             active
             animation="check-draw"
             size={iconSize}
-            color="#FFFFFF"
+            color="var(--brand-card)"
           />
         ) : (
           <AnimatedIcon
@@ -165,7 +165,7 @@ export function CopyButton({
             animation="doc-flip"
             size={iconSize}
             color={isFilledBg ? "#FFFFFF" : "#181818"}
-            inactiveColor="#181818"
+            inactiveColor="var(--brand-text)"
           />
         )}
       </span>

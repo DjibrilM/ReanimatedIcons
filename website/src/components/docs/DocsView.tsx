@@ -56,7 +56,7 @@ export function DocsView() {
           aria-label="Documentation sections"
           className="space-y-1 rounded-[28px] bg-white p-2.5"
         >
-          <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="px-3 pb-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider text-brand-muted">
             On This Page
           </p>
           {DOC_SECTIONS.map((s) => {
@@ -69,8 +69,8 @@ export function DocsView() {
                 className={cn(
                   "flex items-center gap-2.5 rounded-[18px] px-3 py-2 text-xs font-bold transition-colors",
                   isActive
-                    ? "bg-[#F8F8F8] text-[#181818]"
-                    : "text-[#8E8E93] hover:bg-[#F8F8F8]/70 hover:text-[#181818]"
+                    ? "bg-brand-bg text-brand-text"
+                    : "text-brand-muted hover:bg-brand-bg/70 hover:text-brand-text"
                 )}
               >
                 <AnimatedIcon
@@ -91,25 +91,25 @@ export function DocsView() {
       <article className="min-w-0 rounded-[34px] bg-white p-6 sm:p-10">
         <div className="mx-auto max-w-3xl space-y-12">
           <header className="space-y-4">
-            <h1 className="text-3xl font-extrabold tracking-tight text-[#181818] sm:text-4xl">
+            <h1 className="text-3xl font-extrabold tracking-tight text-brand-text sm:text-4xl">
               Getting Started with reanimated-icons
             </h1>
-            <p className="text-sm font-medium leading-relaxed text-[#8E8E93] sm:text-base">
+            <p className="text-sm font-medium leading-relaxed text-brand-muted sm:text-base">
               Every icon is a self-contained React component with its own SVG
               paths, CSS keyframes, and{" "}
-              <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+              <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
                 forwardRef
               </code>{" "}
               controls. Import only what you use, load the stylesheet once, and
               animate via props or refs.
             </p>
-            <p className="text-xs font-semibold text-[#8E8E93]">
+            <p className="text-xs font-semibold text-brand-muted">
               Website:{" "}
               <a
                 href="https://reanimated-icons.jibrilm.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#181818] underline decoration-black/20 underline-offset-4 hover:decoration-black"
+                className="text-brand-text underline decoration-black/20 underline-offset-4 hover:decoration-black"
               >
                 https://reanimated-icons.jibrilm.com/
               </a>
@@ -122,7 +122,7 @@ export function DocsView() {
                   key={s.id}
                   href={`#${s.id}`}
                   onClick={(e) => scrollToSection(e, s.id)}
-                  className="rounded-full bg-[#F8F8F8] px-3.5 py-1.5 text-xs font-bold text-[#181818]"
+                  className="rounded-full bg-brand-bg px-3.5 py-1.5 text-xs font-bold text-brand-text"
                 >
                   {s.label}
                 </a>

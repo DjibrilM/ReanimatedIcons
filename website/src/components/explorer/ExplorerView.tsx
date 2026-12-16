@@ -118,10 +118,10 @@ export function ExplorerView() {
       {/* Header + Controls Bento Frame */}
       <section className="space-y-4 rounded-[34px] bg-white p-4 sm:p-5">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
             Icon Explorer
           </p>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
+          <h1 className="text-2xl font-extrabold tracking-tight text-brand-text">
             Browse &amp; Customize All {ICON_CATALOG.length} Icons
           </h1>
         </div>
@@ -134,7 +134,7 @@ export function ExplorerView() {
                 name="Essential16"
                 variant="outline"
                 size={17}
-                color="#8E8E93"
+                color="var(--brand-muted)"
               />
             </span>
             <input
@@ -144,7 +144,7 @@ export function ExplorerView() {
                 dispatch({ search: e.target.value, page: 1 })
               }
               placeholder="Search icons (e.g. Home, Bell, Money, Security)..."
-              className="h-11 w-full rounded-full bg-[#F8F8F8] pl-11 pr-4 text-[13px] font-medium text-[#181818] outline-none placeholder:text-[#8E8E93] focus:bg-[#F2F2F2]"
+              className="h-11 w-full rounded-full bg-brand-bg pl-11 pr-4 text-[13px] font-medium text-brand-text outline-none placeholder:text-brand-muted focus:bg-brand-hover-subtle"
             />
           </div>
 
@@ -177,10 +177,10 @@ export function ExplorerView() {
       {/* Results Grid Bento Frame */}
       <section className="rounded-[34px] bg-white p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 pb-3 pt-2">
-          <p className="text-xs font-bold text-[#8E8E93]">
+          <p className="text-xs font-bold text-brand-muted">
             Showing{" "}
-            <span className="text-[#181818]">{pageItems.length}</span> of{" "}
-            <span className="text-[#181818]">{filtered.length}</span> icons ·
+            <span className="text-brand-text">{pageItems.length}</span> of{" "}
+            <span className="text-brand-text">{filtered.length}</span> icons ·
             Hover to animate, click to inspect &amp; copy
           </p>
 
@@ -193,18 +193,18 @@ export function ExplorerView() {
               }
               dispatch({ allActive: !allActive, globalReplay: globalReplay + 1 });
             }}
-            className="cursor-pointer rounded-full bg-[#F8F8F8] px-3 py-1 text-[11px] font-bold text-[#181818] hover:bg-[#EFEFEF]"
+            className="cursor-pointer rounded-full bg-brand-bg px-3 py-1 text-[11px] font-bold text-brand-text hover:bg-brand-hover"
           >
             {allActive ? "Switch Grid to Outline" : "Animate Grid to Fill"}
           </button>
         </div>
 
         {pageItems.length === 0 ? (
-          <div className="rounded-[24px] bg-[#F8F8F8] py-16 text-center">
-            <p className="text-sm font-bold text-[#181818]">
+          <div className="rounded-[24px] bg-brand-bg py-16 text-center">
+            <p className="text-sm font-bold text-brand-text">
               No icons match &ldquo;{search}&rdquo;
             </p>
-            <p className="mt-1 text-xs font-medium text-[#8E8E93]">
+            <p className="mt-1 text-xs font-medium text-brand-muted">
               Try searching by category like Essential, Messages, Money, or Users.
             </p>
           </div>
@@ -226,7 +226,7 @@ export function ExplorerView() {
                     })
                   }
                   onClick={() => openInspector(icon)}
-                  className="group flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-[22px] bg-[#F8F8F8] p-4 text-center transition-colors hover:bg-[#F0F0F0]"
+                  className="group flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-[22px] bg-brand-bg p-4 text-center transition-colors hover:bg-brand-hover-subtle"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white">
                     <AnimatedIcon
@@ -239,10 +239,10 @@ export function ExplorerView() {
                     />
                   </div>
                   <div className="w-full min-w-0">
-                    <p className="truncate text-xs font-bold text-[#181818]">
+                    <p className="truncate text-xs font-bold text-brand-text">
                       {icon.name}
                     </p>
-                    <p className="mt-0.5 truncate text-[10px] font-medium text-[#8E8E93]">
+                    <p className="mt-0.5 truncate text-[10px] font-medium text-brand-muted">
                       {icon.name !== icon.codeName
                         ? `${icon.codeName} · ${icon.defaultAnimation}`
                         : icon.defaultAnimation}
@@ -257,7 +257,7 @@ export function ExplorerView() {
         {/* Pagination */}
         {totalPages > 1 && (
           <div className="mt-3 flex items-center justify-between px-3 pb-1.5 pt-2">
-            <span className="text-xs font-bold text-[#8E8E93]">
+            <span className="text-xs font-bold text-brand-muted">
               Page {safePage} of {totalPages}
             </span>
             <div className="flex items-center gap-2">
@@ -265,7 +265,7 @@ export function ExplorerView() {
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => dispatch({ page: Math.max(1, safePage - 1) })}
-                className="h-9 cursor-pointer rounded-full bg-[#F8F8F8] px-4 text-xs font-bold text-[#181818] disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-9 cursor-pointer rounded-full bg-brand-bg px-4 text-xs font-bold text-brand-text disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Prev
               </button>
@@ -275,7 +275,7 @@ export function ExplorerView() {
                 onClick={() =>
                   dispatch({ page: Math.min(totalPages, safePage + 1) })
                 }
-                className="h-9 cursor-pointer rounded-full bg-[#F8F8F8] px-4 text-xs font-bold text-[#181818] disabled:cursor-not-allowed disabled:opacity-40"
+                className="h-9 cursor-pointer rounded-full bg-brand-bg px-4 text-xs font-bold text-brand-text disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
               </button>

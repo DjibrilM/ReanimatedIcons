@@ -14,9 +14,9 @@ export function DocsCodeBlock({
   language?: "tsx" | "bash";
 }) {
   return (
-    <div className="rounded-[22px] bg-[#181818] p-4 sm:p-5">
+    <div className="rounded-[22px] bg-brand-text p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <span className="font-mono text-[11px] font-medium text-[#8E8E93]">
+        <span className="font-mono text-[11px] font-medium text-brand-muted">
           {filename}
         </span>
         <CopyButton

@@ -14,10 +14,10 @@ export function HomeHero() {
     <section className="rounded-[34px] bg-white p-6 sm:p-8">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl space-y-3">
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#181818] sm:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-brand-text sm:text-5xl">
             Animated SVG icons built for tactile interfaces.
           </h1>
-          <p className="text-sm font-medium leading-relaxed text-[#8E8E93] sm:text-base">
+          <p className="text-sm font-medium leading-relaxed text-brand-muted sm:text-base">
             Every icon ships as a matched Outline and Fill pair with
             context-aware micro-animations — from bottom-to-top sloshing water
             fills to hinged doors, snapping envelopes, and expanding sparkles.
@@ -36,7 +36,7 @@ export function HomeHero() {
               active
               animation="inner-right"
               size={16}
-              color="#FFFFFF"
+              color="var(--brand-card)"
             />
           </Link>
           <div className="md:hidden">

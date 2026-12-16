@@ -93,10 +93,10 @@ export function MorphingNavPreview() {
       {/* Control Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-3.5 pb-3 pt-2">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
             Interactive Preview
           </p>
-          <h2 className="text-lg font-bold tracking-tight text-[#181818]">
+          <h2 className="text-lg font-bold tracking-tight text-brand-text">
             <span className="md:hidden">Mobile Bottom Nav</span>
             <span className="hidden md:inline">
               Desktop Sidebar ↔ Mobile Bottom Nav
@@ -105,7 +105,7 @@ export function MorphingNavPreview() {
         </div>
 
         <div className="hidden flex-wrap items-center gap-2.5 md:flex">
-          <div className="relative inline-flex items-center rounded-full bg-[#F8F8F8] p-1">
+          <div className="relative inline-flex items-center rounded-full bg-brand-bg p-1">
             <span
               aria-hidden
               className="pointer-events-none absolute bottom-1 top-1 w-[calc(50%-4px)] rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -119,8 +119,8 @@ export function MorphingNavPreview() {
               className={cn(
                 "relative z-10 flex h-8 w-28 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-colors",
                 !isTargetMobile
-                  ? "text-[#181818]"
-                  : "text-[#8E8E93] hover:text-[#181818]"
+                  ? "text-brand-text"
+                  : "text-brand-muted hover:text-brand-text"
               )}
             >
               <AnimatedIcon
@@ -137,8 +137,8 @@ export function MorphingNavPreview() {
               className={cn(
                 "relative z-10 flex h-8 w-28 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-colors",
                 isTargetMobile
-                  ? "text-[#181818]"
-                  : "text-[#8E8E93] hover:text-[#181818]"
+                  ? "text-brand-text"
+                  : "text-brand-muted hover:text-brand-text"
               )}
             >
               <AnimatedIcon name="Phone" active={isTargetMobile} size={15} />
@@ -149,7 +149,7 @@ export function MorphingNavPreview() {
       </div>
 
       {/* Stage Area */}
-      <div className="flex min-h-[710px] items-center justify-center overflow-hidden rounded-[26px] bg-[#F8F8F8] p-4 sm:p-6">
+      <div className="flex min-h-[710px] items-center justify-center overflow-hidden rounded-[26px] bg-brand-bg p-4 sm:p-6">
         <div
           className={cn(
             "relative overflow-hidden bg-[#E9E9EC] transition-[width,height,border-radius,padding] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
@@ -160,7 +160,7 @@ export function MorphingNavPreview() {
         >
           <div
             className={cn(
-              "relative h-full w-full overflow-hidden bg-[#F8F8F8] transition-[border-radius] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "relative h-full w-full overflow-hidden bg-brand-bg transition-[border-radius] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
               isMobile ? "rounded-[40px]" : "rounded-[26px]"
             )}
           >
@@ -171,7 +171,7 @@ export function MorphingNavPreview() {
                 isMobile ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
               )}
             >
-              <span className="text-xs font-bold text-[#181818]">9:41</span>
+              <span className="text-xs font-bold text-brand-text">9:41</span>
               <div className="h-5 w-20 rounded-full bg-[#E2E2E6]" />
               <div className="flex items-center gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#8E8E93]" />
@@ -198,10 +198,10 @@ export function MorphingNavPreview() {
                     >
                       {activeItem.animation}
                     </span>
-                    <h3 className="mt-2 truncate text-2xl font-extrabold tracking-tight text-[#181818]">
+                    <h3 className="mt-2 truncate text-2xl font-extrabold tracking-tight text-brand-text">
                       {activeItem.label}
                     </h3>
-                    <p className="mt-1 line-clamp-2 text-sm font-medium text-[#8E8E93]">
+                    <p className="mt-1 line-clamp-2 text-sm font-medium text-brand-muted">
                       {activeItem.subtitle}
                     </p>
                   </div>
@@ -210,7 +210,7 @@ export function MorphingNavPreview() {
                     type="button"
                     onClick={() => dispatch({ replayCount: replayCount + 1 })}
                     title="Replay animation"
-                    className="flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-[22px] bg-[#F8F8F8] transition-transform hover:scale-105 active:scale-95"
+                    className="flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-[22px] bg-brand-bg transition-transform hover:scale-105 active:scale-95"
                   >
                     <AnimatedIcon
                       name={activeItem.icon}
@@ -228,16 +228,16 @@ export function MorphingNavPreview() {
                     isMobile ? "grid-cols-1" : "grid-cols-2"
                   )}
                 >
-                  <div className="rounded-[20px] bg-[#F8F8F8] p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+                  <div className="rounded-[20px] bg-brand-bg p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
                       {activeItem.metricA.label}
                     </p>
-                    <p className="mt-1 text-3xl font-extrabold text-[#181818]">
+                    <p className="mt-1 text-3xl font-extrabold text-brand-text">
                       {activeItem.metricA.value}
                     </p>
                   </div>
-                  <div className="rounded-[20px] bg-[#F8F8F8] p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+                  <div className="rounded-[20px] bg-brand-bg p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
                       {activeItem.metricB.label}
                     </p>
                     <p
@@ -251,7 +251,7 @@ export function MorphingNavPreview() {
               </div>
 
               {/* Hint / Replay Bar */}
-              <div className="flex items-center justify-between rounded-[20px] bg-white px-4 py-3 text-xs font-medium text-[#8E8E93]">
+              <div className="flex items-center justify-between rounded-[20px] bg-white px-4 py-3 text-xs font-medium text-brand-muted">
                 <span className="truncate">
                   {isMobile
                     ? "Tap bottom nav icons to animate"
@@ -260,7 +260,7 @@ export function MorphingNavPreview() {
                 <button
                   type="button"
                   onClick={() => dispatch({ replayCount: replayCount + 1 })}
-                  className="shrink-0 cursor-pointer rounded-full bg-[#F8F8F8] px-3.5 py-1.5 text-xs font-bold text-[#181818] hover:bg-[#EFEFEF]"
+                  className="shrink-0 cursor-pointer rounded-full bg-brand-bg px-3.5 py-1.5 text-xs font-bold text-brand-text hover:bg-brand-hover"
                 >
                   Replay
                 </button>

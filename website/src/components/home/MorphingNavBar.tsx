@@ -50,7 +50,7 @@ export function MorphingNavBar({
             className="h-2.5 w-2.5 rounded-full transition-colors"
             style={{ backgroundColor: accentColor }}
           />
-          <span className="text-sm font-extrabold tracking-tight text-[#181818]">
+          <span className="text-sm font-extrabold tracking-tight text-brand-text">
             Animated UI
           </span>
         </div>
@@ -67,7 +67,7 @@ export function MorphingNavBar({
         <div
           aria-hidden
           className={cn(
-            "pointer-events-none absolute left-0 top-0 bg-[#F8F8F8] transition-all ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "pointer-events-none absolute left-0 top-0 bg-brand-bg transition-all ease-[cubic-bezier(0.22,1,0.36,1)]",
             phase === "exiting" ? "duration-150" : "duration-250",
             isMobile ? "bottom-0 w-1/5 rounded-[20px]" : "right-0 h-11 rounded-[18px]",
             itemsHidden ? "scale-90 opacity-0" : "scale-100 opacity-100"
@@ -106,8 +106,8 @@ export function MorphingNavBar({
                   ? "pointer-events-none translate-y-2 scale-75 opacity-0"
                   : "translate-y-0 scale-100 opacity-100",
                 active
-                  ? "font-bold text-[#181818]"
-                  : "font-medium text-[#8E8E93] hover:text-[#181818]"
+                  ? "font-bold text-brand-text"
+                  : "font-medium text-brand-muted hover:text-brand-text"
               )}
             >
               <AnimatedIcon

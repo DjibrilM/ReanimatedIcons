@@ -66,9 +66,9 @@ export function ScrollableCategoryBar({
           disabled={!canScrollLeft}
           aria-label="Scroll categories left"
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8F8F8] transition-all",
+            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-bg transition-all",
             canScrollLeft
-              ? "cursor-pointer text-[#181818] hover:bg-[#EFEFEF] active:scale-95"
+              ? "cursor-pointer text-brand-text hover:bg-brand-hover active:scale-95"
               : "cursor-not-allowed opacity-35"
           )}
         >
@@ -76,7 +76,7 @@ export function ScrollableCategoryBar({
             name="Arrows27"
             variant="outline"
             size={14}
-            color="#181818"
+            color="var(--brand-text)"
           />
         </button>
       )}
@@ -98,7 +98,7 @@ export function ScrollableCategoryBar({
                   "shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors",
                   selected
                     ? "text-white"
-                    : "bg-[#F8F8F8] text-[#8E8E93] hover:text-[#181818]"
+                    : "bg-brand-bg text-brand-muted hover:text-brand-text"
                 )}
                 style={selected ? { backgroundColor: accentColor } : undefined}
               >
@@ -131,9 +131,9 @@ export function ScrollableCategoryBar({
           disabled={!canScrollRight}
           aria-label="Scroll categories right"
           className={cn(
-            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F8F8F8] transition-all",
+            "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-bg transition-all",
             canScrollRight
-              ? "cursor-pointer text-[#181818] hover:bg-[#EFEFEF] active:scale-95"
+              ? "cursor-pointer text-brand-text hover:bg-brand-hover active:scale-95"
               : "cursor-not-allowed opacity-35"
           )}
         >
@@ -141,7 +141,7 @@ export function ScrollableCategoryBar({
             name="Arrows28"
             variant="outline"
             size={14}
-            color="#181818"
+            color="var(--brand-text)"
           />
         </button>
       )}

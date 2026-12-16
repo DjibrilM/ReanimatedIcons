@@ -69,7 +69,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={figtree.variable}>
-      <body className="min-h-screen bg-[#F8F8F8] text-[#181818] antialiased">
+      <body className="min-h-screen bg-brand-bg text-brand-text antialiased">
         <ColorProvider>
           <TopNav />
           <main className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6">

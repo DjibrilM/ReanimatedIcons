@@ -43,10 +43,10 @@ export function HomeStatsStrip() {
         {STATS.map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col justify-between rounded-[24px] bg-[#F8F8F8] p-4"
+            className="flex flex-col justify-between rounded-[24px] bg-brand-bg p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
                 {stat.label}
               </span>
               <div className="flex h-9 w-9 items-center justify-center rounded-[14px] bg-white">
@@ -59,10 +59,10 @@ export function HomeStatsStrip() {
               </div>
             </div>
             <div className="mt-3">
-              <p className="text-2xl font-extrabold tracking-tight text-[#181818]">
+              <p className="text-2xl font-extrabold tracking-tight text-brand-text">
                 {stat.value}
               </p>
-              <p className="mt-0.5 text-xs font-medium text-[#8E8E93]">
+              <p className="mt-0.5 text-xs font-medium text-brand-muted">
                 {stat.sub}
               </p>
             </div>

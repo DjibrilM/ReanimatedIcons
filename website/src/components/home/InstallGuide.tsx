@@ -40,13 +40,13 @@ export function NavTab({ active }: { active: boolean }) {
       {/* Left: Installation Steps */}
       <div className="flex min-w-0 flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-5">
         <div className="px-3.5 pb-3 pt-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
             Quick Start
           </p>
-          <h2 className="text-lg font-bold tracking-tight text-[#181818]">
+          <h2 className="text-lg font-bold tracking-tight text-brand-text">
             Install in seconds
           </h2>
-          <p className="mt-1 text-xs font-medium text-[#8E8E93]">
+          <p className="mt-1 text-xs font-medium text-brand-muted">
             Zero runtime dependencies. Pure GPU-composited SVG choreography with
             matching solid, outline, and linear pairs.
           </p>
@@ -54,7 +54,7 @@ export function NavTab({ active }: { active: boolean }) {
 
         <div className="space-y-2.5">
           {/* Package Manager Switcher + Command Tile */}
-          <div className="rounded-[24px] bg-[#F8F8F8] p-3.5">
+          <div className="rounded-[24px] bg-brand-bg p-3.5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1 rounded-full bg-white p-1">
                 {PKG_MANAGERS.map((m) => (
@@ -65,8 +65,8 @@ export function NavTab({ active }: { active: boolean }) {
                     className={cn(
                       "cursor-pointer rounded-full px-3 py-1 text-[11px] font-bold transition-colors",
                       pkg === m.id
-                        ? "bg-[#F8F8F8] text-[#181818]"
-                        : "text-[#8E8E93] hover:text-[#181818]"
+                        ? "bg-brand-bg text-brand-text"
+                        : "text-brand-muted hover:text-brand-text"
                     )}
                   >
                     {m.label}
@@ -83,7 +83,7 @@ export function NavTab({ active }: { active: boolean }) {
               />
             </div>
 
-            <pre className="overflow-x-auto rounded-[16px] bg-[#181818] px-4 py-3 font-mono text-[13px] font-medium text-white">
+            <pre className="overflow-x-auto rounded-[16px] bg-brand-text px-4 py-3 font-mono text-[13px] font-medium text-white">
               <HighlightedCode code={activePkg.cmd} language="bash" />
             </pre>
           </div>
@@ -95,17 +95,17 @@ export function NavTab({ active }: { active: boolean }) {
               { n: "02", title: "Import CSS", desc: "Load keyframes" },
               { n: "03", title: "Animate", desc: "Pass active prop" },
             ].map((step) => (
-              <div key={step.n} className="rounded-[20px] bg-[#F8F8F8] p-3">
+              <div key={step.n} className="rounded-[20px] bg-brand-bg p-3">
                 <span
                   className="text-[10px] font-extrabold"
                   style={{ color: accentColor }}
                 >
                   {step.n}
                 </span>
-                <p className="mt-1 text-xs font-bold text-[#181818]">
+                <p className="mt-1 text-xs font-bold text-brand-text">
                   {step.title}
                 </p>
-                <p className="text-[11px] font-medium text-[#8E8E93]">
+                <p className="text-[11px] font-medium text-brand-muted">
                   {step.desc}
                 </p>
               </div>
@@ -118,10 +118,10 @@ export function NavTab({ active }: { active: boolean }) {
       <div className="flex min-w-0 flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-7">
         <div className="flex items-center justify-between gap-3 px-3.5 pb-3 pt-2">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
               Drop-In Component
             </p>
-            <h2 className="text-lg font-bold tracking-tight text-[#181818]">
+            <h2 className="text-lg font-bold tracking-tight text-brand-text">
               Live-Synced Code
             </h2>
           </div>
@@ -135,14 +135,14 @@ export function NavTab({ active }: { active: boolean }) {
           />
         </div>
 
-        <div className="min-w-0 flex-1 rounded-[24px] bg-[#181818] p-4 sm:p-5">
+        <div className="min-w-0 flex-1 rounded-[24px] bg-brand-text p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
             </div>
-            <span className="font-mono text-[11px] text-[#8E8E93]">
+            <span className="font-mono text-[11px] text-brand-muted">
               NavTab.tsx
             </span>
           </div>

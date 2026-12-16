@@ -16,7 +16,7 @@ export function ColorPicker({
   return (
     <div
       className={cn(
-        "inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl bg-[#F8F8F8] p-1.5 sm:rounded-full",
+        "inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl bg-brand-bg p-1.5 sm:rounded-full",
         className
       )}
     >
@@ -46,7 +46,7 @@ export function ColorPicker({
       {/* Custom Color Picker */}
       <label
         title="Pick custom color"
-        className="relative flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 text-xs font-bold text-[#181818] transition-colors hover:bg-[#EFEFEF]"
+        className="relative flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-white px-2.5 text-xs font-bold text-brand-text transition-colors hover:bg-brand-hover"
       >
         <span
           className="h-3.5 w-3.5 rounded-full"
