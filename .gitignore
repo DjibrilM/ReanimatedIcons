@@ -1,3 +1,6 @@
+# Separate standalone repo
+website/
+
 # Dependencies
 node_modules/
 .pnp
