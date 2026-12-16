@@ -4,6 +4,7 @@ import "reanimated-icons/styles.css";
 import "./globals.css";
 import { ColorProvider } from "@/components/ColorContext";
 import { TopNav } from "@/components/TopNav";
+import { Footer } from "@/components/Footer";
 
 const figtree = localFont({
   src: "./fonts/Figtree-VariableFont_wght.ttf",
@@ -80,9 +81,10 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#F8F8F8] text-[#181818] antialiased">
         <ColorProvider>
           <TopNav />
-          <main className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6">
+          <main className="mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-6">
             {children}
           </main>
+          <Footer />
         </ColorProvider>
       </body>
     </html>
