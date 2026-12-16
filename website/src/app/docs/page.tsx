@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { AnimatedPairIcon } from "@/components/AnimatedPairIcon";
+import { AnimatedPairIcon } from "reanimated-icons/pairs";
 import { useAccentColor } from "@/components/ColorContext";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
-import type { IconAnimationPreset } from "@/lib/animations";
-import { ICON_PAIRS } from "@/lib/icon-pairs";
+import type { IconAnimationPreset } from "@library/lib/animations";
+import { ICON_PAIRS } from "@library/lib/icon-pairs";
 import { cn } from "@/lib/cn";
 
 const DOC_SECTIONS: Array<{
@@ -303,6 +303,17 @@ export default function DocsPage() {
               </code>{" "}
               controls. Import only what you use, load the stylesheet once, and
               animate via props or refs.
+            </p>
+            <p className="text-xs font-semibold text-[#8E8E93]">
+              Website:{" "}
+              <a
+                href="https://reanimated-icons.jibrilm.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#181818] underline decoration-black/20 underline-offset-4 hover:decoration-black"
+              >
+                https://reanimated-icons.jibrilm.com/
+              </a>
             </p>
 
             {/* Mobile Section Pills */}

@@ -15,7 +15,12 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "reanimated-icons": ["../src/motions/index.ts"],
+      "reanimated-icons/motions": ["../src/motions/index.ts"],
+      "reanimated-icons/pairs": ["../src/pairs/index.ts"],
+      "reanimated-icons/styles.css": ["../dist/styles.css"],
+      "@library/*": ["../src/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

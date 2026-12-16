@@ -4,11 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { MorphingNavPreview } from "@/components/MorphingNavPreview";
 import { InstallGuide } from "@/components/InstallGuide";
+import { YoutubeLikeDemo } from "@/components/YoutubeLikeDemo";
 import { ColorPicker } from "@/components/ColorPicker";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { useAccentColor } from "@/components/ColorContext";
-import { ICON_CATALOG, ICON_CATEGORIES } from "@/lib/icon-catalog";
-import { ANIMATION_PRESETS, type IconAnimationPreset } from "@/lib/animations";
+import { ICON_CATALOG, ICON_CATEGORIES } from "@library/lib/icon-catalog";
+import { ANIMATION_PRESETS, type IconAnimationPreset } from "@library/lib/animations";
 
 export default function HomePage() {
   const { accentColor } = useAccentColor();
@@ -24,7 +25,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
             <h1 className="text-3xl font-extrabold tracking-tight text-[#181818] sm:text-5xl">
-              High-end animated icons built for tactile interfaces.
+              Animated SVG icons built for tactile interfaces.
             </h1>
             <p className="text-sm font-medium leading-relaxed text-[#8E8E93] sm:text-base">
               Every icon ships as a matched Outline and Fill pair with
@@ -61,6 +62,9 @@ export default function HomePage() {
           setSelectedDemo({ icon, animation })
         }
       />
+
+      {/* Like & Dislike Interactive Showcase */}
+      <YoutubeLikeDemo />
 
       {/* Bento Stats Strip */}
       <section className="rounded-[34px] bg-white p-2.5">

@@ -1,10 +1,21 @@
 "use client";
 
 import React, { useId } from "react";
-import { ICON_BY_CODE, type IconEntry } from "@/lib/icon-catalog";
-import { PRESET_MAP, type IconAnimationPreset } from "@/lib/animations";
-import { decomposeIconPaths } from "@/lib/svg-parts";
+import * as MotionIcons from "reanimated-icons/motions";
+import type { MotionIconHandle, MotionIconProps } from "reanimated-icons/motions";
+import { ICON_BY_CODE, type IconEntry } from "@library/lib/icon-catalog";
+import { PRESET_MAP, type IconAnimationPreset } from "@library/lib/animations";
+import { decomposeIconPaths } from "@library/lib/svg-parts";
 import { cn } from "@/lib/cn";
+
+type MotionIconComponent = React.ForwardRefExoticComponent<
+  MotionIconProps & React.RefAttributes<MotionIconHandle>
+>;
+
+const MOTION_ICON_MAP = MotionIcons as unknown as Record<
+  string,
+  MotionIconComponent
+>;
 
 export type IconRenderVariant = "animated" | "solid" | "outline" | "linear";
 
@@ -43,6 +54,23 @@ export function AnimatedIcon({
   className,
 }: AnimatedIconProps) {
   const uid = useId().replace(/:/g, "");
+
+  if (variant === "animated" && !animation) {
+    const LibIcon = MOTION_ICON_MAP[name];
+    if (LibIcon) {
+      return (
+        <LibIcon
+          active={active}
+          replayKey={replayKey}
+          size={size}
+          toColor={color}
+          fromColor={inactiveColor}
+          className={className}
+        />
+      );
+    }
+  }
+
   const entry = propEntry ?? ICON_BY_CODE[name];
   if (!entry) return null;
 
@@ -169,7 +197,7 @@ export function AnimatedIcon({
               ? cn(
                   "ri-outline-drain",
                   presetId === "home-door" && "ri-sway-sync",
-                  presetId === "head-shake" && "ri-shake-sync"
+                  (presetId === "head-shake" || presetId === "thumb-down") && "ri-shake-sync"
                 )
               : usesSideDrain
               ? "ri-outline-side-drain"

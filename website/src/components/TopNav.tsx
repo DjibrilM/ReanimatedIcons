@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { ColorPicker } from "@/components/ColorPicker";
-import { ICON_PAIRS } from "@/lib/icon-pairs";
+import { ICON_PAIRS } from "@library/lib/icon-pairs";
 import { cn } from "@/lib/cn";
 
 type NavTab = "home" | "explorer" | "pairs" | "docs";
@@ -60,48 +60,78 @@ export function TopNav() {
           className="group inline-flex items-center gap-2 py-1 text-[17px] font-extrabold tracking-tight text-[#181818] active:scale-[0.98]"
         >
           <svg
-            width="24"
-            height="24"
+            width="28"
+            height="28"
             viewBox="0 0 32 32"
             fill="none"
             aria-hidden="true"
             className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 group-hover:scale-110"
           >
-            <circle cx="8.5" cy="9" r="4.5" fill="#181818" />
-            <circle cx="23.5" cy="9" r="4.5" fill="#181818" />
-            <ellipse
-              cx="16"
-              cy="17.5"
-              rx="11.2"
-              ry="9.8"
-              fill="#FFFFFF"
-              stroke="#181818"
-              strokeWidth="1.6"
-            />
-            <ellipse
-              cx="11.3"
-              cy="16.4"
-              rx="2.8"
-              ry="3.4"
-              transform="rotate(-18 11.3 16.4)"
-              fill="#181818"
-            />
-            <ellipse
-              cx="20.7"
-              cy="16.4"
-              rx="2.8"
-              ry="3.4"
-              transform="rotate(18 20.7 16.4)"
-              fill="#181818"
-            />
-            <circle cx="11.7" cy="15.6" r="1.05" fill="#FFFFFF" />
-            <circle cx="20.3" cy="15.6" r="1.05" fill="#FFFFFF" />
-            <ellipse cx="16" cy="20.1" rx="1.9" ry="1.3" fill="#181818" />
+            <defs>
+              <radialGradient id="ri-panda-head" cx="50%" cy="40%" r="58%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="72%" stopColor="#F7F7FA" />
+                <stop offset="100%" stopColor="#E2E3E8" />
+              </radialGradient>
+              <linearGradient id="ri-panda-fur" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#2B2B2E" />
+                <stop offset="100%" stopColor="#141416" />
+              </linearGradient>
+              <radialGradient id="ri-panda-iris" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stopColor="#6AC475" />
+                <stop offset="100%" stopColor="#357A40" />
+              </radialGradient>
+            </defs>
+            <circle cx="7.6" cy="8.2" r="4.6" fill="url(#ri-panda-fur)" />
+            <circle cx="7.9" cy="8.5" r="2.2" fill="#3A3A3F" fillOpacity="0.55" />
+            <circle cx="24.4" cy="8.2" r="4.6" fill="url(#ri-panda-fur)" />
+            <circle cx="24.1" cy="8.5" r="2.2" fill="#3A3A3F" fillOpacity="0.55" />
             <path
-              d="M14 22.3Q16 23.8 18 22.3"
+              d="M16 5.4C21.8 5.4 25.8 8.6 26.7 13.5C27.9 16.2 28.4 19.6 26.8 22.8C25 26.3 21 28.4 16 28.4C11 28.4 7 26.3 5.2 22.8C3.6 19.6 4.1 16.2 5.3 13.5C6.2 8.6 10.2 5.4 16 5.4Z"
+              fill="url(#ri-panda-head)"
               stroke="#181818"
-              strokeWidth="1.4"
+              strokeWidth="1.35"
+            />
+            <ellipse cx="16" cy="21.5" rx="6.4" ry="4.4" fill="#FFFFFF" fillOpacity="0.85" />
+            <path
+              d="M8.1 14.5C8.6 11.8 11.4 11.1 13.4 12.6C14.7 13.6 14.5 16.4 13 18C11.2 19.8 8.5 19 8 16.7C7.8 15.9 7.9 15.1 8.1 14.5Z"
+              fill="url(#ri-panda-fur)"
+            />
+            <path
+              d="M23.9 14.5C23.4 11.8 20.6 11.1 18.6 12.6C17.3 13.6 17.5 16.4 19 18C20.8 19.8 23.5 19 24 16.7C24.2 15.9 24.1 15.1 23.9 14.5Z"
+              fill="url(#ri-panda-fur)"
+            />
+            <ellipse cx="11.6" cy="15.2" rx="1.9" ry="2.1" fill="#FFFFFF" />
+            <circle cx="11.8" cy="15.3" r="1.2" fill="url(#ri-panda-iris)" />
+            <circle cx="11.85" cy="15.3" r="0.65" fill="#111113" />
+            <circle cx="12.3" cy="14.7" r="0.48" fill="#FFFFFF" />
+            <ellipse cx="20.4" cy="15.2" rx="1.9" ry="2.1" fill="#FFFFFF" />
+            <circle cx="20.2" cy="15.3" r="1.2" fill="url(#ri-panda-iris)" />
+            <circle cx="20.15" cy="15.3" r="0.65" fill="#111113" />
+            <circle cx="20.65" cy="14.7" r="0.48" fill="#FFFFFF" />
+            <path
+              d="M9.6 12Q11.6 11.2 13.6 12.3"
+              stroke="#3E3E42"
+              strokeWidth="0.9"
               strokeLinecap="round"
+            />
+            <path
+              d="M22.4 12Q20.4 11.2 18.4 12.3"
+              stroke="#3E3E42"
+              strokeWidth="0.9"
+              strokeLinecap="round"
+            />
+            <path
+              d="M13.6 19C13.6 18 18.4 18 18.4 19C18.4 20.1 17 21.1 16 21.1C15 21.1 13.6 20.1 13.6 19Z"
+              fill="url(#ri-panda-fur)"
+            />
+            <ellipse cx="15.3" cy="18.85" rx="0.95" ry="0.35" fill="#FFFFFF" fillOpacity="0.45" />
+            <path
+              d="M16 21V22.4M12.3 22.7Q14.2 24.4 16 22.4Q17.8 24.4 19.7 22.7"
+              stroke="#181818"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
           <span className="inline-flex items-center">
@@ -137,7 +167,7 @@ export function TopNav() {
         {/* Center Navigation Pill with Instant Optimistic Sliding Indicator */}
         <nav
           aria-label="Primary"
-          className="relative inline-grid grid-cols-4 items-center rounded-full bg-white p-1"
+          className="relative inline-grid max-w-full grid-cols-4 items-center rounded-full bg-white p-1"
         >
           {/* Sliding Active Pill */}
           <span
@@ -153,7 +183,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("home")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-24 sm:w-28 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "home"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -174,7 +204,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("explorer")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-24 sm:w-28 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "explorer"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -195,7 +225,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("pairs")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-24 sm:w-28 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "pairs"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -219,7 +249,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("docs")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-24 sm:w-28 items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "docs"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"

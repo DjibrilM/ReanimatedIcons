@@ -5,7 +5,7 @@ import { useAccentColor } from "@/components/ColorContext";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
-import type { IconAnimationPreset } from "@/lib/animations";
+import type { IconAnimationPreset } from "@library/lib/animations";
 import { cn } from "@/lib/cn";
 
 const PKG_MANAGERS = [

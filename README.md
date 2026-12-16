@@ -1,9 +1,15 @@
 <div align="center">
-  <img src="./website/src/app/icon.svg" width="72" height="72" alt="reanimated-icons panda logo" />
+  <img src="./website/src/app/icon.svg" width="140" height="140" alt="reanimated-icons panda logo" />
   <h1>reanimated-icons</h1>
   <p>
-    Every icon is a self-contained React component with its own SVG paths, CSS keyframes, and <code>forwardRef</code> controls.
+    <strong>Zero dependencies</strong> · Self-contained animated SVG React icon components and two-state transition pairs with <code>forwardRef</code> controls and pure CSS keyframes.
+  </p>
+  <p>
     Import only what you use, load the stylesheet once, and animate via props or refs — with zero runtime dependencies.
+  </p>
+  <p>
+    <strong>Website &amp; Interactive Explorer:</strong>
+    <a href="https://reanimated-icons.jibrilm.com/">https://reanimated-icons.jibrilm.com/</a>
   </p>
 </div>
 

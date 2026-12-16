@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatedPairIcon } from "@/components/AnimatedPairIcon";
+import { AnimatedPairIcon } from "reanimated-icons/pairs";
 import { ColorPicker } from "@/components/ColorPicker";
 import { useAccentColor } from "@/components/ColorContext";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
-import { ICON_BY_CODE } from "@/lib/icon-catalog";
-import type { IconPairEntry } from "@/lib/icon-pairs";
+import { ICON_BY_CODE } from "@library/lib/icon-catalog";
+import type { IconPairEntry } from "@library/lib/icon-pairs";
 
 export function PairInspectorModal({
   pair,

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { AnimatedPairIcon } from "@/components/AnimatedPairIcon";
+import { AnimatedPairIcon } from "reanimated-icons/pairs";
 import { useAccentColor } from "@/components/ColorContext";
 import { PairInspectorModal } from "@/components/PairInspectorModal";
 import { ScrollableCategoryBar } from "@/components/ScrollableCategoryBar";
@@ -10,8 +10,8 @@ import {
   ICON_PAIRS,
   PAIR_CATEGORIES,
   type IconPairEntry,
-} from "@/lib/icon-pairs";
-import { ICON_BY_CODE } from "@/lib/icon-catalog";
+} from "@library/lib/icon-pairs";
+import { ICON_BY_CODE } from "@library/lib/icon-catalog";
 import { cn } from "@/lib/cn";
 
 export default function PairsPage() {

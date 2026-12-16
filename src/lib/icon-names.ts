@@ -234,6 +234,7 @@ export const SEMANTIC_ICON_NAMES: Record<string, string> = {
   Call3: "Phone Call",
   Call4: "Phone Decline",
   Call5: "Phone Mute",
+  Phone: "Mobile Phone",
 
   // ── Multimedia ──────────────────────────────────────────────────────────────
   Multimedia1: "Crop",
