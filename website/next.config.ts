@@ -14,10 +14,6 @@ const nextConfig: NextConfig = {
   webpack(config) {
     config.resolve.alias = {
       ...config.resolve.alias,
-      "reanimated-icons$": path.join(libraryRoot, "src/motions/index.ts"),
-      "reanimated-icons/motions": path.join(libraryRoot, "src/motions/index.ts"),
-      "reanimated-icons/pairs": path.join(libraryRoot, "src/pairs/index.ts"),
-      "reanimated-icons/styles.css": path.join(libraryRoot, "src/styles/global.css"),
       "@library": path.join(libraryRoot, "src"),
     };
     return config;
