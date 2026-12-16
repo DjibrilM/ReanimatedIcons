@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential58`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `snake-wave`
+ */
 export function Essential58({
   size = 24,
   color = "currentColor",

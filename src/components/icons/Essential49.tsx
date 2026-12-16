@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential49.css";
 
+/**
+ * `Essential49`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `pin-minus`
+ */
 export const Essential49 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential49(
     {

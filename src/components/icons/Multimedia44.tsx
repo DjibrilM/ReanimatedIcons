@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia44.css";
 
+/**
+ * `Multimedia44`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `spin-refresh`
+ */
 export const Multimedia44 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia44(
     {

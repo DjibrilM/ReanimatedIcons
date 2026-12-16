@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential17.css";
 
+/**
+ * `Essential17`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `loupe-plus-spin`
+ */
 export const Essential17 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential17(
     {

@@ -219,6 +219,9 @@ for (const item of manifest) {
   if (!entry) {
     entry = {
       codeName: item.codeName,
+      name: item.name || item.codeName,
+      category: item.category || "General",
+      aliases: Array.isArray(item.aliases) ? item.aliases : [],
       solidPaths: [],
       outlinePaths: [],
       linearPaths: [],
@@ -422,6 +425,12 @@ ${e.solidPaths.map((p) => `          ${pathAttrs(p)}`).join("\n")}
     ? `  const uid = useId().replace(/:/g, "");\n  const maskId = \`ri-m-\${uid}-\${keyCount}\`;\n`
     : "";
 
+  const extraAliases = e.aliases.filter((a) => a && a !== e.name && a !== code);
+  const aliasLine =
+    extraAliases.length > 0 ? `\n * - Aliases: ${extraAliases.join(", ")}` : "";
+  const titleLine = e.name && e.name !== code ? `${e.name} (\`${code}\`)` : `\`${code}\``;
+  const jsdoc = `/**\n * ${titleLine}\n *\n * - Category: \`${e.category}\`\n * - Animation preset: \`${preset}\`${aliasLine}\n */`;
+
   const animatedTsx = `"use client";
 
 ${reactImport}
@@ -430,6 +439,7 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/${code}.css";
 
+${jsdoc}
 export const ${code} = forwardRef<MotionIconHandle, MotionIconProps>(
   function ${code}(
     {
@@ -505,6 +515,7 @@ ${code}.displayName = "${code}";
     const styleTsx = `import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+${jsdoc}
 export function ${code}({
   size = 24,
   color = "currentColor",

@@ -20,7 +20,7 @@ const DEFAULT_DEMO: SelectedDemo = {
 
 const HomeDemoContext = createContext<HomeDemoContextValue>({
   selectedDemo: DEFAULT_DEMO,
-  setSelectedDemo: () => {},
+  setSelectedDemo: () => { },
 });
 
 export function HomeDemoProvider({ children }: { children: React.ReactNode }) {

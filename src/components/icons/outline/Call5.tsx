@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * CallSilent (`Call5`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `slash-strike`
+ */
 export function Call5({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia22`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `shutter-snap`
+ */
 export function Multimedia22({
   size = 24,
   color = "currentColor",

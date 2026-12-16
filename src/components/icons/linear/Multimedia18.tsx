@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia18`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `inner-left`
+ */
 export function Multimedia18({
   size = 24,
   color = "currentColor",

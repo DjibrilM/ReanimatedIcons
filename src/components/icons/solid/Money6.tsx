@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Money6`
+ *
+ * - Category: `Money`
+ * - Animation preset: `percent-write`
+ */
 export function Money6({
   size = 24,
   color = "currentColor",

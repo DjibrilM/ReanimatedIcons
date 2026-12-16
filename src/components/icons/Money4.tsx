@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Money4.css";
 
+/**
+ * `Money4`
+ *
+ * - Category: `Money`
+ * - Animation preset: `ticket-tear`
+ */
 export const Money4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Money4(
     {

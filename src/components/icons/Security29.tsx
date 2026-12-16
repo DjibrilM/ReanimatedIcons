@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security29.css";
 
+/**
+ * `Security29`
+ *
+ * - Category: `Security`
+ * - Animation preset: `face-scan-smile`
+ */
 export const Security29 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security29(
     {

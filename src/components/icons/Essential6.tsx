@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential6.css";
 
+/**
+ * ShieldSearch (`Essential6`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ */
 export const Essential6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential6(
     {

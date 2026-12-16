@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/TextEditor2.css";
 
+/**
+ * ItalicText (`TextEditor2`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `inner-pop`
+ */
 export const TextEditor2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function TextEditor2(
     {

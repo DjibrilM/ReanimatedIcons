@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ShieldCheck (`Essential3`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ * - Aliases: ShieldDone
+ */
 export function Essential3({
   size = 24,
   color = "currentColor",

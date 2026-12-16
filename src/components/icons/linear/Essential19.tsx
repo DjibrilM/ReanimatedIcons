@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential19`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `search-lens`
+ */
 export function Essential19({
   size = 24,
   color = "currentColor",

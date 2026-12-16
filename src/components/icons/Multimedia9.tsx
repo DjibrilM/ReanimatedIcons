@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia9.css";
 
+/**
+ * Camera (`Multimedia9`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `slash-strike`
+ */
 export const Multimedia9 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia9(
     {

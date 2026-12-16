@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Users9`
+ *
+ * - Category: `Users`
+ * - Animation preset: `users-split`
+ */
 export function Users9({
   size = 24,
   color = "currentColor",

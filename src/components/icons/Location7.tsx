@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Location7.css";
 
+/**
+ * `Location7`
+ *
+ * - Category: `Location`
+ * - Animation preset: `map-unfold`
+ */
 export const Location7 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Location7(
     {

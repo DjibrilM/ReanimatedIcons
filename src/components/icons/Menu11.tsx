@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Menu11.css";
 
+/**
+ * `Menu11`
+ *
+ * - Category: `Menu`
+ * - Animation preset: `dots-wave`
+ */
 export const Menu11 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Menu11(
     {

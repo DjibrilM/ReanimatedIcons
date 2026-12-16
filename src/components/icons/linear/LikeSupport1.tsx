@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Heart (`LikeSupport1`)
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `thumb-up`
+ * - Aliases: Like
+ */
 export function LikeSupport1({
   size = 24,
   color = "currentColor",

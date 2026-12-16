@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Arrows36`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `spin-refresh`
+ */
 export function Arrows36({
   size = 24,
   color = "currentColor",

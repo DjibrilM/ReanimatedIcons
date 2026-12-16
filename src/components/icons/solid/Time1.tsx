@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Clock (`Time1`)
+ *
+ * - Category: `Time`
+ * - Animation preset: `doc-flip`
+ */
 export function Time1({
   size = 24,
   color = "currentColor",

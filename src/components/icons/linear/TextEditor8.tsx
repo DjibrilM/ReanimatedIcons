@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `TextEditor8`
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `menu-morph`
+ */
 export function TextEditor8({
   size = 24,
   color = "currentColor",

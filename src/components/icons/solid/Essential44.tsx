@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential44`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `inner-pop`
+ */
 export function Essential44({
   size = 24,
   color = "currentColor",

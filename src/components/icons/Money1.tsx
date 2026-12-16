@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Money1.css";
 
+/**
+ * Card (`Money1`)
+ *
+ * - Category: `Money`
+ * - Animation preset: `ticket-tear`
+ * - Aliases: CreditCard
+ */
 export const Money1 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Money1(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * BoldText (`TextEditor1`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `italic-lean`
+ */
 export function TextEditor1({
   size = 24,
   color = "currentColor",

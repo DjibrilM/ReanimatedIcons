@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Coin (`Money3`)
+ *
+ * - Category: `Money`
+ * - Animation preset: `star-twinkle`
+ * - Aliases: Money
+ */
 export function Money3({
   size = 24,
   color = "currentColor",

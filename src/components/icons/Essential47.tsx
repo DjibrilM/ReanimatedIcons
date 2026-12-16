@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential47.css";
 
+/**
+ * `Essential47`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `inner-spin-pop`
+ */
 export const Essential47 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential47(
     {

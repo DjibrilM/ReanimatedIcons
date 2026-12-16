@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ItalicText (`TextEditor2`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `inner-pop`
+ */
 export function TextEditor2({
   size = 24,
   color = "currentColor",

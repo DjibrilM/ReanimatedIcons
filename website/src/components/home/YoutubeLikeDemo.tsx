@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
+import { LikeSupport1, LikeSupport2 } from "reanimated-icons/motions";
 import { useAccentColor } from "@/components/ColorContext";
 import { cn } from "@/lib/cn";
 
@@ -62,8 +62,7 @@ export function YoutubeLikeDemo() {
                 vote === "like" ? "text-brand-text" : "text-brand-muted"
               )}
             >
-              <AnimatedIcon
-                name="LikeSupport1"
+              <LikeSupport1
                 active={vote === "like"}
                 replayKey={likeReplay}
                 size={20}
@@ -87,8 +86,7 @@ export function YoutubeLikeDemo() {
               aria-label="Dislike"
               className="inline-flex cursor-pointer items-center justify-center px-4 py-2.5 transition-colors hover:bg-brand-hover-subtle active:scale-[0.97]"
             >
-              <AnimatedIcon
-                name="LikeSupport2"
+              <LikeSupport2
                 active={vote === "dislike"}
                 replayKey={dislikeReplay}
                 size={20}

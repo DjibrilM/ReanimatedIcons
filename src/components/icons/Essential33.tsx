@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential33.css";
 
+/**
+ * `Essential33`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `pie-wedge`
+ */
 export const Essential33 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential33(
     {

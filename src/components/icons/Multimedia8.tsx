@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia8.css";
 
+/**
+ * Video (`Multimedia8`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `media-bounce`
+ */
 export const Multimedia8 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia8(
     {

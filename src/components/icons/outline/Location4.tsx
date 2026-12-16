@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Location4`
+ *
+ * - Category: `Location`
+ * - Animation preset: `pin-minus`
+ */
 export function Location4({
   size = 24,
   color = "currentColor",

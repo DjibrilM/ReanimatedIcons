@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Location3`
+ *
+ * - Category: `Location`
+ * - Animation preset: `pin-check`
+ */
 export function Location3({
   size = 24,
   color = "currentColor",

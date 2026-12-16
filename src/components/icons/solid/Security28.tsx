@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security28`
+ *
+ * - Category: `Security`
+ * - Animation preset: `shutter-snap`
+ */
 export function Security28({
   size = 24,
   color = "currentColor",

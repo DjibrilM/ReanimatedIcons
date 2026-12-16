@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ChevronLeft (`Arrows7`)
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-left`
+ */
 export function Arrows7({
   size = 24,
   color = "currentColor",

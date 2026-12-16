@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential67`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `wifi-signal`
+ */
 export function Essential67({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * UnderlineText (`TextEditor3`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `inner-pop`
+ */
 export function TextEditor3({
   size = 24,
   color = "currentColor",

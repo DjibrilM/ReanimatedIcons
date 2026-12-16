@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia16.css";
 
+/**
+ * `Multimedia16`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `fast-forward`
+ */
 export const Multimedia16 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia16(
     {

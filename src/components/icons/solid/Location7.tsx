@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Location7`
+ *
+ * - Category: `Location`
+ * - Animation preset: `map-unfold`
+ */
 export function Location7({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Timer (`Time3`)
+ *
+ * - Category: `Time`
+ * - Animation preset: `doc-flip`
+ */
 export function Time3({
   size = 24,
   color = "currentColor",

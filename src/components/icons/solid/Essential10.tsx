@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Home3 (`Essential10`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `home-door`
+ */
 export function Essential10({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia52`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `equalizer-bars`
+ */
 export function Multimedia52({
   size = 24,
   color = "currentColor",

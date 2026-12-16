@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Money5.css";
 
+/**
+ * `Money5`
+ *
+ * - Category: `Money`
+ * - Animation preset: `star-twinkle`
+ */
 export const Money5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Money5(
     {

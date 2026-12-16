@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia12.css";
 
+/**
+ * `Multimedia12`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `equalizer-bars`
+ */
 export const Multimedia12 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia12(
     {

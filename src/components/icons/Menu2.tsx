@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Menu2.css";
 
+/**
+ * MoreHorizontal (`Menu2`)
+ *
+ * - Category: `Menu`
+ * - Animation preset: `water-fill`
+ */
 export const Menu2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Menu2(
     {

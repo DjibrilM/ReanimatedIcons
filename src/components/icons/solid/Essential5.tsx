@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ShieldAlert (`Essential5`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ * - Aliases: ShieldWarning
+ */
 export function Essential5({
   size = 24,
   color = "currentColor",

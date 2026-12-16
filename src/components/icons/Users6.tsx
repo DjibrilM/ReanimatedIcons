@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Users6.css";
 
+/**
+ * `Users6`
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-minus`
+ */
 export const Users6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Users6(
     {

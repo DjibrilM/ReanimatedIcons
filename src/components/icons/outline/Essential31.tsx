@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential31`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `compass-spin`
+ */
 export function Essential31({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Time7`
+ *
+ * - Category: `Time`
+ * - Animation preset: `alarm-clock`
+ */
 export function Time7({
   size = 24,
   color = "currentColor",

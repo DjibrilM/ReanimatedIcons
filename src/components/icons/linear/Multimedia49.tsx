@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia49`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `swap-horizontal`
+ */
 export function Multimedia49({
   size = 24,
   color = "currentColor",

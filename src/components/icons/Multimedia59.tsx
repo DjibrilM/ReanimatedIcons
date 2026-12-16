@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia59.css";
 
+/**
+ * `Multimedia59`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `volume-wave`
+ */
 export const Multimedia59 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia59(
     {

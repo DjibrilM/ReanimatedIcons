@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/LikeSupport14.css";
 
+/**
+ * `LikeSupport14`
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `head-shake`
+ */
 export const LikeSupport14 = forwardRef<MotionIconHandle, MotionIconProps>(
   function LikeSupport14(
     {

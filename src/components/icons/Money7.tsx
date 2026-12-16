@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Money7.css";
 
+/**
+ * `Money7`
+ *
+ * - Category: `Money`
+ * - Animation preset: `wallet`
+ */
 export const Money7 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Money7(
     {

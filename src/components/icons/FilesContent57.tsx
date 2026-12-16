@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/FilesContent57.css";
 
+/**
+ * `FilesContent57`
+ *
+ * - Category: `FilesContent`
+ * - Animation preset: `inner-spin-pop`
+ */
 export const FilesContent57 = forwardRef<MotionIconHandle, MotionIconProps>(
   function FilesContent57(
     {

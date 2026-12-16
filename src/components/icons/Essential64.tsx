@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential64.css";
 
+/**
+ * `Essential64`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `menu-morph`
+ */
 export const Essential64 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential64(
     {

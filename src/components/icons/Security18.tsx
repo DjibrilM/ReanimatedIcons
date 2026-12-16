@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security18.css";
 
+/**
+ * `Security18`
+ *
+ * - Category: `Security`
+ * - Animation preset: `inner-pop`
+ */
 export const Security18 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security18(
     {

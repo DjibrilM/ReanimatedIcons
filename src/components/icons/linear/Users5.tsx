@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Users5`
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-plus-spin`
+ */
 export function Users5({
   size = 24,
   color = "currentColor",

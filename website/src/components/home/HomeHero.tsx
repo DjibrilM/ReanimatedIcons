@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
+import { Arrows24 } from "reanimated-icons";
 import { useAccentColor } from "@/components/ColorContext";
 import { ColorPicker } from "@/components/ColorPicker";
 import { ICON_CATALOG } from "@library/lib/icon-catalog";
@@ -31,10 +31,8 @@ export function HomeHero() {
             style={{ backgroundColor: accentColor }}
           >
             <span>Explore All {ICON_CATALOG.length} Icons</span>
-            <AnimatedIcon
-              name="Arrows24"
+            <Arrows24
               active
-              animation="inner-right"
               size={16}
               color="var(--brand-card)"
             />

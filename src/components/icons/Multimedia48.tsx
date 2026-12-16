@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia48.css";
 
+/**
+ * `Multimedia48`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `swap-horizontal`
+ */
 export const Multimedia48 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia48(
     {

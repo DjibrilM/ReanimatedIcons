@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/TextEditor4.css";
 
+/**
+ * `TextEditor4`
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `menu-morph`
+ */
 export const TextEditor4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function TextEditor4(
     {

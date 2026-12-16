@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security13.css";
 
+/**
+ * `Security13`
+ *
+ * - Category: `Security`
+ * - Animation preset: `water-fill`
+ */
 export const Security13 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security13(
     {

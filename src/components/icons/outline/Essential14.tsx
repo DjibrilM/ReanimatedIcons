@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * BellFavorite (`Essential14`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `bell`
+ * - Aliases: NotificationFavorite
+ */
 export function Essential14({
   size = 24,
   color = "currentColor",

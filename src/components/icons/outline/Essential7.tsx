@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Setting (`Essential7`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `gear-spin`
+ * - Aliases: Settings, Gear
+ */
 export function Essential7({
   size = 24,
   color = "currentColor",

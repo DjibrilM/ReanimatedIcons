@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security13`
+ *
+ * - Category: `Security`
+ * - Animation preset: `water-fill`
+ */
 export function Security13({
   size = 24,
   color = "currentColor",

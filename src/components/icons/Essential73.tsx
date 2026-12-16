@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential73.css";
 
+/**
+ * `Essential73`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `inner-up`
+ */
 export const Essential73 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential73(
     {

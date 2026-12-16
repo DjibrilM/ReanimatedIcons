@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia57.css";
 
+/**
+ * `Multimedia57`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `mic-pulse`
+ */
 export const Multimedia57 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia57(
     {

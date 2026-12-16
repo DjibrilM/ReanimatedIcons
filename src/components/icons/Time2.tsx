@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Time2.css";
 
+/**
+ * Calendar (`Time2`)
+ *
+ * - Category: `Time`
+ * - Animation preset: `doc-flip`
+ */
 export const Time2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Time2(
     {

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Time6.css";
 
+/**
+ * `Time6`
+ *
+ * - Category: `Time`
+ * - Animation preset: `alarm-clock`
+ */
 export const Time6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Time6(
     {

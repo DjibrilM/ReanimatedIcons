@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia32`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `slash-strike`
+ */
 export function Multimedia32({
   size = 24,
   color = "currentColor",
