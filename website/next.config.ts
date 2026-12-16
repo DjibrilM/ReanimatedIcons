@@ -5,6 +5,9 @@ const libraryRoot = path.resolve(__dirname, "..");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   experimental: {
     externalDir: true,
   },

@@ -20,7 +20,11 @@
       "reanimated-icons/motions": ["../src/motions/index.ts"],
       "reanimated-icons/pairs": ["../src/pairs/index.ts"],
       "reanimated-icons/styles.css": ["../src/styles/global.css"],
-      "@library/*": ["../src/*"]
+      "@library/*": ["../src/*"],
+      "react": ["./node_modules/@types/react/index.d.ts"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom/index.d.ts"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
