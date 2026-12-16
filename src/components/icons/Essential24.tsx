@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential24.css";
 
+/**
+ * `Essential24`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `seal-pop`
+ */
 export const Essential24 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential24(
     {

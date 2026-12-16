@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security28.css";
 
+/**
+ * `Security28`
+ *
+ * - Category: `Security`
+ * - Animation preset: `shutter-snap`
+ */
 export const Security28 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security28(
     {

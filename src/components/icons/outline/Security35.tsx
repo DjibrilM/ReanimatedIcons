@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security35`
+ *
+ * - Category: `Security`
+ * - Animation preset: `slash-strike`
+ */
 export function Security35({
   size = 24,
   color = "currentColor",

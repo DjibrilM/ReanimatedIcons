@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia39`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `spin-refresh`
+ */
 export function Multimedia39({
   size = 24,
   color = "currentColor",

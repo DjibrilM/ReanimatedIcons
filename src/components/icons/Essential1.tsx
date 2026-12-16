@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential1.css";
 
+/**
+ * Chart (`Essential1`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `chart-bars`
+ * - Aliases: Activity
+ */
 export const Essential1 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential1(
     {

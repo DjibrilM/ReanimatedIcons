@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security17.css";
 
+/**
+ * `Security17`
+ *
+ * - Category: `Security`
+ * - Animation preset: `check-draw`
+ */
 export const Security17 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security17(
     {

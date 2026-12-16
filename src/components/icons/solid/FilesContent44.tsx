@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `FilesContent44`
+ *
+ * - Category: `FilesContent`
+ * - Animation preset: `inner-spin-pop`
+ */
 export function FilesContent44({
   size = 24,
   color = "currentColor",

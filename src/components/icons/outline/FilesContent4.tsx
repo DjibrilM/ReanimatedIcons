@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `FilesContent4`
+ *
+ * - Category: `FilesContent`
+ * - Animation preset: `water-fill`
+ */
 export function FilesContent4({
   size = 24,
   color = "currentColor",

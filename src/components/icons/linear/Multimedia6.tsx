@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * VolumeMute (`Multimedia6`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `gear-spin`
+ */
 export function Multimedia6({
   size = 24,
   color = "currentColor",

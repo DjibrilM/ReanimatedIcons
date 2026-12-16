@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/FilesContent20.css";
 
+/**
+ * `FilesContent20`
+ *
+ * - Category: `FilesContent`
+ * - Animation preset: `water-fill`
+ */
 export const FilesContent20 = forwardRef<MotionIconHandle, MotionIconProps>(
   function FilesContent20(
     {

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential103.css";
 
+/**
+ * `Essential103`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `star-twinkle`
+ */
 export const Essential103 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential103(
     {

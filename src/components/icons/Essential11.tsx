@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential11.css";
 
+/**
+ * Home4 (`Essential11`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `home-door`
+ */
 export const Essential11 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential11(
     {

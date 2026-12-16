@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia17.css";
 
+/**
+ * `Multimedia17`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `rewind-back`
+ */
 export const Multimedia17 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia17(
     {

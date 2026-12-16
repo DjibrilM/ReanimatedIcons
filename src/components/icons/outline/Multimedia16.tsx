@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia16`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `fast-forward`
+ */
 export function Multimedia16({
   size = 24,
   color = "currentColor",

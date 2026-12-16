@@ -60,7 +60,7 @@ export function Footer() {
   return (
     <footer className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
       <div className="flex flex-col items-start justify-between gap-3 rounded-[28px] bg-white p-1.5 sm:flex-row sm:items-center sm:pr-3">
-        <div className="flex items-center gap-3 text-xs font-semibold text-[#8E8E93]">
+        <div className="flex items-center gap-3 text-xs font-semibold text-brand-muted">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/jibril-avatar.webp"
@@ -75,7 +75,7 @@ export function Footer() {
               href="https://jibrilm.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#181818] hover:underline"
+              className="font-bold text-brand-text hover:underline"
             >
               Jibril M
             </a>{" "}
@@ -90,7 +90,7 @@ export function Footer() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F8F8F8] px-3.5 py-1.5 text-xs font-bold text-[#181818] transition-colors hover:bg-[#EFEFEF]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-bg px-3.5 py-1.5 text-xs font-bold text-brand-text transition-colors hover:bg-brand-hover"
             >
               {item.icon}
               <span>{item.label}</span>

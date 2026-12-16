@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia7.css";
 
+/**
+ * Music (`Multimedia7`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `play-press`
+ */
 export const Multimedia7 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia7(
     {

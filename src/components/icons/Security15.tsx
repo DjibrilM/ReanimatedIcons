@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security15.css";
 
+/**
+ * `Security15`
+ *
+ * - Category: `Security`
+ * - Animation preset: `star-twinkle`
+ */
 export const Security15 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security15(
     {

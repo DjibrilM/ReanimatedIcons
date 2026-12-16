@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * VolumeHigh (`Multimedia4`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `shutter-snap`
+ */
 export function Multimedia4({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential76`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `shutter-snap`
+ */
 export function Essential76({
   size = 24,
   color = "currentColor",

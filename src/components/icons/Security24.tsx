@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security24.css";
 
+/**
+ * `Security24`
+ *
+ * - Category: `Security`
+ * - Animation preset: `dots-wave`
+ */
 export const Security24 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security24(
     {

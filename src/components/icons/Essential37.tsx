@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential37.css";
 
+/**
+ * `Essential37`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `battery-charge`
+ */
 export const Essential37 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential37(
     {

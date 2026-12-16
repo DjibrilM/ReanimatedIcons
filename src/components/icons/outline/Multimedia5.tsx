@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * VolumeLow (`Multimedia5`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `text-type`
+ */
 export function Multimedia5({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential92`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `star-twinkle`
+ */
 export function Essential92({
   size = 24,
   color = "currentColor",

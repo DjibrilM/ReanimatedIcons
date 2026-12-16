@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential14.css";
 
+/**
+ * BellFavorite (`Essential14`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `bell`
+ * - Aliases: NotificationFavorite
+ */
 export const Essential14 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential14(
     {

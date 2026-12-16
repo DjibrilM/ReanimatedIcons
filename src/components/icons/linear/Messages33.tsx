@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Messages33`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `envelope`
+ */
 export function Messages33({
   size = 24,
   color = "currentColor",

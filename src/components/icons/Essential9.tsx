@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential9.css";
 
+/**
+ * Home (`Essential9`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `home-door`
+ * - Aliases: Home2
+ */
 export const Essential9 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential9(
     {

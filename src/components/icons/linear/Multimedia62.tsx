@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia62`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `volume-wave`
+ */
 export function Multimedia62({
   size = 24,
   color = "currentColor",

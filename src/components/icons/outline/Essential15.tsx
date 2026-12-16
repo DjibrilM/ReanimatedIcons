@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * BellSilent (`Essential15`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `bell`
+ * - Aliases: NotificationSilent
+ */
 export function Essential15({
   size = 24,
   color = "currentColor",

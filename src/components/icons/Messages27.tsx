@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Messages27.css";
 
+/**
+ * `Messages27`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `water-fill`
+ */
 export const Messages27 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Messages27(
     {

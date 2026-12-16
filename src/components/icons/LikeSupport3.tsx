@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/LikeSupport3.css";
 
+/**
+ * Star (`LikeSupport3`)
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `star-twinkle`
+ */
 export const LikeSupport3 = forwardRef<MotionIconHandle, MotionIconProps>(
   function LikeSupport3(
     {

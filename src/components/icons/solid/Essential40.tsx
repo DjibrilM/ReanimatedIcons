@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential40`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `mute-shake`
+ */
 export function Essential40({
   size = 24,
   color = "currentColor",

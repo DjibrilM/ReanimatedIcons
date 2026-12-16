@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Users10.css";
 
+/**
+ * `Users10`
+ *
+ * - Category: `Users`
+ * - Animation preset: `users-split`
+ */
 export const Users10 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Users10(
     {

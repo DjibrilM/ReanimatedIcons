@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Video (`Multimedia8`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `media-bounce`
+ */
 export function Multimedia8({
   size = 24,
   color = "currentColor",

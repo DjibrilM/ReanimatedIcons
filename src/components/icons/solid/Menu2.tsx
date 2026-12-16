@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * MoreHorizontal (`Menu2`)
+ *
+ * - Category: `Menu`
+ * - Animation preset: `water-fill`
+ */
 export function Menu2({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Messages17`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `water-fill`
+ */
 export function Messages17({
   size = 24,
   color = "currentColor",

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Call4.css";
 
+/**
+ * CallMissed (`Call4`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `mute-shake`
+ */
 export const Call4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Call4(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Money4`
+ *
+ * - Category: `Money`
+ * - Animation preset: `ticket-tear`
+ */
 export function Money4({
   size = 24,
   color = "currentColor",

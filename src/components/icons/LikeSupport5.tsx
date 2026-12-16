@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/LikeSupport5.css";
 
+/**
+ * `LikeSupport5`
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `heart-beat`
+ */
 export const LikeSupport5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function LikeSupport5(
     {

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows23.css";
 
+/**
+ * `Arrows23`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-left`
+ */
 export const Arrows23 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows23(
     {

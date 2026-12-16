@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential68.css";
 
+/**
+ * `Essential68`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `swap-horizontal`
+ */
 export const Essential68 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential68(
     {

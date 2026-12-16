@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * UserRemove (`Users4`)
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-x-spin`
+ */
 export function Users4({
   size = 24,
   color = "currentColor",

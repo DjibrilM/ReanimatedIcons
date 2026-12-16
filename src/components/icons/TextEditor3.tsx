@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/TextEditor3.css";
 
+/**
+ * UnderlineText (`TextEditor3`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `inner-pop`
+ */
 export const TextEditor3 = forwardRef<MotionIconHandle, MotionIconProps>(
   function TextEditor3(
     {

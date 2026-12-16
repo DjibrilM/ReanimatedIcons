@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Location6`
+ *
+ * - Category: `Location`
+ * - Animation preset: `globe-spin`
+ */
 export function Location6({
   size = 24,
   color = "currentColor",

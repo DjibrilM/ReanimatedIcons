@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security34.css";
 
+/**
+ * `Security34`
+ *
+ * - Category: `Security`
+ * - Animation preset: `eye-blink`
+ */
 export const Security34 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security34(
     {

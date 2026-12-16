@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia4.css";
 
+/**
+ * VolumeHigh (`Multimedia4`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `shutter-snap`
+ */
 export const Multimedia4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia4(
     {

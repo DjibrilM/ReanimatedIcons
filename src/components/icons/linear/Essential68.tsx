@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential68`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `swap-horizontal`
+ */
 export function Essential68({
   size = 24,
   color = "currentColor",

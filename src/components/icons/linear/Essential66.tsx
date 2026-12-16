@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential66`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `gift-unwrap`
+ */
 export function Essential66({
   size = 24,
   color = "currentColor",

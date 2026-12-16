@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia2.css";
 
+/**
+ * Pause (`Multimedia2`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `shutter-snap`
+ */
 export const Multimedia2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia2(
     {

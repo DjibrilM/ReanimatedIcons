@@ -167,15 +167,15 @@ export function buildReactSnippet(
   entry: IconEntry,
   color: string
 ): string {
-  return `import { AnimatedIcon } from "reanimated-icons";
+  return `import { useState } from "react";
+import { ${entry.codeName} } from "reanimated-icons";
 
 export function Example() {
   const [active, setActive] = useState(false);
 
   return (
     <button onClick={() => setActive((v) => !v)}>
-      <AnimatedIcon
-        name="${entry.codeName}"
+      <${entry.codeName}
         active={active}
         color="${color}"
         size={24}

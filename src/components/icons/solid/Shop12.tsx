@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Shop12`
+ *
+ * - Category: `Shop`
+ * - Animation preset: `cart-roll`
+ */
 export function Shop12({
   size = 24,
   color = "currentColor",

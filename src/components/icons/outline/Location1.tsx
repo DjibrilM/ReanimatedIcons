@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Location (`Location1`)
+ *
+ * - Category: `Location`
+ * - Animation preset: `pin-sparkle`
+ * - Aliases: MapPin
+ */
 export function Location1({
   size = 24,
   color = "currentColor",

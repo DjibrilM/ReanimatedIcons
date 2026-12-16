@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security11.css";
 
+/**
+ * `Security11`
+ *
+ * - Category: `Security`
+ * - Animation preset: `lock-snap`
+ */
 export const Security11 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security11(
     {

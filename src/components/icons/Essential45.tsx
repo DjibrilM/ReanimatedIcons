@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential45.css";
 
+/**
+ * `Essential45`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `media-bounce`
+ */
 export const Essential45 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential45(
     {

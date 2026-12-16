@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Messages33.css";
 
+/**
+ * `Messages33`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `envelope`
+ */
 export const Messages33 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Messages33(
     {

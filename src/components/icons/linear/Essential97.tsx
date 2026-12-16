@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential97`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `gear-spin`
+ */
 export function Essential97({
   size = 24,
   color = "currentColor",

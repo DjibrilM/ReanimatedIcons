@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Location5.css";
 
+/**
+ * `Location5`
+ *
+ * - Category: `Location`
+ * - Animation preset: `pin-plus-spin`
+ */
 export const Location5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Location5(
     {

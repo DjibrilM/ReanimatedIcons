@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * UserAdd (`Users3`)
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-minus`
+ */
 export function Users3({
   size = 24,
   color = "currentColor",

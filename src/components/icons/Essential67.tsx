@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential67.css";
 
+/**
+ * `Essential67`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `wifi-signal`
+ */
 export const Essential67 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential67(
     {

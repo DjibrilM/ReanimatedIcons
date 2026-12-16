@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security19`
+ *
+ * - Category: `Security`
+ * - Animation preset: `scan-laser`
+ */
 export function Security19({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Image (`Multimedia10`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `sunrise-mountain`
+ */
 export function Multimedia10({
   size = 24,
   color = "currentColor",

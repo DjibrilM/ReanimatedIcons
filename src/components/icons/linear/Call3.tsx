@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * CallOutgoing (`Call3`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `call-ring`
+ */
 export function Call3({
   size = 24,
   color = "currentColor",

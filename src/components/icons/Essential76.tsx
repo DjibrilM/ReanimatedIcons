@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential76.css";
 
+/**
+ * `Essential76`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `shutter-snap`
+ */
 export const Essential76 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential76(
     {

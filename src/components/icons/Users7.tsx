@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Users7.css";
 
+/**
+ * `Users7`
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-x-spin`
+ */
 export const Users7 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Users7(
     {

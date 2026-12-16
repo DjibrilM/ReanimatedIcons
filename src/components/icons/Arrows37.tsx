@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows37.css";
 
+/**
+ * `Arrows37`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `spin-refresh`
+ */
 export const Arrows37 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows37(
     {

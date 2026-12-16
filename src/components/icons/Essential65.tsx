@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential65.css";
 
+/**
+ * `Essential65`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `gift-unwrap`
+ */
 export const Essential65 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential65(
     {

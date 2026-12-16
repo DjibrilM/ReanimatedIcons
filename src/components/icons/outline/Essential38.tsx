@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential38`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `check-draw`
+ */
 export function Essential38({
   size = 24,
   color = "currentColor",

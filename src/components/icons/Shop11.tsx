@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Shop11.css";
 
+/**
+ * `Shop11`
+ *
+ * - Category: `Shop`
+ * - Animation preset: `cart-roll`
+ */
 export const Shop11 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Shop11(
     {

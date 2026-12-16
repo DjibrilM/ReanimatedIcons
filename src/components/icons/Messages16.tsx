@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Messages16.css";
 
+/**
+ * `Messages16`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `snake-wave`
+ */
 export const Messages16 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Messages16(
     {

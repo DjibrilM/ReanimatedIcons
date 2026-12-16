@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Time4.css";
 
+/**
+ * `Time4`
+ *
+ * - Category: `Time`
+ * - Animation preset: `dots-wave`
+ */
 export const Time4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Time4(
     {

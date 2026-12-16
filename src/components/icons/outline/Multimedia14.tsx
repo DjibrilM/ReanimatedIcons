@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia14`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `play-press`
+ */
 export function Multimedia14({
   size = 24,
   color = "currentColor",

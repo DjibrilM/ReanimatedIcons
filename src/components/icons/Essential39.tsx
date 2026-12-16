@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential39.css";
 
+/**
+ * `Essential39`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `check-draw`
+ */
 export const Essential39 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential39(
     {

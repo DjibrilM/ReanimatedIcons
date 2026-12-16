@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Users8`
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-check`
+ */
 export function Users8({
   size = 24,
   color = "currentColor",

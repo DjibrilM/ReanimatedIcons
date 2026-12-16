@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security34`
+ *
+ * - Category: `Security`
+ * - Animation preset: `eye-blink`
+ */
 export function Security34({
   size = 24,
   color = "currentColor",

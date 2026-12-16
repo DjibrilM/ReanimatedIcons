@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential91.css";
 
+/**
+ * `Essential91`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `seal-pop`
+ */
 export const Essential91 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential91(
     {

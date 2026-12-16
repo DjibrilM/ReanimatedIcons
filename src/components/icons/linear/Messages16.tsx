@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Messages16`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `snake-wave`
+ */
 export function Messages16({
   size = 24,
   color = "currentColor",

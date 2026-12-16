@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia35`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `music-bob`
+ */
 export function Multimedia35({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security15`
+ *
+ * - Category: `Security`
+ * - Animation preset: `star-twinkle`
+ */
 export function Security15({
   size = 24,
   color = "currentColor",

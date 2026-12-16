@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security22`
+ *
+ * - Category: `Security`
+ * - Animation preset: `dots-wave`
+ */
 export function Security22({
   size = 24,
   color = "currentColor",
