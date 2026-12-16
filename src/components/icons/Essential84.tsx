@@ -12,17 +12,21 @@ export const Essential84 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Essential84 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 7.082 10 C 7.082 9.448 7.529 9 8.082 9 H 8.332 H 9.832 H 10.082 C 10.634 9 11.082 9.448 11.082 10 V 12 C 11.082 12.552 10.634 13 10.082 13 H 8.082 C 7.529 13 7.082 12.552 7.082 12 V 10 Z" />
@@ -52,7 +56,7 @@ export const Essential84 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 6.496 0.329 C 6.866 0.144 7.317 0.294 7.502 0.665 L 7.555 0.77 C 7.942 1.545 7.942 2.456 7.555 3.23 L 7.502 3.336 C 7.317 3.706 6.866 3.856 6.496 3.671 C 6.125 3.486 5.975 3.035 6.16 2.665 L 6.213 2.559 C 6.389 2.207 6.389 1.793 6.213 1.441 L 6.16 1.336 C 5.975 0.965 6.125 0.515 6.496 0.329 Z" className="ri-part ri-part-1" />

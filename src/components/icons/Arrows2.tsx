@@ -12,17 +12,21 @@ export const Arrows2 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Arrows2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 16.481 8.957 C 16.329 8.766 16.198 8.602 16.083 8.46 V 16.333 C 16.083 16.748 15.748 17.083 15.333 17.083 C 14.919 17.083 14.583 16.748 14.583 16.333 V 8.46 C 14.468 8.602 14.338 8.766 14.186 8.957 L 13.254 10.133 C 12.997 10.457 12.525 10.512 12.201 10.254 C 11.876 9.997 11.822 9.525 12.079 9.201 L 13.037 7.992 C 13.386 7.552 13.687 7.172 13.96 6.899 C 14.243 6.615 14.588 6.346 15.048 6.273 C 15.143 6.258 15.238 6.25 15.333 6.25 C 15.429 6.25 15.524 6.258 15.619 6.273 C 16.078 6.346 16.424 6.615 16.707 6.899 C 16.98 7.172 17.28 7.552 17.629 7.992 L 18.588 9.201 C 18.845 9.525 18.791 9.997 18.466 10.254 C 18.141 10.512 17.67 10.457 17.412 10.133 L 16.481 8.957 Z" />
@@ -52,7 +56,7 @@ export const Arrows2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-swap-vertical ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

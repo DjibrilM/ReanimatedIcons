@@ -12,17 +12,21 @@ export const Users17 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Users17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 12 4.25 C 9.377 4.25 7.25 6.377 7.25 9 C 7.25 11.623 9.377 13.75 12 13.75 C 14.623 13.75 16.75 11.623 16.75 9 C 16.75 6.377 14.623 4.25 12 4.25 Z M 8.75 9 C 8.75 7.205 10.205 5.75 12 5.75 C 13.795 5.75 15.25 7.205 15.25 9 C 15.25 10.795 13.795 12.25 12 12.25 C 10.205 12.25 8.75 10.795 8.75 9 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Users17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 11.715 1.031 C 11.905 1.021 12.095 1.021 12.285 1.031 C 13.018 1.067 13.694 1.28 14.446 1.629 C 15.179 1.969 16.03 2.461 17.108 3.083 L 17.169 3.118 C 18.246 3.74 19.097 4.231 19.758 4.696 C 20.437 5.173 20.959 5.651 21.357 6.268 C 21.46 6.428 21.555 6.593 21.642 6.762 C 21.977 7.415 22.13 8.107 22.204 8.933 C 22.276 9.738 22.276 10.721 22.276 11.965 V 12.035 C 22.276 13.279 22.276 14.262 22.204 15.067 C 22.13 15.893 21.977 16.584 21.642 17.238 C 21.555 17.407 21.46 17.572 21.357 17.732 C 20.872 18.483 20.201 19.031 19.287 19.62 C 18.708 19.993 18.002 20.401 17.153 20.891 L 17.108 20.917 C 16.03 21.539 15.179 22.031 14.446 22.371 C 13.694 22.72 13.018 22.933 12.285 22.969 C 12.095 22.979 11.905 22.979 11.715 22.969 C 10.981 22.933 10.306 22.72 9.554 22.371 C 8.821 22.031 7.969 21.539 6.892 20.917 L 6.847 20.891 C 6.007 20.406 5.306 20.001 4.73 19.631 C 3.808 19.038 3.131 18.488 2.643 17.732 C 2.54 17.572 2.444 17.407 2.358 17.238 C 2.022 16.584 1.869 15.893 1.796 15.067 C 1.724 14.262 1.724 13.279 1.724 12.035 V 11.965 C 1.724 10.721 1.724 9.738 1.796 8.933 C 1.869 8.107 2.022 7.415 2.358 6.762 C 2.444 6.593 2.54 6.428 2.643 6.268 C 3.041 5.651 3.563 5.173 4.242 4.696 C 4.903 4.231 5.754 3.74 6.831 3.118 L 6.892 3.083 C 7.969 2.461 8.821 1.969 9.554 1.629 C 10.306 1.28 10.981 1.067 11.715 1.031 Z M 18.608 18.272 C 17.964 16.928 16.59 16 15 16 H 9 C 7.41 16 6.036 16.928 5.391 18.272 C 5.44 18.304 5.49 18.336 5.541 18.369 C 6.083 18.718 6.754 19.105 7.612 19.6 C 8.726 20.244 9.52 20.701 10.185 21.01 C 10.837 21.312 11.316 21.448 11.789 21.471 C 11.93 21.478 12.07 21.478 12.211 21.471 C 12.683 21.448 13.163 21.312 13.815 21.01 C 14.48 20.701 15.274 20.244 16.388 19.6 C 17.255 19.1 17.93 18.71 18.475 18.359 C 18.52 18.329 18.565 18.3 18.608 18.272 Z M 12 4.25 C 9.377 4.25 7.25 6.377 7.25 9 C 7.25 11.623 9.377 13.75 12 13.75 C 14.623 13.75 16.75 11.623 16.75 9 C 16.75 6.377 14.623 4.25 12 4.25 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

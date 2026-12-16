@@ -12,17 +12,21 @@ export const Security18 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Security18 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 12 7.25 C 10.481 7.25 9.25 8.481 9.25 10 C 9.25 11.259 10.096 12.32 11.25 12.646 V 16 C 11.25 16.414 11.586 16.75 12 16.75 C 12.414 16.75 12.75 16.414 12.75 16 V 12.646 C 13.904 12.32 14.75 11.259 14.75 10 C 14.75 8.481 13.519 7.25 12 7.25 Z M 10.75 10 C 10.75 9.31 11.31 8.75 12 8.75 C 12.69 8.75 13.25 9.31 13.25 10 C 13.25 10.69 12.69 11.25 12 11.25 C 11.31 11.25 10.75 10.69 10.75 10 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const Security18 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

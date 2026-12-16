@@ -12,17 +12,21 @@ export const Essential33 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Essential33 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 17.731 1.491 C 16.535 0.996 15.375 1.305 14.549 2.034 C 13.743 2.747 13.25 3.855 13.25 5.033 V 5.999 C 13.25 8.898 15.601 11.249 18.5 11.249 H 19.466 C 20.643 11.249 21.752 10.756 22.464 9.95 C 23.194 9.124 23.503 7.963 23.008 6.768 C 22.518 5.585 21.8 4.51 20.894 3.604 C 19.989 2.699 18.914 1.981 17.731 1.491 Z M 14.75 5.033 C 14.75 4.259 15.078 3.569 15.542 3.158 C 15.988 2.765 16.549 2.625 17.157 2.877 C 18.158 3.291 19.068 3.899 19.834 4.665 C 20.6 5.431 21.207 6.341 21.622 7.342 C 21.874 7.949 21.734 8.511 21.34 8.956 C 20.93 9.421 20.24 9.749 19.466 9.749 H 18.5 C 16.429 9.749 14.75 8.07 14.75 5.999 V 5.033 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Essential33 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-pie-wedge" : "ri-hidden")}
         >
         <path d="M 18 13.499 C 19.105 13.499 20.022 14.405 19.779 15.482 C 19.537 16.553 19.099 17.577 18.483 18.499 C 17.494 19.979 16.089 21.133 14.444 21.814 C 12.8 22.495 10.99 22.673 9.244 22.326 C 7.498 21.979 5.895 21.121 4.636 19.863 C 3.377 18.604 2.52 17 2.173 15.255 C 1.826 13.509 2.004 11.699 2.685 10.055 C 3.366 8.41 4.52 7.005 6 6.016 C 6.922 5.399 7.945 4.962 9.016 4.72 C 10.094 4.477 11 5.394 11 6.499 V 8.499 C 11 11.26 13.239 13.499 16 13.499 H 18 Z" className="ri-part ri-part-1" />

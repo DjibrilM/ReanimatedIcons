@@ -12,17 +12,21 @@ export const Essential76 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential76 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 12.75 1 C 12.75 0.586 12.414 0.25 12 0.25 C 11.586 0.25 11.25 0.586 11.25 1 V 4.25 C 9.884 4.254 8.986 4.283 8.223 4.531 C 6.473 5.1 5.1 6.473 4.531 8.223 C 4.283 8.986 4.254 9.884 4.25 11.25 H 1 C 0.586 11.25 0.25 11.586 0.25 12 C 0.25 12.414 0.586 12.75 1 12.75 H 4.25 C 4.254 14.116 4.283 15.014 4.531 15.777 C 5.1 17.527 6.473 18.9 8.223 19.469 C 8.986 19.717 9.884 19.746 11.25 19.75 V 23 C 11.25 23.414 11.586 23.75 12 23.75 C 12.414 23.75 12.75 23.414 12.75 23 V 19.75 C 14.116 19.746 15.014 19.717 15.777 19.469 C 17.527 18.9 18.9 17.527 19.469 15.777 C 19.717 15.014 19.746 14.116 19.75 12.75 H 23 C 23.414 12.75 23.75 12.414 23.75 12 C 23.75 11.586 23.414 11.25 23 11.25 H 19.75 C 19.746 9.884 19.717 8.986 19.469 8.223 C 18.9 6.473 17.527 5.1 15.777 4.531 C 15.014 4.283 14.116 4.254 12.75 4.25 V 1 Z M 8.687 5.958 C 9.212 5.787 9.862 5.756 11.25 5.751 V 6 C 11.25 6.414 11.586 6.75 12 6.75 C 12.414 6.75 12.75 6.414 12.75 6 V 5.751 C 14.138 5.756 14.788 5.787 15.313 5.958 C 16.607 6.378 17.622 7.393 18.042 8.687 C 18.213 9.212 18.244 9.862 18.249 11.25 H 18 C 17.586 11.25 17.25 11.586 17.25 12 C 17.25 12.414 17.586 12.75 18 12.75 H 18.249 C 18.244 14.138 18.213 14.788 18.042 15.313 C 17.622 16.607 16.607 17.622 15.313 18.042 C 14.788 18.213 14.138 18.244 12.75 18.249 V 18 C 12.75 17.586 12.414 17.25 12 17.25 C 11.586 17.25 11.25 17.586 11.25 18 V 18.249 C 9.862 18.244 9.212 18.213 8.687 18.042 C 7.393 17.622 6.378 16.607 5.958 15.313 C 5.787 14.788 5.756 14.138 5.751 12.75 H 6 C 6.414 12.75 6.75 12.414 6.75 12 C 6.75 11.586 6.414 11.25 6 11.25 H 5.751 C 5.756 9.862 5.787 9.212 5.958 8.687 C 6.378 7.393 7.393 6.378 8.687 5.958 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const Essential76 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-shutter-snap ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

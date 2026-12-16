@@ -12,17 +12,21 @@ export const Messages10 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Messages10 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 14.539 1.007 C 15.045 1.015 15.318 1.632 15.108 2.093 C 14.998 2.335 14.762 2.511 14.495 2.507 C 13.989 2.5 13.413 2.5 12.75 2.5 H 10.75 C 9.337 2.5 8.323 2.501 7.527 2.566 C 6.74 2.63 6.232 2.754 5.821 2.963 C 5.021 3.371 4.371 4.021 3.963 4.821 C 3.754 5.232 3.63 5.74 3.566 6.527 C 3.501 7.323 3.5 8.337 3.5 9.75 V 13.978 C 3.5 15.647 4.853 17 6.522 17 H 7.123 C 8.433 17 9.329 18.323 8.842 19.539 C 8.712 19.865 9.087 20.159 9.373 19.955 L 11.983 18.09 L 12.04 18.05 C 12.999 17.374 14.142 17.008 15.316 17 L 15.4 17 C 15.722 17 15.855 17 15.951 16.995 C 18.14 16.892 19.892 15.14 19.995 12.951 C 20 12.855 20 12.737 20 12.449 V 9.75 C 20 9.087 20 8.511 19.993 8.005 C 19.989 7.738 20.165 7.502 20.407 7.392 C 20.868 7.182 21.485 7.455 21.493 7.961 C 21.5 8.486 21.5 9.068 21.5 9.716 V 12.473 C 21.5 12.73 21.5 12.886 21.494 13.022 C 21.353 15.984 18.984 18.353 16.022 18.494 C 15.886 18.5 15.714 18.5 15.429 18.5 H 15.4 L 15.325 18.5 C 14.458 18.506 13.613 18.776 12.904 19.276 L 12.855 19.311 L 10.244 21.176 C 8.74 22.25 6.763 20.698 7.45 18.982 C 7.542 18.751 7.372 18.5 7.123 18.5 H 6.522 C 4.024 18.5 2 16.476 2 13.978 V 9.716 C 2 8.345 2 7.269 2.071 6.405 C 2.143 5.525 2.291 4.798 2.627 4.14 C 3.178 3.058 4.058 2.178 5.14 1.627 C 5.798 1.291 6.525 1.143 7.405 1.071 C 8.269 1 9.345 1 10.716 1 H 12.784 C 13.432 1 14.014 1 14.539 1.007 Z" />
@@ -54,7 +58,7 @@ export const Messages10 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-dots-wave ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

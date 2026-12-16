@@ -12,17 +12,21 @@ export const Arrows41 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Arrows41 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 8.728 4.533 C 9.022 4.241 9.024 3.766 8.733 3.472 C 8.441 3.178 7.966 3.176 7.672 3.467 L 6.231 4.896 C 5.695 5.427 5.247 5.87 4.929 6.267 C 4.594 6.684 4.34 7.121 4.272 7.655 C 4.189 8.305 4.728 8.75 5.251 8.75 H 19 C 19.414 8.75 19.75 8.414 19.75 8 C 19.75 7.586 19.414 7.25 19 7.25 H 6.064 C 6.075 7.236 6.086 7.221 6.098 7.206 C 6.357 6.884 6.743 6.5 7.317 5.931 L 8.728 4.533 Z" />
@@ -49,7 +53,7 @@ export const Arrows41 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-swap-horizontal" : "ri-hidden")}
         >
         <path d="M 8.728 4.533 C 9.022 4.241 9.024 3.766 8.733 3.472 C 8.441 3.178 7.966 3.176 7.672 3.467 L 6.231 4.896 C 5.695 5.427 5.247 5.87 4.929 6.267 C 4.594 6.684 4.34 7.121 4.272 7.655 C 4.189 8.305 4.728 8.75 5.251 8.75 H 19 C 19.414 8.75 19.75 8.414 19.75 8 C 19.75 7.586 19.414 7.25 19 7.25 H 6.064 C 6.075 7.236 6.086 7.221 6.098 7.206 C 6.357 6.884 6.743 6.5 7.317 5.931 L 8.728 4.533 Z" className="ri-part ri-part-1" />

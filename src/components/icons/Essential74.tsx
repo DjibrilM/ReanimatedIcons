@@ -12,17 +12,21 @@ export const Essential74 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential74 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 12.75 7 C 12.75 6.586 12.414 6.25 12 6.25 C 11.586 6.25 11.25 6.586 11.25 7 V 10.618 L 8.78 8.149 C 8.487 7.856 8.012 7.856 7.72 8.149 C 7.427 8.441 7.427 8.916 7.72 9.209 L 9.76 11.25 H 7 C 6.586 11.25 6.25 11.586 6.25 12 C 6.25 12.414 6.586 12.75 7 12.75 H 10.189 L 7.72 15.22 C 7.427 15.513 7.427 15.987 7.72 16.28 C 8.013 16.573 8.487 16.573 8.78 16.28 L 11.25 13.811 V 17 C 11.25 17.414 11.586 17.75 12 17.75 C 12.414 17.75 12.75 17.414 12.75 17 V 14.24 L 14.791 16.28 C 15.083 16.573 15.558 16.573 15.851 16.28 C 16.144 15.987 16.144 15.513 15.851 15.22 L 13.382 12.75 H 17 C 17.414 12.75 17.75 12.414 17.75 12 C 17.75 11.586 17.414 11.25 17 11.25 H 13.811 L 15.851 9.209 C 16.144 8.916 16.144 8.441 15.851 8.149 C 15.559 7.856 15.084 7.856 14.791 8.149 L 12.75 10.189 V 7 Z" />
@@ -51,7 +55,7 @@ export const Essential74 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-spin-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

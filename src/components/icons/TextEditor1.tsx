@@ -12,17 +12,21 @@ export const TextEditor1 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const TextEditor1 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 8.25 7 C 8.25 6.586 8.586 6.25 9 6.25 H 12.984 C 12.994 6.25 13.004 6.25 13.014 6.25 H 17 C 17.414 6.25 17.75 6.586 17.75 7 C 17.75 7.414 17.414 7.75 17 7.75 H 13.615 L 11.915 16.25 H 15 C 15.414 16.25 15.75 16.586 15.75 17 C 15.75 17.414 15.414 17.75 15 17.75 H 11.016 C 11.006 17.75 10.996 17.75 10.986 17.75 H 7 C 6.586 17.75 6.25 17.414 6.25 17 C 6.25 16.586 6.586 16.25 7 16.25 H 10.385 L 12.085 7.75 H 9 C 8.586 7.75 8.25 7.414 8.25 7 Z" />
@@ -51,7 +55,7 @@ export const TextEditor1 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-italic-lean ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

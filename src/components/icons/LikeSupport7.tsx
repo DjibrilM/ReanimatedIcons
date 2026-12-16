@@ -12,17 +12,21 @@ export const LikeSupport7 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const LikeSupport7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 16.744 5.299 C 16.357 5.152 15.924 5.346 15.776 5.734 C 15.629 6.121 15.824 6.554 16.211 6.701 C 16.572 6.838 16.948 7.07 17.327 7.445 C 17.808 7.923 18.113 8.447 18.283 8.998 C 18.405 9.394 18.825 9.615 19.221 9.493 C 19.617 9.371 19.839 8.952 19.717 8.556 C 19.473 7.766 19.037 7.029 18.383 6.38 C 17.866 5.868 17.315 5.516 16.744 5.299 Z" />
@@ -49,7 +53,7 @@ export const LikeSupport7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-heart-beat" : "ri-hidden")}
         >
         <g className="ri-main-shape">

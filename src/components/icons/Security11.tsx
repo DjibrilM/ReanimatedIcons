@@ -12,17 +12,21 @@ export const Security11 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Security11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 12 10.25 C 10.481 10.25 9.25 11.481 9.25 13 C 9.25 14.259 10.096 15.32 11.25 15.646 V 19 C 11.25 19.414 11.586 19.75 12 19.75 C 12.414 19.75 12.75 19.414 12.75 19 V 15.646 C 13.904 15.32 14.75 14.259 14.75 13 C 14.75 11.481 13.519 10.25 12 10.25 Z M 10.75 13 C 10.75 12.31 11.31 11.75 12 11.75 C 12.69 11.75 13.25 12.31 13.25 13 C 13.25 13.69 12.69 14.25 12 14.25 C 11.31 14.25 10.75 13.69 10.75 13 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Security11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-lock-snap" : "ri-hidden")}
         >
         <g className="ri-lock-shackle">

@@ -12,17 +12,21 @@ export const LikeSupport9 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const LikeSupport9 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 16.691 6.205 C 15.947 5.447 15.099 5.2 14.299 5.258 C 13.537 5.314 12.868 5.642 12.399 5.94 C 12.171 6.084 11.829 6.084 11.601 5.94 C 11.132 5.642 10.463 5.314 9.701 5.258 C 8.901 5.2 8.053 5.447 7.309 6.205 C 6.434 7.097 6.165 8.2 6.273 9.288 C 6.378 10.353 6.841 11.413 7.439 12.333 C 8.039 13.258 8.806 14.089 9.581 14.696 C 10.323 15.277 11.197 15.75 12 15.75 C 12.803 15.75 13.677 15.277 14.419 14.696 C 15.194 14.089 15.961 13.258 16.561 12.333 C 17.159 11.413 17.622 10.353 17.727 9.288 C 17.835 8.2 17.566 7.097 16.691 6.205 Z M 13.202 7.206 C 13.569 6.973 13.994 6.785 14.409 6.754 C 14.786 6.727 15.197 6.824 15.62 7.255 C 16.131 7.776 16.307 8.413 16.235 9.141 C 16.16 9.891 15.819 10.722 15.303 11.516 C 14.791 12.306 14.135 13.013 13.494 13.515 C 12.82 14.042 12.284 14.25 12 14.25 C 11.716 14.25 11.18 14.042 10.506 13.515 C 9.865 13.013 9.209 12.306 8.697 11.516 C 8.181 10.722 7.84 9.891 7.765 9.141 C 7.693 8.413 7.869 7.776 8.38 7.255 C 8.803 6.824 9.214 6.727 9.591 6.754 C 10.006 6.785 10.431 6.973 10.798 7.206 C 11.516 7.662 12.484 7.662 13.202 7.206 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const LikeSupport9 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-love-bubble ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

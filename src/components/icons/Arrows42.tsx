@@ -12,17 +12,21 @@ export const Arrows42 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Arrows42 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 16.276 4.064 C 15.673 4.003 15.25 4.498 15.25 5 V 19 C 15.25 19.414 15.586 19.75 16 19.75 C 16.414 19.75 16.75 19.414 16.75 19 L 16.75 5.864 C 16.764 5.875 16.779 5.886 16.793 5.898 C 17.116 6.157 17.5 6.542 18.069 7.117 L 19.467 8.528 C 19.759 8.822 20.234 8.824 20.528 8.532 C 20.822 8.241 20.824 7.766 20.533 7.472 L 19.104 6.031 C 18.573 5.495 18.13 5.047 17.733 4.728 C 17.316 4.394 16.879 4.14 16.345 4.072 C 16.322 4.069 16.299 4.066 16.276 4.064 Z" />
@@ -49,7 +53,7 @@ export const Arrows42 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-swap-vertical" : "ri-hidden")}
         >
         <path d="M 16.276 4.064 C 15.673 4.003 15.25 4.498 15.25 5 V 19 C 15.25 19.414 15.586 19.75 16 19.75 C 16.414 19.75 16.75 19.414 16.75 19 L 16.75 5.864 C 16.764 5.875 16.779 5.886 16.793 5.898 C 17.116 6.157 17.5 6.542 18.069 7.117 L 19.467 8.528 C 19.759 8.822 20.234 8.824 20.528 8.532 C 20.822 8.241 20.824 7.766 20.533 7.472 L 19.104 6.031 C 18.573 5.495 18.13 5.047 17.733 4.728 C 17.316 4.394 16.879 4.14 16.345 4.072 C 16.322 4.069 16.299 4.066 16.276 4.064 Z" className="ri-part ri-part-1" />

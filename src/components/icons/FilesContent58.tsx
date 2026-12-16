@@ -12,17 +12,21 @@ export const FilesContent58 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const FilesContent58 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 15.652 11.652 C 15.945 11.359 15.945 10.884 15.652 10.591 C 15.359 10.298 14.884 10.298 14.591 10.591 L 13 12.182 L 11.409 10.591 C 11.116 10.298 10.641 10.298 10.348 10.591 C 10.055 10.884 10.055 11.359 10.348 11.652 L 11.939 13.243 L 10.348 14.834 C 10.055 15.127 10.055 15.601 10.348 15.894 C 10.641 16.187 11.116 16.187 11.409 15.894 L 13 14.303 L 14.591 15.894 C 14.884 16.187 15.359 16.187 15.652 15.894 C 15.945 15.601 15.945 15.127 15.652 14.834 L 14.061 13.243 L 15.652 11.652 Z" />
@@ -49,7 +53,7 @@ export const FilesContent58 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 21 12 C 21 8.25 21 6.375 20.045 5.061 C 19.737 4.637 19.363 4.263 18.939 3.955 C 17.625 3 15.75 3 12 3 C 11.161 3 10.416 3 9.75 3.011 L 9.75 3.081 C 9.75 3.933 9.75 4.452 9.679 4.899 C 9.29 7.36 7.36 9.29 4.899 9.679 C 4.452 9.75 3.933 9.75 3.081 9.75 L 3.011 9.75 C 3 10.416 3 11.161 3 12 C 3 15.75 3 17.625 3.955 18.939 C 4.263 19.363 4.637 19.737 5.061 20.045 C 6.375 21 8.25 21 12 21 C 15.75 21 17.625 21 18.939 20.045 C 19.363 19.737 19.737 19.363 20.045 18.939 C 21 17.625 21 15.75 21 12 Z M 10.348 11.652 C 10.055 11.359 10.055 10.884 10.348 10.591 C 10.641 10.298 11.116 10.298 11.409 10.591 L 13 12.182 L 14.591 10.591 C 14.884 10.298 15.359 10.298 15.651 10.591 C 15.944 10.884 15.944 11.359 15.651 11.652 L 14.06 13.243 L 15.651 14.834 C 15.944 15.127 15.944 15.601 15.651 15.894 C 15.359 16.187 14.884 16.187 14.591 15.894 L 13 14.303 L 11.409 15.894 C 11.116 16.187 10.641 16.187 10.348 15.894 C 10.055 15.601 10.055 15.127 10.348 14.834 L 11.939 13.243 L 10.348 11.652 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

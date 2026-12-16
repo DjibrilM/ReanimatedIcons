@@ -12,17 +12,21 @@ export const Money7 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Money7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 15.636 12.114 C 15.222 12.114 14.886 12.449 14.886 12.864 C 14.886 13.278 15.222 13.614 15.636 13.614 H 18.363 C 18.778 13.614 19.113 13.278 19.113 12.864 C 19.113 12.449 18.778 12.114 18.363 12.114 H 15.636 Z" />
@@ -49,7 +53,7 @@ export const Money7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-wallet" : "ri-hidden")}
         >
         <path d="M 18.994 4.642 C 18.381 4.449 17.692 4.355 16.896 4.306 C 15.986 4.25 14.88 4.25 13.523 4.25 H 10.461 C 8.857 4.25 7.6 4.25 6.596 4.345 C 5.573 4.443 4.735 4.645 3.996 5.097 C 3.222 5.571 2.572 6.222 2.097 6.996 C 2.081 7.023 2.064 7.051 2.048 7.078 C 2.125 5.635 2.327 4.679 2.855 3.923 C 3.13 3.527 3.465 3.178 3.844 2.891 C 5.02 2 6.698 2 10.053 2 H 15.422 C 17.109 2 17.953 2 18.477 2.546 C 18.879 2.966 18.973 3.582 18.994 4.642 Z" className="ri-part ri-part-1" />

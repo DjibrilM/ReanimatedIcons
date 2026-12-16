@@ -12,17 +12,21 @@ export const Users5 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Users5 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 11 2.25 C 8.377 2.25 6.25 4.377 6.25 7 C 6.25 9.623 8.377 11.75 11 11.75 C 13.623 11.75 15.75 9.623 15.75 7 C 15.75 4.377 13.623 2.25 11 2.25 Z M 7.75 7 C 7.75 5.205 9.205 3.75 11 3.75 C 12.795 3.75 14.25 5.205 14.25 7 C 14.25 8.795 12.795 10.25 11 10.25 C 9.205 10.25 7.75 8.795 7.75 7 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -50,7 +54,7 @@ export const Users5 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-user-plus-spin" : "ri-hidden")}
         >
         <path d="M 18.75 15 C 18.75 14.586 18.414 14.25 18 14.25 C 17.586 14.25 17.25 14.586 17.25 15 V 17.25 H 15 C 14.586 17.25 14.25 17.586 14.25 18 C 14.25 18.414 14.586 18.75 15 18.75 H 17.25 V 21 C 17.25 21.414 17.586 21.75 18 21.75 C 18.414 21.75 18.75 21.414 18.75 21 V 18.75 H 21 C 21.414 18.75 21.75 18.414 21.75 18 C 21.75 17.586 21.414 17.25 21 17.25 H 18.75 V 15 Z" style={{ transformOrigin: "18px 18px" }} className="ri-badge-part" />

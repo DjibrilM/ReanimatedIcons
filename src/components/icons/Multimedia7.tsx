@@ -12,17 +12,21 @@ export const Multimedia7 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Multimedia7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 10.781 8.62 C 10.084 8.191 9.515 7.841 9.045 7.61 C 8.574 7.378 8.083 7.203 7.566 7.261 C 6.819 7.345 6.156 7.761 5.732 8.383 C 5.444 8.805 5.344 9.317 5.297 9.862 C 5.25 10.405 5.25 11.102 5.25 11.964 V 12.036 C 5.25 12.898 5.25 13.595 5.297 14.138 C 5.344 14.683 5.444 15.195 5.732 15.617 C 6.156 16.239 6.819 16.655 7.566 16.739 C 8.083 16.797 8.574 16.622 9.045 16.39 C 9.515 16.159 10.084 15.809 10.781 15.38 L 10.847 15.34 C 11.544 14.91 12.113 14.56 12.535 14.243 C 12.963 13.92 13.334 13.564 13.533 13.088 C 13.822 12.394 13.822 11.606 13.533 10.912 C 13.334 10.436 12.963 10.08 12.535 9.757 C 12.113 9.44 11.544 9.09 10.847 8.66 L 10.781 8.62 Z M 7.733 8.752 C 7.812 8.743 7.981 8.758 8.384 8.956 C 8.781 9.151 9.289 9.463 10.028 9.918 C 10.766 10.372 11.274 10.686 11.632 10.956 C 11.991 11.226 12.104 11.384 12.149 11.49 C 12.284 11.814 12.284 12.186 12.149 12.51 C 12.104 12.616 11.991 12.774 11.632 13.044 C 11.274 13.314 10.766 13.628 10.028 14.082 C 9.289 14.537 8.781 14.849 8.384 15.044 C 7.981 15.242 7.812 15.257 7.733 15.248 C 7.442 15.215 7.161 15.051 6.972 14.772 C 6.907 14.678 6.832 14.486 6.791 14.009 C 6.751 13.538 6.75 12.907 6.75 12 C 6.75 11.093 6.751 10.462 6.791 9.991 C 6.832 9.514 6.907 9.322 6.972 9.228 C 7.161 8.949 7.442 8.785 7.733 8.752 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const Multimedia7 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-play-press ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

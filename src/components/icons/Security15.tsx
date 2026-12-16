@@ -12,17 +12,21 @@ export const Security15 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Security15 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 14.026 8.758 C 13.393 6.747 10.607 6.747 9.975 8.758 C 9.885 9.045 9.636 9.216 9.38 9.216 C 7.271 9.216 6.508 11.93 8.12 13.14 C 8.343 13.307 8.447 13.616 8.356 13.906 C 8.046 14.891 8.443 15.813 9.121 16.322 C 9.803 16.833 10.804 16.95 11.641 16.322 C 11.857 16.16 12.144 16.16 12.36 16.322 C 13.197 16.95 14.198 16.833 14.879 16.322 C 15.557 15.813 15.955 14.891 15.645 13.906 C 15.554 13.616 15.658 13.307 15.88 13.14 C 17.492 11.93 16.729 9.216 14.62 9.216 C 14.364 9.216 14.116 9.045 14.026 8.758 Z M 11.406 9.208 C 11.598 8.597 12.403 8.597 12.595 9.208 C 12.873 10.094 13.683 10.716 14.62 10.716 C 14.91 10.716 15.127 10.895 15.215 11.175 C 15.303 11.456 15.231 11.752 14.98 11.94 C 14.236 12.498 13.936 13.474 14.214 14.356 C 14.316 14.682 14.194 14.961 13.979 15.122 C 13.767 15.281 13.503 15.304 13.26 15.122 C 12.511 14.559 11.49 14.559 10.74 15.122 C 10.498 15.304 10.233 15.281 10.022 15.122 C 9.807 14.961 9.684 14.682 9.786 14.356 C 10.064 13.474 9.764 12.498 9.021 11.94 C 8.769 11.752 8.697 11.456 8.786 11.175 C 8.874 10.895 9.09 10.716 9.38 10.716 C 10.318 10.716 11.127 10.094 11.406 9.208 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Security15 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-star-twinkle" : "ri-hidden")}
         >
         <path d="M 11.406 9.208 C 11.598 8.597 12.403 8.597 12.595 9.208 C 12.873 10.094 13.683 10.716 14.62 10.716 C 14.91 10.716 15.127 10.895 15.215 11.175 C 15.303 11.456 15.231 11.752 14.98 11.94 C 14.236 12.498 13.936 13.474 14.214 14.356 C 14.316 14.682 14.194 14.961 13.979 15.122 C 13.767 15.281 13.503 15.304 13.26 15.122 C 12.51 14.559 11.49 14.559 10.74 15.122 C 10.498 15.304 10.233 15.281 10.022 15.122 C 9.807 14.961 9.684 14.682 9.786 14.356 C 10.064 13.474 9.764 12.498 9.021 11.94 C 8.769 11.752 8.697 11.456 8.786 11.175 C 8.874 10.895 9.09 10.716 9.38 10.716 C 10.318 10.716 11.127 10.094 11.406 9.208 Z" className="ri-part ri-part-1" />

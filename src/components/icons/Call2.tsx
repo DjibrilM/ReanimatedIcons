@@ -12,17 +12,21 @@ export const Call2 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Call2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 12.99 2.75 C 13.851 2.75 14.232 2.751 14.546 2.779 C 18.039 3.092 20.808 5.86 21.121 9.353 C 21.149 9.668 21.15 10.049 21.15 10.91 V 11.899 C 21.15 12.314 21.485 12.649 21.9 12.649 C 22.314 12.649 22.65 12.314 22.65 11.899 V 10.859 C 22.65 10.062 22.65 9.609 22.615 9.22 C 22.237 5.004 18.896 1.662 14.68 1.285 C 14.29 1.25 13.837 1.25 13.04 1.25 H 12 C 11.586 1.25 11.25 1.586 11.25 2 C 11.25 2.414 11.586 2.75 12 2.75 L 12.99 2.75 Z" />
@@ -50,7 +54,7 @@ export const Call2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-call-ring" : "ri-hidden")}
         >
         <g className="ri-main-shape">

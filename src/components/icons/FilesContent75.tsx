@@ -12,17 +12,21 @@ export const FilesContent75 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const FilesContent75 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 9 13.25 C 8.586 13.25 8.25 13.586 8.25 14 C 8.25 14.414 8.586 14.75 9 14.75 H 15 C 15.414 14.75 15.75 14.414 15.75 14 C 15.75 13.586 15.414 13.25 15 13.25 H 9 Z" />
@@ -49,7 +53,7 @@ export const FilesContent75 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 3.955 7.061 C 3 8.375 3 10.25 3 14 C 3 17.75 3 19.625 3.955 20.939 C 4.263 21.363 4.637 21.737 5.061 22.045 C 6.375 23 8.25 23 12 23 C 15.75 23 17.625 23 18.939 22.045 C 19.363 21.737 19.737 21.363 20.045 20.939 C 21 19.625 21 17.75 21 14 C 21 10.25 21 8.375 20.045 7.061 C 19.737 6.637 19.363 6.263 18.939 5.955 C 18.916 5.938 18.893 5.922 18.869 5.906 C 17.558 5 15.684 5 12 5 C 8.316 5 6.442 5 5.131 5.906 C 5.107 5.922 5.084 5.938 5.061 5.955 C 4.637 6.263 4.263 6.637 3.955 7.061 Z M 9 13.25 C 8.586 13.25 8.25 13.586 8.25 14 C 8.25 14.414 8.586 14.75 9 14.75 H 15 C 15.414 14.75 15.75 14.414 15.75 14 C 15.75 13.586 15.414 13.25 15 13.25 H 9 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

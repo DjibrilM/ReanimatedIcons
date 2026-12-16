@@ -12,17 +12,21 @@ export const Multimedia39 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Multimedia39 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 8.25 12 C 8.25 10.481 9.481 9.25 11 9.25 H 14.76 C 15.174 9.25 15.51 9.586 15.51 10 C 15.51 10.414 15.174 10.75 14.76 10.75 H 11 C 10.31 10.75 9.75 11.31 9.75 12 V 13 C 9.75 13.138 9.862 13.25 10 13.25 H 14 C 14.966 13.25 15.75 14.034 15.75 15 V 16 C 15.75 17.519 14.519 18.75 13 18.75 H 9 C 8.586 18.75 8.25 18.414 8.25 18 C 8.25 17.586 8.586 17.25 9 17.25 H 13 C 13.69 17.25 14.25 16.69 14.25 16 V 15 C 14.25 14.862 14.138 14.75 14 14.75 H 10 C 9.034 14.75 8.25 13.966 8.25 13 V 12 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Multimedia39 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-spin-refresh" : "ri-hidden")}
         >
         <path d="M 8.25 12 C 8.25 10.481 9.481 9.25 11 9.25 H 14.76 C 15.174 9.25 15.51 9.586 15.51 10 C 15.51 10.414 15.174 10.75 14.76 10.75 H 11 C 10.31 10.75 9.75 11.31 9.75 12 V 13 C 9.75 13.138 9.862 13.25 10 13.25 H 14 C 14.966 13.25 15.75 14.034 15.75 15 V 16 C 15.75 17.519 14.519 18.75 13 18.75 H 9 C 8.586 18.75 8.25 18.414 8.25 18 C 8.25 17.586 8.586 17.25 9 17.25 H 13 C 13.69 17.25 14.25 16.69 14.25 16 V 15 C 14.25 14.862 14.138 14.75 14 14.75 H 10 C 9.034 14.75 8.25 13.966 8.25 13 V 12 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

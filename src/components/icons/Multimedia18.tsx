@@ -12,17 +12,21 @@ export const Multimedia18 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Multimedia18 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 5.75 6 C 5.75 5.586 5.414 5.25 5 5.25 C 4.586 5.25 4.25 5.586 4.25 6 V 18 C 4.25 18.414 4.586 18.75 5 18.75 C 5.414 18.75 5.75 18.414 5.75 18 L 5.75 6 Z" />
@@ -49,7 +53,7 @@ export const Multimedia18 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-left" : "ri-hidden")}
         >
         <path d="M 5.75 6 C 5.75 5.586 5.414 5.25 5 5.25 C 4.586 5.25 4.25 5.586 4.25 6 V 18 C 4.25 18.414 4.586 18.75 5 18.75 C 5.414 18.75 5.75 18.414 5.75 18 L 5.75 6 Z" className="ri-part ri-part-1" />

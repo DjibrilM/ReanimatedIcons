@@ -12,17 +12,21 @@ export const Arrows38 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Arrows38 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 21.406 0.997 C 21.404 0.582 21.067 0.248 20.653 0.25 C 20.238 0.252 19.904 0.589 19.906 1.003 L 19.915 2.989 C 19.918 3.757 19.92 4.286 19.881 4.689 C 17.919 2.575 15.114 1.25 12 1.25 C 6.063 1.25 1.25 6.063 1.25 12 C 1.25 12.414 1.586 12.75 2 12.75 C 2.414 12.75 2.75 12.414 2.75 12 C 2.75 6.891 6.891 2.75 12 2.75 C 14.749 2.75 17.218 3.949 18.914 5.854 C 18.864 5.862 18.811 5.869 18.753 5.876 C 18.341 5.921 17.798 5.919 16.988 5.916 L 15.003 5.907 C 14.588 5.905 14.251 6.239 14.249 6.654 C 14.247 7.068 14.582 7.405 14.996 7.407 L 17.025 7.416 C 17.78 7.419 18.409 7.422 18.916 7.367 C 19.446 7.309 19.936 7.179 20.361 6.85 C 20.544 6.709 20.708 6.545 20.849 6.362 C 21.178 5.937 21.308 5.447 21.366 4.916 C 21.421 4.41 21.418 3.781 21.415 3.026 L 21.406 0.997 Z" />
@@ -49,7 +53,7 @@ export const Arrows38 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-spin-refresh" : "ri-hidden")}
         >
         <path d="M 21.406 0.997 C 21.404 0.582 21.067 0.248 20.653 0.25 C 20.238 0.252 19.904 0.589 19.906 1.003 L 19.915 2.989 C 19.918 3.757 19.92 4.286 19.881 4.689 C 17.919 2.575 15.114 1.25 12 1.25 C 6.063 1.25 1.25 6.063 1.25 12 C 1.25 12.414 1.586 12.75 2 12.75 C 2.414 12.75 2.75 12.414 2.75 12 C 2.75 6.891 6.891 2.75 12 2.75 C 14.749 2.75 17.218 3.949 18.914 5.854 C 18.864 5.862 18.811 5.869 18.753 5.876 C 18.341 5.921 17.798 5.919 16.988 5.916 L 15.003 5.907 C 14.588 5.905 14.251 6.239 14.249 6.654 C 14.247 7.068 14.582 7.405 14.996 7.407 L 17.025 7.416 C 17.78 7.419 18.409 7.422 18.916 7.367 C 19.446 7.309 19.936 7.179 20.361 6.85 C 20.544 6.709 20.708 6.545 20.849 6.362 C 21.178 5.937 21.308 5.447 21.366 4.916 C 21.421 4.41 21.418 3.781 21.415 3.026 L 21.406 0.997 Z" className="ri-part ri-part-1" />

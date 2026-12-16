@@ -12,17 +12,21 @@ export const Arrows8 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Arrows8 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 13.328 7.467 C 13.034 7.176 12.559 7.178 12.267 7.472 C 11.976 7.766 11.978 8.241 12.272 8.533 L 13.682 9.931 C 14.257 10.5 14.643 10.884 14.902 11.206 C 14.914 11.221 14.925 11.236 14.936 11.25 L 8 11.25 C 7.586 11.25 7.25 11.586 7.25 12 C 7.25 12.414 7.586 12.75 8 12.75 L 14.936 12.75 C 14.925 12.764 14.914 12.779 14.902 12.794 C 14.643 13.116 14.257 13.5 13.682 14.069 L 12.272 15.467 C 11.978 15.759 11.976 16.234 12.267 16.528 C 12.559 16.822 13.034 16.824 13.328 16.533 L 14.769 15.104 C 15.305 14.573 15.752 14.13 16.071 13.733 C 16.406 13.316 16.66 12.879 16.728 12.345 C 16.743 12.231 16.75 12.115 16.75 12 C 16.75 11.885 16.743 11.769 16.728 11.655 C 16.66 11.121 16.406 10.684 16.071 10.267 C 15.752 9.87 15.305 9.427 14.769 8.896 L 13.328 7.467 Z" />
@@ -51,7 +55,7 @@ export const Arrows8 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-right ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

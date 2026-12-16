@@ -12,17 +12,21 @@ export const FilesContent46 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const FilesContent46 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 11.794 10.098 C 11.779 10.086 11.764 10.075 11.75 10.064 V 17 C 11.75 17.414 11.414 17.75 11 17.75 C 10.586 17.75 10.25 17.414 10.25 17 V 10.064 C 10.236 10.075 10.221 10.086 10.206 10.098 C 9.884 10.357 9.5 10.743 8.931 11.318 L 7.533 12.728 C 7.241 13.022 6.766 13.024 6.472 12.733 C 6.178 12.441 6.176 11.966 6.467 11.672 L 7.896 10.231 C 8.427 9.695 8.87 9.248 9.267 8.929 C 9.684 8.594 10.121 8.34 10.655 8.272 C 10.884 8.243 11.116 8.243 11.345 8.272 C 11.879 8.34 12.316 8.594 12.733 8.929 C 13.13 9.248 13.573 9.695 14.104 10.231 L 15.533 11.672 C 15.824 11.966 15.822 12.441 15.528 12.733 C 15.234 13.024 14.759 13.022 14.467 12.728 L 13.069 11.318 C 12.5 10.743 12.116 10.357 11.794 10.098 Z" />
@@ -51,7 +55,7 @@ export const FilesContent46 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-up ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

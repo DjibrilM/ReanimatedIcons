@@ -12,17 +12,21 @@ export const Messages22 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Messages22 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 11.108 9.858 C 11.108 9.444 11.444 9.108 11.858 9.108 L 15.858 9.108 C 16.272 9.108 16.608 9.444 16.608 9.858 C 16.608 10.272 16.272 10.608 15.858 10.608 H 11.858 C 11.444 10.608 11.108 10.272 11.108 9.858 Z" />
@@ -50,7 +54,7 @@ export const Messages22 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 20.891 15.928 C 23.307 12.018 21.343 7.201 19.071 4.929 C 15.166 1.024 8.834 1.024 4.929 4.929 C 1.024 8.834 1.024 15.166 4.929 19.071 C 7.297 21.439 12.027 23.316 15.928 20.891 C 16.144 20.757 16.252 20.69 16.335 20.657 C 16.492 20.594 16.613 20.576 16.781 20.589 C 16.87 20.596 16.97 20.622 17.17 20.674 C 18.427 21 19.056 21.163 19.509 21.07 C 20.296 20.91 20.91 20.296 21.07 19.509 C 21.163 19.056 21 18.427 20.674 17.17 C 20.622 16.97 20.596 16.87 20.589 16.782 C 20.576 16.613 20.594 16.494 20.656 16.336 C 20.689 16.254 20.756 16.145 20.891 15.928 Z M 11.858 9.108 C 11.444 9.108 11.108 9.444 11.108 9.858 C 11.108 10.272 11.444 10.608 11.858 10.608 H 15.858 C 16.272 10.608 16.608 10.272 16.608 9.858 C 16.608 9.444 16.272 9.108 15.858 9.108 L 11.858 9.108 Z M 7.858 13.108 C 7.444 13.108 7.108 13.444 7.108 13.858 C 7.108 14.272 7.444 14.608 7.858 14.608 H 15.858 C 16.272 14.608 16.608 14.272 16.608 13.858 C 16.608 13.444 16.272 13.108 15.858 13.108 H 7.858 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

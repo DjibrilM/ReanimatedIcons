@@ -12,17 +12,21 @@ export const Users12 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Users12 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 12 4.25 C 9.377 4.25 7.25 6.377 7.25 9 C 7.25 11.623 9.377 13.75 12 13.75 C 14.623 13.75 16.75 11.623 16.75 9 C 16.75 6.377 14.623 4.25 12 4.25 Z M 8.75 9 C 8.75 7.205 10.205 5.75 12 5.75 C 13.795 5.75 15.25 7.205 15.25 9 C 15.25 10.795 13.795 12.25 12 12.25 C 10.205 12.25 8.75 10.795 8.75 9 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -49,7 +53,7 @@ export const Users12 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 18.923 19.216 C 20.82 17.396 22 14.836 22 12 C 22 6.477 17.523 2 12 2 C 6.477 2 2 6.477 2 12 C 2 14.836 3.18 17.396 5.077 19.216 M 18.923 19.216 C 17.126 20.94 14.687 22 12 22 C 9.313 22 6.874 20.94 5.077 19.216 M 18.923 19.216 C 18.559 17.382 16.941 16 15 16 H 9 C 7.059 16 5.441 17.382 5.077 19.216 M 16 9 C 16 11.209 14.209 13 12 13 C 9.791 13 8 11.209 8 9 C 8 6.791 9.791 5 12 5 C 14.209 5 16 6.791 16 9 Z" className="ri-part ri-part-1" />

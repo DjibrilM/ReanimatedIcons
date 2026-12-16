@@ -12,17 +12,21 @@ export const FilesContent59 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const FilesContent59 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 13.75 9 C 13.75 8.586 13.414 8.25 13 8.25 C 12.586 8.25 12.25 8.586 12.25 9 V 15.936 C 12.236 15.925 12.221 15.914 12.206 15.902 C 11.884 15.643 11.5 15.257 10.931 14.682 L 9.533 13.272 C 9.241 12.978 8.766 12.976 8.472 13.267 C 8.178 13.559 8.176 14.034 8.467 14.328 L 9.896 15.769 C 10.427 16.305 10.87 16.752 11.267 17.071 C 11.684 17.406 12.121 17.66 12.655 17.728 C 12.884 17.757 13.116 17.757 13.345 17.728 C 13.879 17.66 14.316 17.406 14.733 17.071 C 15.13 16.752 15.573 16.305 16.104 15.769 L 17.533 14.328 C 17.824 14.034 17.822 13.559 17.528 13.267 C 17.234 12.976 16.759 12.978 16.467 13.272 L 15.069 14.682 C 14.5 15.257 14.116 15.643 13.794 15.902 C 13.779 15.914 13.764 15.925 13.75 15.936 V 9 Z" />
@@ -49,7 +53,7 @@ export const FilesContent59 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 21 12 C 21 8.25 21 6.375 20.045 5.061 C 19.737 4.637 19.363 4.263 18.939 3.955 C 17.625 3 15.75 3 12 3 C 11.161 3 10.416 3 9.75 3.011 L 9.75 3.081 C 9.75 3.933 9.75 4.452 9.679 4.899 C 9.29 7.36 7.36 9.29 4.899 9.679 C 4.452 9.75 3.933 9.75 3.081 9.75 L 3.011 9.75 C 3 10.416 3 11.161 3 12 C 3 15.75 3 17.625 3.955 18.939 C 4.263 19.363 4.637 19.737 5.061 20.045 C 6.375 21 8.25 21 12 21 C 15.75 21 17.625 21 18.939 20.045 C 19.363 19.737 19.737 19.363 20.045 18.939 C 21 17.625 21 15.75 21 12 Z M 12.25 9 C 12.25 8.586 12.586 8.25 13 8.25 C 13.414 8.25 13.75 8.586 13.75 9 V 15.936 C 13.764 15.925 13.779 15.914 13.794 15.902 C 14.116 15.643 14.5 15.257 15.069 14.682 L 16.467 13.272 C 16.759 12.978 17.234 12.976 17.528 13.267 C 17.822 13.559 17.824 14.034 17.533 14.328 L 16.104 15.769 C 15.573 16.305 15.13 16.752 14.733 17.071 C 14.316 17.406 13.879 17.66 13.345 17.728 C 13.116 17.757 12.884 17.757 12.655 17.728 C 12.121 17.66 11.684 17.406 11.267 17.071 C 10.87 16.752 10.427 16.305 9.896 15.769 L 8.467 14.328 C 8.176 14.034 8.178 13.559 8.472 13.267 C 8.766 12.976 9.241 12.978 9.533 13.272 L 10.931 14.682 C 11.5 15.257 11.884 15.643 12.206 15.902 C 12.221 15.914 12.236 15.925 12.25 15.936 V 9 Z" fillRule="evenodd" clipRule="evenodd" className="ri-part ri-part-1" />

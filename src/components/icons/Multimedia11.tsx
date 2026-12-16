@@ -12,17 +12,21 @@ export const Multimedia11 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Multimedia11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 8.5 12.25 C 6.705 12.25 5.25 13.705 5.25 15.5 C 5.25 17.295 6.705 18.75 8.5 18.75 C 10.295 18.75 11.75 17.295 11.75 15.5 C 11.75 13.705 10.295 12.25 8.5 12.25 Z M 6.75 15.5 C 6.75 14.534 7.534 13.75 8.5 13.75 C 9.466 13.75 10.25 14.534 10.25 15.5 C 10.25 16.466 9.466 17.25 8.5 17.25 C 7.534 17.25 6.75 16.466 6.75 15.5 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -53,7 +57,7 @@ export const Multimedia11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-sunrise-mountain ri-has-cutouts" : "ri-hidden")}
         >
         <defs>
