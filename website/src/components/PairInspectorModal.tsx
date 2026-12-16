@@ -91,7 +91,7 @@ export function PairInspectorModal({
                   ? `${window.location.origin}/pairs?pair=${encodeURIComponent(pair.id)}`
                   : `https://reanimated-icons.jibrilm.com/pairs?pair=${encodeURIComponent(pair.id)}`
               }
-              label="Share Link"
+              label="Share Icon"
               copiedLabel="Link Copied!"
               size="sm"
               variant="gray"

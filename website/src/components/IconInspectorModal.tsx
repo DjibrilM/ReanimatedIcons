@@ -74,7 +74,7 @@ export function IconInspectorModal({
                   ? `${window.location.origin}/explorer?icon=${encodeURIComponent(entry.codeName)}`
                   : `https://reanimated-icons.jibrilm.com/explorer?icon=${encodeURIComponent(entry.codeName)}`
               }
-              label="Share Link"
+              label="Share Icon"
               copiedLabel="Link Copied!"
               size="sm"
               variant="gray"
