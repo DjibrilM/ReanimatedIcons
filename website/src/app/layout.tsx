@@ -12,7 +12,7 @@ const figtree = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "reanimated-icons — High-End Animated SVG Icons",
+  title: "reanimated-icons — Animated SVG Icons",
   description:
     "Handcrafted outline, linear, and solid SVG icon pairs with fluid water-fill and part-level micro-animations.",
 };

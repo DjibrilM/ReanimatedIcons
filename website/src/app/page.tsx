@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
             <h1 className="text-3xl font-extrabold tracking-tight text-[#181818] sm:text-5xl">
-              High-end animated icons built for tactile interfaces.
+              Animated SVG icons built for tactile interfaces.
             </h1>
             <p className="text-sm font-medium leading-relaxed text-[#8E8E93] sm:text-base">
               Every icon ships as a matched Outline and Fill pair with

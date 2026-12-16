@@ -304,6 +304,17 @@ export default function DocsPage() {
               controls. Import only what you use, load the stylesheet once, and
               animate via props or refs.
             </p>
+            <p className="text-xs font-semibold text-[#8E8E93]">
+              Website:{" "}
+              <a
+                href="https://reanimated-icons.jibrilm.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#181818] underline decoration-black/20 underline-offset-4 hover:decoration-black"
+              >
+                https://reanimated-icons.jibrilm.com/
+              </a>
+            </p>
 
             {/* Mobile Section Pills */}
             <div className="flex flex-wrap gap-1.5 pt-1 lg:hidden">

@@ -33,7 +33,7 @@ body {
   display: none;
 }
 
-/* ── High-End Icon Choreography Library ──────────────────────────────────────── */
+/* ── Icon Choreography Library ───────────────────────────────────────────────── */
 
 /* 1. Bottom-to-Top Sloshing Water Fill + Synchronized Outline Drain */
 @keyframes riWaterFill {
