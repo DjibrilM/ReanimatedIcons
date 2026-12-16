@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential5.css";
 
+/**
+ * ShieldAlert (`Essential5`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ * - Aliases: ShieldWarning
+ */
 export const Essential5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential5(
     {

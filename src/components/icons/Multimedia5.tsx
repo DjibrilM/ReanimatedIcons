@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia5.css";
 
+/**
+ * VolumeLow (`Multimedia5`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `text-type`
+ */
 export const Multimedia5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia5(
     {

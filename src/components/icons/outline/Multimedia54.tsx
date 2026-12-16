@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia54`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `mic-pulse`
+ */
 export function Multimedia54({
   size = 24,
   color = "currentColor",

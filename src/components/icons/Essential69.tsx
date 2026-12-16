@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential69.css";
 
+/**
+ * `Essential69`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `gear-spin`
+ */
 export const Essential69 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential69(
     {

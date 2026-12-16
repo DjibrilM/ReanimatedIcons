@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential22`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `water-fill`
+ */
 export function Essential22({
   size = 24,
   color = "currentColor",

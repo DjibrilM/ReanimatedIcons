@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Camera (`Multimedia9`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `slash-strike`
+ */
 export function Multimedia9({
   size = 24,
   color = "currentColor",

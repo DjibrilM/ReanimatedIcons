@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Shop6`
+ *
+ * - Category: `Shop`
+ * - Animation preset: `water-fill`
+ */
 export function Shop6({
   size = 24,
   color = "currentColor",

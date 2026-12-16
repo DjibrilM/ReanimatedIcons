@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential53.css";
 
+/**
+ * `Essential53`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `dots-wave`
+ */
 export const Essential53 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential53(
     {

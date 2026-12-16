@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Arrows42`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `swap-vertical`
+ */
 export function Arrows42({
   size = 24,
   color = "currentColor",

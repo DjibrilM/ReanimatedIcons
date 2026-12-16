@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential32.css";
 
+/**
+ * `Essential32`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `compass-spin`
+ */
 export const Essential32 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential32(
     {

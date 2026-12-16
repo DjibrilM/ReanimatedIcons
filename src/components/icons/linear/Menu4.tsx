@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Menu4`
+ *
+ * - Category: `Menu`
+ * - Animation preset: `water-fill`
+ */
 export function Menu4({
   size = 24,
   color = "currentColor",

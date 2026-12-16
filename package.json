@@ -1,27 +1,27 @@
 {
   "name": "reanimated-icons",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "description": "Animated SVG icon pairs (Outline & Fill) and two-state transition pairs with zero runtime dependencies.",
   "homepage": "https://reanimated-icons.jibrilm.com/",
   "type": "module",
-  "main": "./dist/motions/index.cjs",
-  "module": "./dist/motions/index.js",
+  "main": "./dist/cjs/motions/index.cjs",
+  "module": "./dist/esm/motions/index.js",
   "types": "./dist/motions/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/motions/index.d.ts",
-      "import": "./dist/motions/index.js",
-      "require": "./dist/motions/index.cjs"
+      "import": "./dist/esm/motions/index.js",
+      "require": "./dist/cjs/motions/index.cjs"
     },
     "./motions": {
       "types": "./dist/motions/index.d.ts",
-      "import": "./dist/motions/index.js",
-      "require": "./dist/motions/index.cjs"
+      "import": "./dist/esm/motions/index.js",
+      "require": "./dist/cjs/motions/index.cjs"
     },
     "./pairs": {
       "types": "./dist/pairs/index.d.ts",
-      "import": "./dist/pairs/index.js",
-      "require": "./dist/pairs/index.cjs"
+      "import": "./dist/esm/pairs/index.js",
+      "require": "./dist/cjs/pairs/index.cjs"
     },
     "./styles.css": "./dist/styles.css",
     "./motions.css": "./dist/styles.css"
@@ -33,7 +33,10 @@
     "./dist/styles.css"
   ],
   "scripts": {
-    "build": "rollup -c",
+    "build": "rm -rf dist && rollup -c",
+    "prepublishOnly": "pnpm run typecheck && pnpm run build",
+    "pack:release": "mkdir -p releases && pnpm run prepublishOnly && pnpm pack --pack-destination releases",
+    "release": "pnpm run pack:release && npm publish ./releases/reanimated-icons-$npm_package_version.tgz --access public",
     "dev": "rollup -c -w",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
@@ -76,6 +79,14 @@
     "motion",
     "reanimated-icons"
   ],
+  "author": "DjibrilM",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DjibrilM/reanimated-icons.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DjibrilM/reanimated-icons/issues"
+  },
   "packageManager": "pnpm@10.33.2+sha512.a90faf6feeab71ad6c6e57f94e0fe1a12f5dcc22cd754db40ae9593eb6a3e0b6b12e3540218bb37ae083404b1f2ce6db2a4121e979829b4aff94b99f49da1cf8"
 }

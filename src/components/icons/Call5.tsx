@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Call5.css";
 
+/**
+ * CallSilent (`Call5`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `slash-strike`
+ */
 export const Call5 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Call5(
     {

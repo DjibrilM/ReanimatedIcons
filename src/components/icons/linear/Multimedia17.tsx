@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia17`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `rewind-back`
+ */
 export function Multimedia17({
   size = 24,
   color = "currentColor",

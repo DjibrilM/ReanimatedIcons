@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Money5`
+ *
+ * - Category: `Money`
+ * - Animation preset: `star-twinkle`
+ */
 export function Money5({
   size = 24,
   color = "currentColor",

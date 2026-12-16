@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Users13.css";
 
+/**
+ * `Users13`
+ *
+ * - Category: `Users`
+ * - Animation preset: `water-fill`
+ */
 export const Users13 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Users13(
     {

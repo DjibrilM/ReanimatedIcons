@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Users12`
+ *
+ * - Category: `Users`
+ * - Animation preset: `water-fill`
+ */
 export function Users12({
   size = 24,
   color = "currentColor",

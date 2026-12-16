@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia15.css";
 
+/**
+ * `Multimedia15`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `play-press`
+ */
 export const Multimedia15 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia15(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Money7`
+ *
+ * - Category: `Money`
+ * - Animation preset: `wallet`
+ */
 export function Money7({
   size = 24,
   color = "currentColor",

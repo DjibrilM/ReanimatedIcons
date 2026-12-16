@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Arrows43`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-diag-up`
+ */
 export function Arrows43({
   size = 24,
   color = "currentColor",

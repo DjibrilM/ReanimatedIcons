@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * CallMissed (`Call4`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `mute-shake`
+ */
 export function Call4({
   size = 24,
   color = "currentColor",

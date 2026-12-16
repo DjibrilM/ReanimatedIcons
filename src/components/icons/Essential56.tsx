@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential56.css";
 
+/**
+ * `Essential56`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `snake-wave`
+ */
 export const Essential56 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential56(
     {

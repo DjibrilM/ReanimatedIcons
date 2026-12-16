@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/LikeSupport12.css";
 
+/**
+ * `LikeSupport12`
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `inner-pop`
+ */
 export const LikeSupport12 = forwardRef<MotionIconHandle, MotionIconProps>(
   function LikeSupport12(
     {

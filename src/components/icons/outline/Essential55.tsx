@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential55`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `question-tilt`
+ */
 export function Essential55({
   size = 24,
   color = "currentColor",

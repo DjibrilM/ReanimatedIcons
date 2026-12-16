@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Calendar (`Time2`)
+ *
+ * - Category: `Time`
+ * - Animation preset: `doc-flip`
+ */
 export function Time2({
   size = 24,
   color = "currentColor",

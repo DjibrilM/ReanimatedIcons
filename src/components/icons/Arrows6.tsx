@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows6.css";
 
+/**
+ * ChevronDown (`Arrows6`)
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-up`
+ */
 export const Arrows6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows6(
     {

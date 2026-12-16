@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Shop6.css";
 
+/**
+ * `Shop6`
+ *
+ * - Category: `Shop`
+ * - Animation preset: `water-fill`
+ */
 export const Shop6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Shop6(
     {

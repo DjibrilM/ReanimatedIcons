@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential28.css";
 
+/**
+ * `Essential28`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `water-fill`
+ */
 export const Essential28 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential28(
     {

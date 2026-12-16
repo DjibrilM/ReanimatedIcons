@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { cn } from "@/lib/cn";
 import { DEMO_NAV_ITEMS, type DemoNavItem } from "@/components/home/morphing-nav-data";
 
@@ -110,11 +109,9 @@ export function MorphingNavBar({
                   : "font-medium text-brand-muted hover:text-brand-text"
               )}
             >
-              <AnimatedIcon
-                name={item.icon}
+              <item.Icon
                 active={active}
                 replayKey={active ? replayCount : 0}
-                animation={item.animation}
                 size={isMobile ? 22 : 21}
               />
               <span

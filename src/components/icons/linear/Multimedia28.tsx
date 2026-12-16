@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia28`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `music-bob`
+ */
 export function Multimedia28({
   size = 24,
   color = "currentColor",

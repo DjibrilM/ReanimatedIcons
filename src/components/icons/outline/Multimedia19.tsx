@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia19`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `inner-right`
+ */
 export function Multimedia19({
   size = 24,
   color = "currentColor",

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential55.css";
 
+/**
+ * `Essential55`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `question-tilt`
+ */
 export const Essential55 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential55(
     {

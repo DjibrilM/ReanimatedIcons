@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia34.css";
 
+/**
+ * `Multimedia34`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `music-bob`
+ */
 export const Multimedia34 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia34(
     {

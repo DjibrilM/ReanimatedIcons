@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential52`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `pin-minus`
+ */
 export function Essential52({
   size = 24,
   color = "currentColor",

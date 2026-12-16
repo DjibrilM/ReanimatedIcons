@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia63`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `mute-shake`
+ */
 export function Multimedia63({
   size = 24,
   color = "currentColor",

@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential4.css";
 
+/**
+ * ShieldCross (`Essential4`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ * - Aliases: ShieldClose
+ */
 export const Essential4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential4(
     {

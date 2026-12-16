@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia26.css";
 
+/**
+ * `Multimedia26`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `pause-bars`
+ */
 export const Multimedia26 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia26(
     {

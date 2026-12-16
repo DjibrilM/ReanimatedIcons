@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia6.css";
 
+/**
+ * VolumeMute (`Multimedia6`)
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `gear-spin`
+ */
 export const Multimedia6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia6(
     {

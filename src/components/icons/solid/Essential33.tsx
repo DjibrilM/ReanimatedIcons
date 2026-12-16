@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential33`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `pie-wedge`
+ */
 export function Essential33({
   size = 24,
   color = "currentColor",

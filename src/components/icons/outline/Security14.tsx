@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security14`
+ *
+ * - Category: `Security`
+ * - Animation preset: `inner-spin-pop`
+ */
 export function Security14({
   size = 24,
   color = "currentColor",

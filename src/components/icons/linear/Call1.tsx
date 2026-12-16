@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Call (`Call1`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `call-ring`
+ * - Aliases: Phone
+ */
 export function Call1({
   size = 24,
   color = "currentColor",

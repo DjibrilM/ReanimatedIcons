@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia11.css";
 
+/**
+ * `Multimedia11`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `sunrise-mountain`
+ */
 export const Multimedia11 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia11(
     {

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Users4.css";
 
+/**
+ * UserRemove (`Users4`)
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-x-spin`
+ */
 export const Users4 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Users4(
     {

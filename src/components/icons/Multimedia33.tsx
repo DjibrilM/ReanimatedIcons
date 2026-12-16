@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia33.css";
 
+/**
+ * `Multimedia33`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `slash-strike`
+ */
 export const Multimedia33 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia33(
     {

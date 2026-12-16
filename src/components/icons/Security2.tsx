@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security2.css";
 
+/**
+ * Unlock (`Security2`)
+ *
+ * - Category: `Security`
+ * - Animation preset: `key-turn`
+ */
 export const Security2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security2(
     {

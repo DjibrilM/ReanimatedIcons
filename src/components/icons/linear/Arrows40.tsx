@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Arrows40`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `stroke-draw`
+ */
 export function Arrows40({
   size = 24,
   color = "currentColor",

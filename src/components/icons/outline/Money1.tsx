@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Card (`Money1`)
+ *
+ * - Category: `Money`
+ * - Animation preset: `ticket-tear`
+ * - Aliases: CreditCard
+ */
 export function Money1({
   size = 24,
   color = "currentColor",

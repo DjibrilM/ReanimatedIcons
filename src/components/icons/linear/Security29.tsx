@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security29`
+ *
+ * - Category: `Security`
+ * - Animation preset: `face-scan-smile`
+ */
 export function Security29({
   size = 24,
   color = "currentColor",

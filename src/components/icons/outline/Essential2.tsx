@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Shield (`Essential2`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ */
 export function Essential2({
   size = 24,
   color = "currentColor",

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useReducer, useRef } from "react";
-import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
+import { Call1, Essential26 } from "reanimated-icons";
 import { useAccentColor } from "@/components/ColorContext";
 import { useHomeDemo } from "@/components/home/HomeDemoContext";
 import { MorphingNavBar } from "@/components/home/MorphingNavBar";
@@ -123,12 +123,7 @@ export function MorphingNavPreview() {
                   : "text-brand-muted hover:text-brand-text"
               )}
             >
-              <AnimatedIcon
-                name="Essential26"
-                active={!isTargetMobile}
-                animation="water-fill"
-                size={15}
-              />
+              <Essential26 active={!isTargetMobile} size={15} />
               Desktop
             </button>
             <button
@@ -141,7 +136,7 @@ export function MorphingNavPreview() {
                   : "text-brand-muted hover:text-brand-text"
               )}
             >
-              <AnimatedIcon name="Phone" active={isTargetMobile} size={15} />
+              <Call1 active={isTargetMobile} size={15} />
               Phone
             </button>
           </div>
@@ -212,11 +207,9 @@ export function MorphingNavPreview() {
                     title="Replay animation"
                     className="flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-[22px] bg-brand-bg transition-transform hover:scale-105 active:scale-95"
                   >
-                    <AnimatedIcon
-                      name={activeItem.icon}
+                    <activeItem.Icon
                       active
                       replayKey={replayCount}
-                      animation={activeItem.animation}
                       size={34}
                     />
                   </button>

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential37`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `battery-charge`
+ */
 export function Essential37({
   size = 24,
   color = "currentColor",

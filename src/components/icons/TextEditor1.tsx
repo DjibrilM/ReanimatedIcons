@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/TextEditor1.css";
 
+/**
+ * BoldText (`TextEditor1`)
+ *
+ * - Category: `TextEditor`
+ * - Animation preset: `italic-lean`
+ */
 export const TextEditor1 = forwardRef<MotionIconHandle, MotionIconProps>(
   function TextEditor1(
     {

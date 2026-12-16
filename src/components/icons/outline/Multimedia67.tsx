@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia67`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `woofer-bass`
+ */
 export function Multimedia67({
   size = 24,
   color = "currentColor",

@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential19.css";
 
+/**
+ * `Essential19`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `search-lens`
+ */
 export const Essential19 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential19(
     {

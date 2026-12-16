@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows8.css";
 
+/**
+ * ChevronRight (`Arrows8`)
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-right`
+ */
 export const Arrows8 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows8(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Messages31`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `dots-wave`
+ */
 export function Messages31({
   size = 24,
   color = "currentColor",

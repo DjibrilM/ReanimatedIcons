@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Mail (`Messages2`)
+ *
+ * - Category: `Messages`
+ * - Animation preset: `dots-wave`
+ * - Aliases: Email
+ */
 export function Messages2({
   size = 24,
   color = "currentColor",

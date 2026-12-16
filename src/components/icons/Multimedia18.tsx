@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia18.css";
 
+/**
+ * `Multimedia18`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `inner-left`
+ */
 export const Multimedia18 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia18(
     {

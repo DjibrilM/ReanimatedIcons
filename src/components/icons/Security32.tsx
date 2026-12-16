@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security32.css";
 
+/**
+ * `Security32`
+ *
+ * - Category: `Security`
+ * - Animation preset: `scan-laser`
+ */
 export const Security32 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security32(
     {

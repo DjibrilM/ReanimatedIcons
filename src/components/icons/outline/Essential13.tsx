@@ -1,6 +1,13 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * BellDot (`Essential13`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `bell`
+ * - Aliases: NotificationDot
+ */
 export function Essential13({
   size = 24,
   color = "currentColor",

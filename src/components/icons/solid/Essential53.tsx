@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential53`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `dots-wave`
+ */
 export function Essential53({
   size = 24,
   color = "currentColor",

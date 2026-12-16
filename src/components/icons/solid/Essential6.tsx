@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ShieldSearch (`Essential6`)
+ *
+ * - Category: `Essential`
+ * - Animation preset: `rocket-launch`
+ */
 export function Essential6({
   size = 24,
   color = "currentColor",

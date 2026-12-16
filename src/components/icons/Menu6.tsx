@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Menu6.css";
 
+/**
+ * `Menu6`
+ *
+ * - Category: `Menu`
+ * - Animation preset: `water-fill`
+ */
 export const Menu6 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Menu6(
     {

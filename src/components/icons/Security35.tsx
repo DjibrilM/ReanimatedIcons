@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Security35.css";
 
+/**
+ * `Security35`
+ *
+ * - Category: `Security`
+ * - Animation preset: `slash-strike`
+ */
 export const Security35 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Security35(
     {

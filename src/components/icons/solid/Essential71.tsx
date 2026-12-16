@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential71`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `inner-down`
+ */
 export function Essential71({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `LikeSupport4`
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `star-twinkle`
+ */
 export function LikeSupport4({
   size = 24,
   color = "currentColor",

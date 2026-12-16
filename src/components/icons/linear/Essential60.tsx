@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential60`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `menu-morph`
+ */
 export function Essential60({
   size = 24,
   color = "currentColor",

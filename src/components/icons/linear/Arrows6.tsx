@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * ChevronDown (`Arrows6`)
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `inner-up`
+ */
 export function Arrows6({
   size = 24,
   color = "currentColor",

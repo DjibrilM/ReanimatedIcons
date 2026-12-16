@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Dislike (`LikeSupport2`)
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `thumb-down`
+ */
 export function LikeSupport2({
   size = 24,
   color = "currentColor",

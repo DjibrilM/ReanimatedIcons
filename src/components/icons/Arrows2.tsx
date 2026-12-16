@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows2.css";
 
+/**
+ * ArrowDown (`Arrows2`)
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `swap-vertical`
+ */
 export const Arrows2 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows2(
     {

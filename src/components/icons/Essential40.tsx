@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Essential40.css";
 
+/**
+ * `Essential40`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `mute-shake`
+ */
 export const Essential40 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Essential40(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Map (`Location2`)
+ *
+ * - Category: `Location`
+ * - Animation preset: `pin-x-spin`
+ */
 export function Location2({
   size = 24,
   color = "currentColor",

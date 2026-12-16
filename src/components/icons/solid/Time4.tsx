@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Time4`
+ *
+ * - Category: `Time`
+ * - Animation preset: `dots-wave`
+ */
 export function Time4({
   size = 24,
   color = "currentColor",

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Menu11`
+ *
+ * - Category: `Menu`
+ * - Animation preset: `dots-wave`
+ */
 export function Menu11({
   size = 24,
   color = "currentColor",

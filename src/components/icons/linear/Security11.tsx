@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Security11`
+ *
+ * - Category: `Security`
+ * - Animation preset: `lock-snap`
+ */
 export function Security11({
   size = 24,
   color = "currentColor",

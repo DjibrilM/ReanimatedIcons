@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Arrows40.css";
 
+/**
+ * `Arrows40`
+ *
+ * - Category: `Arrows`
+ * - Animation preset: `stroke-draw`
+ */
 export const Arrows40 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Arrows40(
     {

@@ -6,6 +6,13 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Call1.css";
 
+/**
+ * Call (`Call1`)
+ *
+ * - Category: `Call`
+ * - Animation preset: `call-ring`
+ * - Aliases: Phone
+ */
 export const Call1 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Call1(
     {

@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * Eye (`Security4`)
+ *
+ * - Category: `Security`
+ * - Animation preset: `key-turn`
+ */
 export function Security4({
   size = 24,
   color = "currentColor",

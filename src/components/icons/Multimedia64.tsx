@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Multimedia64.css";
 
+/**
+ * `Multimedia64`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `slash-strike`
+ */
 export const Multimedia64 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Multimedia64(
     {

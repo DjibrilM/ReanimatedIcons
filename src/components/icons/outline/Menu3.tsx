@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * MoreVertical (`Menu3`)
+ *
+ * - Category: `Menu`
+ * - Animation preset: `water-fill`
+ */
 export function Menu3({
   size = 24,
   color = "currentColor",

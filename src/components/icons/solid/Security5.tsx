@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * EyeSlash (`Security5`)
+ *
+ * - Category: `Security`
+ * - Animation preset: `key-turn`
+ */
 export function Security5({
   size = 24,
   color = "currentColor",

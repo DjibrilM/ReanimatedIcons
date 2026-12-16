@@ -6,6 +6,12 @@ import { useMotionIconControl } from "../../hooks/useMotionIconControl";
 import { cn } from "../../lib/cn";
 import "../../styles/Messages20.css";
 
+/**
+ * `Messages20`
+ *
+ * - Category: `Messages`
+ * - Animation preset: `dots-wave`
+ */
 export const Messages20 = forwardRef<MotionIconHandle, MotionIconProps>(
   function Messages20(
     {

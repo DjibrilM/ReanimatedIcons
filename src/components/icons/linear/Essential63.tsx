@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Essential63`
+ *
+ * - Category: `Essential`
+ * - Animation preset: `chart-bars`
+ */
 export function Essential63({
   size = 24,
   color = "currentColor",

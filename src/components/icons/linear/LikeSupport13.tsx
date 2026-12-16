@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `LikeSupport13`
+ *
+ * - Category: `LikeSupport`
+ * - Animation preset: `head-shake`
+ */
 export function LikeSupport13({
   size = 24,
   color = "currentColor",

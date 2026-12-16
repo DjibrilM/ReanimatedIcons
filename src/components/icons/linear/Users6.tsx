@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Users6`
+ *
+ * - Category: `Users`
+ * - Animation preset: `user-minus`
+ */
 export function Users6({
   size = 24,
   color = "currentColor",

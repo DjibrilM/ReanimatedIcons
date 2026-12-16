@@ -1,6 +1,12 @@
 import React from "react";
 import type { IconProps } from "../../../lib/types";
 
+/**
+ * `Multimedia26`
+ *
+ * - Category: `Multimedia`
+ * - Animation preset: `pause-bars`
+ */
 export function Multimedia26({
   size = 24,
   color = "currentColor",
