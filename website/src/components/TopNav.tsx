@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { ColorPicker } from "@/components/ColorPicker";
 import { ICON_PAIRS } from "@library/lib/icon-pairs";
 import { cn } from "@/lib/cn";
@@ -50,14 +50,14 @@ export function TopNav() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F8F8F8]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full bg-brand-bg/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         {/* Brand */}
         <Link
           href="/"
           onClick={() => handleTabClick("home")}
           aria-label="reanimated-icons"
-          className="group inline-flex items-center gap-2 py-1 text-[17px] font-extrabold tracking-tight text-[#181818] active:scale-[0.98]"
+          className="group inline-flex items-center gap-2 py-1 text-[17px] font-extrabold tracking-tight text-brand-text active:scale-[0.98]"
         >
           <svg
             width="28"
@@ -172,7 +172,7 @@ export function TopNav() {
           {/* Sliding Active Pill */}
           <span
             aria-hidden
-            className="pointer-events-none absolute bottom-1 left-1 top-1 w-[calc(25%-2px)] rounded-full bg-[#F8F8F8] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute bottom-1 left-1 top-1 w-[calc(25%-2px)] rounded-full bg-brand-bg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{
               transform: `translateX(${activeIndex * 100}%)`,
             }}
@@ -185,8 +185,8 @@ export function TopNav() {
             className={cn(
               "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "home"
-                ? "text-[#181818]"
-                : "text-[#8E8E93] hover:text-[#181818]"
+                ? "text-brand-text"
+                : "text-brand-muted hover:text-brand-text"
             )}
           >
             <AnimatedIcon
@@ -206,8 +206,8 @@ export function TopNav() {
             className={cn(
               "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "explorer"
-                ? "text-[#181818]"
-                : "text-[#8E8E93] hover:text-[#181818]"
+                ? "text-brand-text"
+                : "text-brand-muted hover:text-brand-text"
             )}
           >
             <AnimatedIcon
@@ -227,8 +227,8 @@ export function TopNav() {
             className={cn(
               "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "pairs"
-                ? "text-[#181818]"
-                : "text-[#8E8E93] hover:text-[#181818]"
+                ? "text-brand-text"
+                : "text-brand-muted hover:text-brand-text"
             )}
           >
             <AnimatedIcon
@@ -239,7 +239,7 @@ export function TopNav() {
               size={15}
             />
             <span>Pairs</span>
-            <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#8E8E93]">
+            <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-brand-muted">
               {ICON_PAIRS.length}
             </span>
           </Link>
@@ -251,8 +251,8 @@ export function TopNav() {
             className={cn(
               "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "docs"
-                ? "text-[#181818]"
-                : "text-[#8E8E93] hover:text-[#181818]"
+                ? "text-brand-text"
+                : "text-brand-muted hover:text-brand-text"
             )}
           >
             <AnimatedIcon

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { useAccentColor } from "@/components/ColorContext";
 import { cn } from "@/lib/cn";
 
@@ -30,19 +30,19 @@ export function YoutubeLikeDemo() {
     <section className="rounded-[34px] bg-white p-6 sm:p-8">
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div className="max-w-xl space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-brand-muted">
             Interactive Pattern
           </p>
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#181818]">
+          <h2 className="text-2xl font-extrabold tracking-tight text-brand-text">
             Like &amp; Dislike
           </h2>
-          <p className="text-sm font-medium leading-relaxed text-[#8E8E93]">
+          <p className="text-sm font-medium leading-relaxed text-brand-muted">
             Click Like for celebratory sparkles on{" "}
-            <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+            <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
               LikeSupport1
             </code>
             , or Dislike for a liquid water-fill and shake on{" "}
-            <code className="rounded bg-[#F8F8F8] px-1.5 py-0.5 text-xs text-[#181818]">
+            <code className="rounded bg-brand-bg px-1.5 py-0.5 text-xs text-brand-text">
               LikeSupport2
             </code>
             .
@@ -50,7 +50,7 @@ export function YoutubeLikeDemo() {
         </div>
 
         {/* Segmented pill */}
-        <div className="flex flex-wrap items-center gap-3 rounded-[24px] bg-[#F8F8F8] p-3 sm:p-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-[24px] bg-brand-bg p-3 sm:p-4">
           <div className="inline-flex items-center overflow-hidden rounded-full bg-white shadow-xs">
             <button
               type="button"
@@ -58,8 +58,8 @@ export function YoutubeLikeDemo() {
               aria-pressed={vote === "like"}
               aria-label="Like"
               className={cn(
-                "inline-flex cursor-pointer items-center gap-2 px-4 py-2.5 text-sm font-bold transition-colors hover:bg-[#F2F2F7] active:scale-[0.97]",
-                vote === "like" ? "text-[#181818]" : "text-[#8E8E93]"
+                "inline-flex cursor-pointer items-center gap-2 px-4 py-2.5 text-sm font-bold transition-colors hover:bg-brand-hover-subtle active:scale-[0.97]",
+                vote === "like" ? "text-brand-text" : "text-brand-muted"
               )}
             >
               <AnimatedIcon
@@ -68,7 +68,7 @@ export function YoutubeLikeDemo() {
                 replayKey={likeReplay}
                 size={20}
                 color={accentColor}
-                inactiveColor="#181818"
+                inactiveColor="var(--brand-text)"
               />
               <span
                 className="tabular-nums"
@@ -85,7 +85,7 @@ export function YoutubeLikeDemo() {
               onClick={handleDislike}
               aria-pressed={vote === "dislike"}
               aria-label="Dislike"
-              className="inline-flex cursor-pointer items-center justify-center px-4 py-2.5 transition-colors hover:bg-[#F2F2F7] active:scale-[0.97]"
+              className="inline-flex cursor-pointer items-center justify-center px-4 py-2.5 transition-colors hover:bg-brand-hover-subtle active:scale-[0.97]"
             >
               <AnimatedIcon
                 name="LikeSupport2"
@@ -93,7 +93,7 @@ export function YoutubeLikeDemo() {
                 replayKey={dislikeReplay}
                 size={20}
                 color={accentColor}
-                inactiveColor="#181818"
+                inactiveColor="var(--brand-text)"
               />
             </button>
           </div>
