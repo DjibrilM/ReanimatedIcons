@@ -3,7 +3,6 @@
 import React, { useMemo, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { AnimatedPairIcon } from "@/components/AnimatedPairIcon";
-import { ColorPicker } from "@/components/ColorPicker";
 import { useAccentColor } from "@/components/ColorContext";
 import { PairInspectorModal } from "@/components/PairInspectorModal";
 import { ScrollableCategoryBar } from "@/components/ScrollableCategoryBar";
@@ -72,17 +71,13 @@ export default function PairsPage() {
     <div className="space-y-5">
       {/* Header + Controls Bento Frame */}
       <section className="space-y-4 rounded-[34px] bg-white p-4 sm:p-5">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
-              Two-State Transitions
-            </p>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
-              Interactive Icon Pairs ({ICON_PAIRS.length})
-            </h1>
-          </div>
-
-          <ColorPicker />
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+            Two-State Transitions
+          </p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
+            Interactive Icon Pairs ({ICON_PAIRS.length})
+          </h1>
         </div>
 
         {/* Search + Style Toggle + Toggle All */}
