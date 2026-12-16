@@ -1,0 +1,11 @@
+@keyframes riThumbDown {
+  0%   { transform: rotate(0deg) translateY(0); }
+  40%  { transform: rotate(16deg) translateY(2px); }
+  75%  { transform: rotate(-5deg) translateY(-0.5px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+.ri-anim-thumb-down {
+  transform-origin: 25% 20%;
+  animation: riThumbDown 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

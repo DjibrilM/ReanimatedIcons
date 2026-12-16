@@ -1,0 +1,12 @@
+@keyframes riDotHop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45%      { transform: translateY(-2.8px) scale(1.15); }
+}
+
+.ri-anim-dots-wave .ri-cutout-1, .ri-anim-dots-wave .ri-part-1 { animation: riDotHop 420ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+
+.ri-anim-dots-wave .ri-cutout-2, .ri-anim-dots-wave .ri-part-2 { animation: riDotHop 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both; }
+
+.ri-anim-dots-wave .ri-cutout-3, .ri-anim-dots-wave .ri-part-3 { animation: riDotHop 420ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both; }
+
+.ri-anim-dots-wave .ri-cutout-4, .ri-anim-dots-wave .ri-part-4 { animation: riDotHop 420ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both; }

@@ -1,0 +1,30 @@
+@keyframes riCardSwipe {
+  0%   { transform: translateX(-4.5px) rotate(-7deg); }
+  58%  { transform: translateX(1.6px) rotate(3deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+@keyframes riLineWrite {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+.ri-anim-card-swipe {
+  overflow: visible;
+  transform-origin: 50% 60%;
+  animation: riCardSwipe 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-card-swipe .ri-cutout {
+  animation: riLineWrite 400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.ri-anim-card-swipe {
+  overflow: visible;
+  transform-origin: 50% 60%;
+  animation: riCardSwipe 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-card-swipe .ri-cutout {
+  animation: riLineWrite 400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}

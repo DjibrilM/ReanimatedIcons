@@ -1,0 +1,10 @@
+@keyframes riStarTwinkle {
+  0%   { transform: scale(0.8) rotate(-20deg); }
+  50%  { transform: scale(1.16) rotate(12deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.ri-anim-star-twinkle {
+  transform-origin: 50% 50%;
+  animation: riStarTwinkle 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

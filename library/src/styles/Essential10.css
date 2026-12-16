@@ -1,0 +1,47 @@
+@keyframes riWaterFill {
+  0% {
+    clip-path: polygon(-25% 106%, 33% 100%, 66% 106%, 125% 100%, 125% 125%, -25% 125%);
+  }
+  28% {
+    clip-path: polygon(-25% 72%, 33% 60%, 66% 74%, 125% 62%, 125% 125%, -25% 125%);
+  }
+  56% {
+    clip-path: polygon(-25% 36%, 33% 48%, 66% 30%, 125% 42%, 125% 125%, -25% 125%);
+  }
+  82% {
+    clip-path: polygon(-25% 12%, 33% 2%, 66% 14%, 125% 4%, 125% 125%, -25% 125%);
+  }
+  100% {
+    clip-path: polygon(-25% -35%, 33% -35%, 66% -35%, 125% -35%, 125% 125%, -25% 125%);
+  }
+}
+
+@keyframes riHomeSway {
+  0%   { transform: rotate(0deg); }
+  22%  { transform: rotate(-9deg); }
+  46%  { transform: rotate(7deg); }
+  68%  { transform: rotate(-3.5deg); }
+  86%  { transform: rotate(1.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes riHomeDoor {
+  0%   { transform: scaleX(1) skewY(0deg); }
+  32%  { transform: scaleX(0.22) skewY(-16deg); }
+  58%  { transform: scaleX(0.26) skewY(-14deg); }
+  86%  { transform: scaleX(1.03) skewY(1deg); }
+  100% { transform: scaleX(1) skewY(0deg); }
+}
+
+.ri-anim-home-door {
+  overflow: visible;
+  transform-origin: 50% 92%;
+  animation:
+    riWaterFill 620ms cubic-bezier(0.25, 0.9, 0.35, 1) both,
+    riHomeSway 760ms cubic-bezier(0.36, 0, 0.3, 1) both;
+}
+
+.ri-anim-home-door path:nth-of-type(2) {
+  transform-origin: 8.75px 18.5px;
+  animation: riHomeDoor 760ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}

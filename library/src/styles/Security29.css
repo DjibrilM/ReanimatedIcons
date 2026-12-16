@@ -1,0 +1,33 @@
+@keyframes riScanFrameLock {
+  0%   { transform: scale(1.08); }
+  45%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes riFaceSmileArc {
+  0%   { transform: translateY(1.5px) scaleY(0.35); }
+  58%  { transform: translateY(-0.6px) scaleY(1.22); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+.ri-anim-face-scan-smile {
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: riScanFrameLock 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-face-scan-smile .ri-part-5 {
+  transform-origin: 12px 13px;
+  animation: riFaceSmileArc 560ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.ri-anim-face-scan-smile {
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: riScanFrameLock 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-face-scan-smile .ri-part-5 {
+  transform-origin: 12px 13px;
+  animation: riFaceSmileArc 560ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}

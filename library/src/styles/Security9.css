@@ -1,0 +1,29 @@
+@keyframes riPadlockShackle {
+  0%   { transform: translateY(0); }
+  34%  { transform: translateY(-2px); }
+  54%  { transform: translateY(-1.8px); }
+  74%  { transform: translateY(0.4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes riPadlockBody {
+  0%, 66% { transform: translateY(0) scale(1, 1); }
+  78%     { transform: translateY(1px) scale(1.06, 0.94); }
+  90%     { transform: translateY(-0.2px) scale(0.99, 1.01); }
+  100%    { transform: translateY(0) scale(1, 1); }
+}
+
+.ri-anim-lock-snap {
+  overflow: visible;
+}
+
+.ri-anim-lock-snap .ri-lock-shackle {
+  clip-path: inset(-35% -25% 70% -25%);
+  animation: riPadlockShackle 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-lock-snap .ri-lock-body {
+  clip-path: inset(29.5% -25% -25% -25%);
+  transform-origin: 12px 16px;
+  animation: riPadlockBody 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

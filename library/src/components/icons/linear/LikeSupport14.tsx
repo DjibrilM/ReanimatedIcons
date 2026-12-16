@@ -1,0 +1,25 @@
+import React from "react";
+import type { IconProps } from "../../../lib/types";
+
+export function LikeSupport14({
+  size = 24,
+  color = "currentColor",
+  className,
+  ...props
+}: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"
+      style={{ color }}
+      className={className}
+      {...props}
+    >
+      <path d="M 10 9 C 10 9.552 9.552 10 9 10 C 8.448 10 8 9.552 8 9 C 8 8.448 8.448 8 9 8 C 9.552 8 10 8.448 10 9 Z" />
+      <path d="M 16 9 C 16 9.552 15.552 10 15 10 C 14.448 10 14 9.552 14 9 C 14 8.448 14.448 8 15 8 C 15.552 8 16 8.448 16 9 Z" />
+      <path d="M 8 16 H 16 M 22 12 C 22 17.523 17.523 22 12 22 C 6.477 22 2 17.523 2 12 C 2 6.477 6.477 2 12 2 C 17.523 2 22 6.477 22 12 Z" />
+    </svg>
+  );
+}

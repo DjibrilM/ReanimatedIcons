@@ -1,0 +1,11 @@
+@keyframes riCartRoll {
+  0%   { transform: translateX(-5px) rotate(-4deg); }
+  62%  { transform: translateX(1.5px) rotate(5deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+
+.ri-anim-cart-roll {
+  overflow: visible;
+  transform-origin: 50% 85%;
+  animation: riCartRoll 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
