@@ -1,0 +1,19 @@
+@keyframes riPauseLeft {
+  0%, 100% { transform: translateX(0); }
+  45%      { transform: translateX(-1.6px) scaleY(1.08); }
+}
+
+@keyframes riPauseRight {
+  0%, 100% { transform: translateX(0); }
+  45%      { transform: translateX(1.6px) scaleY(1.08); }
+}
+
+.ri-anim-pause-bars .ri-cutout-1,
+.ri-anim-pause-bars .ri-part-1 {
+  animation: riPauseLeft 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-pause-bars .ri-cutout-2,
+.ri-anim-pause-bars .ri-part-2 {
+  animation: riPauseRight 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

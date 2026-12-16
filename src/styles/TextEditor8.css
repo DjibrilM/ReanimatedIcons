@@ -1,0 +1,17 @@
+@keyframes riMenuBarA {
+  0%, 100% { transform: translateX(0); }
+  45%      { transform: translateX(2.4px); }
+}
+
+@keyframes riMenuBarB {
+  0%, 100% { transform: translateX(0); }
+  45%      { transform: translateX(-2.4px); }
+}
+
+.ri-anim-menu-morph path:nth-of-type(odd) {
+  animation: riMenuBarA 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-menu-morph path:nth-of-type(even) {
+  animation: riMenuBarB 460ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}

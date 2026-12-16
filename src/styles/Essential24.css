@@ -1,0 +1,10 @@
+@keyframes riSealPop {
+  0%   { transform: scale(0.76) rotate(-12deg); }
+  52%  { transform: scale(1.12) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.ri-anim-seal-pop {
+  transform-origin: 50% 50%;
+  animation: riSealPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

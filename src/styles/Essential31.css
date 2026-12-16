@@ -1,0 +1,10 @@
+@keyframes riCompassSpin {
+  0%   { transform: rotate(-110deg); }
+  55%  { transform: rotate(22deg); }
+  80%  { transform: rotate(-8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.ri-anim-compass-spin .ri-cutout {
+  animation: riCompassSpin 660ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

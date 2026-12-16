@@ -1,0 +1,16 @@
+@keyframes riGlobeSpin {
+  0%   { transform: scaleX(1) rotate(0deg); }
+  38%  { transform: scaleX(0.32) rotate(18deg); }
+  72%  { transform: scaleX(1.06) rotate(-6deg); }
+  100% { transform: scaleX(1) rotate(0deg); }
+}
+
+.ri-anim-globe-spin {
+  transform-origin: 50% 50%;
+  animation: riGlobeSpin 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-globe-spin {
+  transform-origin: 50% 50%;
+  animation: riGlobeSpin 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

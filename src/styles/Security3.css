@@ -1,0 +1,10 @@
+@keyframes riKeyTurn {
+  0%   { transform: rotate(0deg); }
+  38%  { transform: rotate(-42deg); }
+  75%  { transform: rotate(12deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.ri-anim-key-turn .ri-cutout {
+  animation: riKeyTurn 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -1,0 +1,18 @@
+@keyframes riWalletFlap {
+  0%, 100% { transform: translateY(0); }
+  40%      { transform: translateY(-1.6px); }
+}
+
+@keyframes riWalletClasp {
+  0%   { transform: translateX(2.4px); }
+  55%  { transform: translateX(-0.6px); }
+  100% { transform: translateX(0); }
+}
+
+.ri-anim-wallet path:nth-of-type(1) {
+  animation: riWalletFlap 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-wallet path:nth-of-type(n+2) {
+  animation: riWalletClasp 460ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
