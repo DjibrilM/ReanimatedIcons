@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useReducer, useRef } from "react";
-import { Essential26, Phone } from "reanimated-icons";
+import { Call1, Essential26 } from "reanimated-icons";
 import { useAccentColor } from "@/components/ColorContext";
 import { useHomeDemo } from "@/components/home/HomeDemoContext";
 import { MorphingNavBar } from "@/components/home/MorphingNavBar";
@@ -136,7 +136,7 @@ export function MorphingNavPreview() {
                   : "text-brand-muted hover:text-brand-text"
               )}
             >
-              <Phone active={isTargetMobile} size={15} />
+              <Call1 active={isTargetMobile} size={15} />
               Phone
             </button>
           </div>
