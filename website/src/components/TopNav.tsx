@@ -167,7 +167,7 @@ export function TopNav() {
         {/* Center Navigation Pill with Instant Optimistic Sliding Indicator */}
         <nav
           aria-label="Primary"
-          className="relative inline-grid max-w-full grid-cols-4 items-center rounded-full bg-white p-1"
+          className="relative grid w-full grid-cols-4 items-center rounded-full bg-white p-1 md:inline-grid md:w-auto"
         >
           {/* Sliding Active Pill */}
           <span
@@ -183,7 +183,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("home")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "home"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -204,7 +204,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("explorer")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "explorer"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -225,7 +225,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("pairs")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "pairs"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"
@@ -249,7 +249,7 @@ export function TopNav() {
             prefetch
             onClick={() => handleTabClick("docs")}
             className={cn(
-              "relative z-10 inline-flex h-9 w-20 sm:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
+              "relative z-10 inline-flex h-9 w-full md:w-28 items-center justify-center gap-1 sm:gap-1.5 rounded-full px-1.5 sm:px-2.5 text-[12px] sm:text-[13px] font-bold transition-colors",
               activeTab === "docs"
                 ? "text-[#181818]"
                 : "text-[#8E8E93] hover:text-[#181818]"

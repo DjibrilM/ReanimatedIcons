@@ -43,7 +43,7 @@ export function NavTab({ active }: { active: boolean }) {
   return (
     <section className="grid gap-4 lg:grid-cols-12">
       {/* Left: Installation Steps */}
-      <div className="flex flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-5">
+      <div className="flex min-w-0 flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-5">
         <div className="px-3.5 pb-3 pt-2">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
             Quick Start
@@ -60,7 +60,7 @@ export function NavTab({ active }: { active: boolean }) {
         <div className="space-y-2.5">
           {/* Package Manager Switcher + Command Tile */}
           <div className="rounded-[24px] bg-[#F8F8F8] p-3.5">
-            <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="inline-flex items-center gap-1 rounded-full bg-white p-1">
                 {PKG_MANAGERS.map((m) => (
                   <button
@@ -94,7 +94,7 @@ export function NavTab({ active }: { active: boolean }) {
           </div>
 
           {/* 3-Step Checklist */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {[
               { n: "01", title: "Install", desc: "Add package" },
               { n: "02", title: "Import CSS", desc: "Load keyframes" },
@@ -120,7 +120,7 @@ export function NavTab({ active }: { active: boolean }) {
       </div>
 
       {/* Right: Live Usage Code Snippet */}
-      <div className="flex flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-7">
+      <div className="flex min-w-0 flex-col justify-between rounded-[34px] bg-white p-2.5 lg:col-span-7">
         <div className="flex items-center justify-between gap-3 px-3.5 pb-3 pt-2">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
@@ -140,7 +140,7 @@ export function NavTab({ active }: { active: boolean }) {
           />
         </div>
 
-        <div className="flex-1 rounded-[24px] bg-[#181818] p-5">
+        <div className="min-w-0 flex-1 rounded-[24px] bg-[#181818] p-4 sm:p-5">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-white/20" />

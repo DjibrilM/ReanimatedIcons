@@ -92,7 +92,7 @@ export function IconInspectorModal({
 
         <div className="grid gap-3 md:grid-cols-12">
           {/* Left: Interactive Stage */}
-          <div className="flex flex-col justify-between gap-3 md:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between gap-3 md:col-span-5">
             <button
               type="button"
               onClick={() => triggerReplay()}
@@ -147,7 +147,7 @@ export function IconInspectorModal({
           </div>
 
           {/* Right: Color, Presets & Copy */}
-          <div className="flex flex-col justify-between gap-3 md:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between gap-3 md:col-span-7">
             <div className="space-y-2.5 rounded-[24px] bg-[#F8F8F8] p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
