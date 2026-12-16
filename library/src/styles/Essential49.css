@@ -1,0 +1,29 @@
+@keyframes riPinDrop {
+  0%   { transform: translateY(-4px) scale(0.92); }
+  55%  { transform: translateY(1.2px) scale(1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes riMinusExpand {
+  0%   { transform: scaleX(0.15); }
+  62%  { transform: scaleX(1.22); }
+  100% { transform: scaleX(1); }
+}
+
+.ri-anim-pin-minus .ri-container {
+  transform-origin: 12px 21px;
+  animation: riPinDrop 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-pin-minus .ri-cutout {
+  animation: riMinusExpand 500ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.ri-anim-pin-minus .ri-container {
+  transform-origin: 12px 21px;
+  animation: riPinDrop 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-pin-minus .ri-cutout {
+  animation: riMinusExpand 500ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}

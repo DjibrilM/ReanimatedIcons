@@ -1,0 +1,21 @@
+@keyframes riGlideFromLeft {
+  0%   { transform: translateX(-7px); opacity: 0.2; }
+  60%  { transform: translateX(1.2px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes riGlideFromRight {
+  0%   { transform: translateX(7px); opacity: 0.2; }
+  60%  { transform: translateX(-1.2px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.ri-anim-swap-horizontal .ri-cutout-1,
+.ri-anim-swap-horizontal .ri-part-1 {
+  animation: riGlideFromLeft 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-swap-horizontal .ri-cutout-2,
+.ri-anim-swap-horizontal .ri-part-2 {
+  animation: riGlideFromRight 540ms cubic-bezier(0.22, 1, 0.36, 1) 45ms both;
+}

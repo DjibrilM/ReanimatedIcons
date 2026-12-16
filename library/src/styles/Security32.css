@@ -1,0 +1,19 @@
+@keyframes riScanFrameLock {
+  0%   { transform: scale(1.08); }
+  45%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes riScanWipe {
+  0%   { clip-path: inset(-15% -15% 115% -15%); }
+  68%  { clip-path: inset(-15% -15% -15% -15%); }
+  100% { clip-path: inset(-15% -15% -15% -15%); }
+}
+
+.ri-anim-scan-laser {
+  overflow: visible;
+  transform-origin: 12px 12px;
+  animation:
+    riScanWipe 640ms cubic-bezier(0.32, 0, 0.22, 1) both,
+    riScanFrameLock 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

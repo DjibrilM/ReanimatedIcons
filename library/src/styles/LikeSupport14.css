@@ -1,0 +1,45 @@
+@keyframes riWaterFill {
+  0% {
+    clip-path: polygon(-25% 106%, 33% 100%, 66% 106%, 125% 100%, 125% 125%, -25% 125%);
+  }
+  28% {
+    clip-path: polygon(-25% 72%, 33% 60%, 66% 74%, 125% 62%, 125% 125%, -25% 125%);
+  }
+  56% {
+    clip-path: polygon(-25% 36%, 33% 48%, 66% 30%, 125% 42%, 125% 125%, -25% 125%);
+  }
+  82% {
+    clip-path: polygon(-25% 12%, 33% 2%, 66% 14%, 125% 4%, 125% 125%, -25% 125%);
+  }
+  100% {
+    clip-path: polygon(-25% -35%, 33% -35%, 66% -35%, 125% -35%, 125% 125%, -25% 125%);
+  }
+}
+
+@keyframes riHeadShakeOuter {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  18%      { transform: translateX(-3px) rotate(-10deg); }
+  38%      { transform: translateX(3px) rotate(10deg); }
+  58%      { transform: translateX(-2.2px) rotate(-6.5deg); }
+  78%      { transform: translateX(1.4px) rotate(3.5deg); }
+}
+
+@keyframes riHeadShakeFace {
+  0%, 100% { transform: translateX(0); }
+  18%      { transform: translateX(-2px); }
+  38%      { transform: translateX(2px); }
+  58%      { transform: translateX(-1.4px); }
+  78%      { transform: translateX(0.9px); }
+}
+
+.ri-anim-head-shake {
+  overflow: visible;
+  transform-origin: 50% 65%;
+  animation:
+    riWaterFill 560ms cubic-bezier(0.25, 0.9, 0.35, 1) both,
+    riHeadShakeOuter 680ms cubic-bezier(0.36, 0, 0.3, 1) 140ms both;
+}
+
+.ri-anim-head-shake .ri-cutout {
+  animation: riHeadShakeFace 680ms cubic-bezier(0.36, 0, 0.3, 1) 140ms both;
+}

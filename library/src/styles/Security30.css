@@ -1,0 +1,35 @@
+@keyframes riMuteShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-2.4px); }
+  40%      { transform: translateX(2.4px); }
+  60%      { transform: translateX(-1.5px); }
+  80%      { transform: translateX(1.2px); }
+}
+
+@keyframes riFaceFrownArc {
+  0%   { transform: translateY(-1.2px) scaleY(0.4); }
+  55%  { transform: translateY(0.8px) scaleY(1.22); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+.ri-anim-face-scan-frown {
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: riMuteShake 520ms ease-in-out both;
+}
+
+.ri-anim-face-scan-frown .ri-part-5 {
+  transform-origin: 12px 13px;
+  animation: riFaceFrownArc 560ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}
+
+.ri-anim-face-scan-frown {
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: riMuteShake 520ms ease-in-out both;
+}
+
+.ri-anim-face-scan-frown .ri-part-5 {
+  transform-origin: 12px 13px;
+  animation: riFaceFrownArc 560ms cubic-bezier(0.22, 1, 0.36, 1) 50ms both;
+}

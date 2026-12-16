@@ -1,0 +1,10 @@
+@keyframes riRiseFromBottom {
+  0%   { transform: translateY(7px); opacity: 0.2; }
+  60%  { transform: translateY(-1.2px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.ri-anim-inner-up .ri-cutout,
+.ri-anim-inner-up:not(.ri-has-cutouts) {
+  animation: riRiseFromBottom 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

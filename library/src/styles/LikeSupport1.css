@@ -1,0 +1,60 @@
+@keyframes riThumbUp {
+  0%   { transform: rotate(0deg) translateY(0); }
+  40%  { transform: rotate(-16deg) translateY(-2px); }
+  75%  { transform: rotate(5deg) translateY(0.5px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+@keyframes riPairSparkDrift {
+  0%   { transform: translate(0, 0) scale(0.35) rotate(-18deg); }
+  100% { transform: translate(var(--sx), var(--sy)) scale(1.05) rotate(24deg); }
+}
+
+@keyframes riPairSparkFade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  62%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+.ri-anim-thumb-up {
+  overflow: visible;
+}
+
+.ri-anim-thumb-up .ri-main-shape {
+  transform-origin: 25% 80%;
+  animation: riThumbUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ri-anim-thumb-up .ri-sparkle-1 {
+  --sx: 2.2px;
+  --sy: -2.4px;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation:
+    riPairSparkDrift 760ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both,
+    riPairSparkFade 760ms ease-in-out 70ms both;
+}
+
+.ri-anim-thumb-up .ri-sparkle-2 {
+  --sx: -2.2px;
+  --sy: -1.8px;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation:
+    riPairSparkDrift 740ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both,
+    riPairSparkFade 740ms ease-in-out 140ms both;
+}
+
+.ri-anim-thumb-up .ri-sparkle-3 {
+  --sx: 2.4px;
+  --sy: 1px;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation:
+    riPairSparkDrift 720ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both,
+    riPairSparkFade 720ms ease-in-out 200ms both;
+}

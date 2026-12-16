@@ -1,0 +1,270 @@
+/* Global shared layout, drain, pair, and shield CSS rules. Per-icon animations live in src/styles/<Icon>.css */
+
+.ri-icon {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.ri-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 150ms ease-out;
+}
+
+.ri-visible {
+  opacity: 1;
+}
+
+.ri-hidden {
+  opacity: 0;
+}
+
+@keyframes riWaterFill {
+  0% {
+    clip-path: polygon(-25% 106%, 33% 100%, 66% 106%, 125% 100%, 125% 125%, -25% 125%);
+  }
+  28% {
+    clip-path: polygon(-25% 72%, 33% 60%, 66% 74%, 125% 62%, 125% 125%, -25% 125%);
+  }
+  56% {
+    clip-path: polygon(-25% 36%, 33% 48%, 66% 30%, 125% 42%, 125% 125%, -25% 125%);
+  }
+  82% {
+    clip-path: polygon(-25% 12%, 33% 2%, 66% 14%, 125% 4%, 125% 125%, -25% 125%);
+  }
+  100% {
+    clip-path: polygon(-25% -35%, 33% -35%, 66% -35%, 125% -35%, 125% 125%, -25% 125%);
+  }
+}
+@keyframes riWaterOutlineDrain {
+  0% {
+    clip-path: polygon(-25% -35%, 125% -35%, 125% 100%, 66% 106%, 33% 100%, -25% 106%);
+  }
+  28% {
+    clip-path: polygon(-25% -35%, 125% -35%, 125% 62%, 66% 74%, 33% 60%, -25% 72%);
+  }
+  56% {
+    clip-path: polygon(-25% -35%, 125% -35%, 125% 42%, 66% 30%, 33% 48%, -25% 36%);
+  }
+  82% {
+    clip-path: polygon(-25% -35%, 125% -35%, 125% 4%, 66% 14%, 33% 2%, -25% 12%);
+  }
+  100% {
+    clip-path: polygon(-25% -35%, 125% -35%, 125% -35%, 66% -35%, 33% -35%, -25% -35%);
+  }
+}
+.ri-outline-drain {
+  opacity: 1;
+  animation: riWaterOutlineDrain 620ms cubic-bezier(0.25, 0.9, 0.35, 1) both;
+}
+.ri-outline-drain.ri-sway-sync {
+  transform-origin: 50% 92%;
+  animation:
+    riWaterOutlineDrain 620ms cubic-bezier(0.25, 0.9, 0.35, 1) both,
+    riHomeSway 760ms cubic-bezier(0.36, 0, 0.3, 1) both;
+}
+@keyframes riShieldPop {
+  0%   { transform: scale(0.84); }
+  48%  { transform: scale(1.1); }
+  76%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes riScanFrameLock {
+  0%   { transform: scale(1.08); }
+  45%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes riScanWipe {
+  0%   { clip-path: inset(-15% -15% 115% -15%); }
+  68%  { clip-path: inset(-15% -15% -15% -15%); }
+  100% { clip-path: inset(-15% -15% -15% -15%); }
+}
+@keyframes riScanOutlineDrain {
+  0%   { clip-path: inset(-15% -15% -15% -15%); }
+  68%  { clip-path: inset(115% -15% -15% -15%); }
+  100% { clip-path: inset(115% -15% -15% -15%); }
+}
+.ri-outline-drain.ri-shake-sync {
+  transform-origin: 50% 65%;
+  animation:
+    riWaterOutlineDrain 560ms cubic-bezier(0.25, 0.9, 0.35, 1) both,
+    riHeadShakeOuter 680ms cubic-bezier(0.36, 0, 0.3, 1) 140ms both;
+}
+.ri-pair-stage {
+  perspective: 220px;
+}
+.ri-pair-layer {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+.ri-pair-slash-channel,
+.ri-pair-slash-blade {
+  stroke-dasharray: 102;
+  transition:
+    stroke-dashoffset 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+.ri-pair-slash-base {
+  transform-origin: 50% 50%;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes riPairSlashRecoil {
+  0%   { transform: scale(1); }
+  38%  { transform: scale(0.92); }
+  74%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.ri-pair-slash-recoil {
+  animation: riPairSlashRecoil 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes riPairLockClick {
+  0%   { transform: translateY(0) scaleY(1); }
+  35%  { transform: translateY(1.4px) scaleY(0.93); }
+  72%  { transform: translateY(-0.6px) scaleY(1.03); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+.ri-pair-shackle-body {
+  transform-origin: 12px 17px;
+}
+.ri-pair-shackle-click {
+  animation: riPairLockClick 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ri-pair-shackle-top {
+  transform-origin: 12px 9px;
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 200ms ease;
+}
+.ri-pair-horizon-layer {
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+.ri-pair-battery-layer {
+  transition:
+    clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+@keyframes riPairPingShake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  22%      { transform: rotate(-10deg) scale(1.06); }
+  46%      { transform: rotate(9deg) scale(1.04); }
+  70%      { transform: rotate(-5deg) scale(1.01); }
+}
+@keyframes riPairPingRing {
+  0%   { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.ri-pair-ping-on {
+  transform-origin: 50% 35%;
+  animation: riPairPingShake 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ri-pair-ping-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: riPairPingRing 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes riPairStarPop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  48%  { transform: scale(1.2); opacity: 1; }
+  74%  { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes riPairSparkDrift {
+  0%   { transform: translate(0, 0) scale(0.35) rotate(-18deg); }
+  100% { transform: translate(var(--sx), var(--sy)) scale(1.05) rotate(24deg); }
+}
+@keyframes riPairSparkFade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  62%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+.ri-pair-star-on {
+  animation: riPairStarPop 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ri-pair-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation:
+    riPairSparkDrift 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--sd, 0ms) both,
+    riPairSparkFade 760ms ease-in-out var(--sd, 0ms) both;
+}
+.ri-pair-slide-layer {
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    opacity 200ms ease;
+}
+.ri-pair-flipy-layer,
+.ri-pair-flipx-layer {
+  backface-visibility: hidden;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    opacity 220ms ease;
+}
+.ri-pair-stamp-layer {
+  transform-origin: 50% 50%;
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.6, 0.64, 1),
+    opacity 180ms ease;
+}
+.ri-pair-morph-layer {
+  transform-origin: 50% 50%;
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.48, 0.64, 1),
+    opacity 200ms ease;
+}
+.ri-pair-mood-layer {
+  transform-origin: 50% 55%;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 210ms ease;
+}
+.ri-pair-rotate-layer {
+  transform-origin: 50% 50%;
+  transition:
+    transform 440ms cubic-bezier(0.34, 1.45, 0.64, 1),
+    opacity 240ms ease;
+}
+@keyframes riShieldApprovePop {
+  0%   { transform: scale(1) translateY(0); }
+  38%  { transform: scale(1.08) translateY(-1.2px); }
+  72%  { transform: scale(0.97) translateY(0.3px); }
+  100% { transform: scale(1) translateY(0); }
+}
+@keyframes riShieldDenyShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  18%      { transform: translateX(-2.6px) rotate(-5.5deg); }
+  38%      { transform: translateX(2.6px) rotate(5.5deg); }
+  58%      { transform: translateX(-1.7px) rotate(-3.5deg); }
+  78%      { transform: translateX(1px) rotate(2deg); }
+}
+.ri-shield-approve {
+  transform-origin: 50% 55%;
+  animation: riShieldApprovePop 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ri-shield-deny {
+  transform-origin: 50% 55%;
+  animation: riShieldDenyShake 560ms cubic-bezier(0.36, 0, 0.3, 1) 40ms both;
+}
+.ri-shield-stroke {
+  stroke-dasharray: 102;
+  transition:
+    stroke-dashoffset 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease;
+}
+.ri-pair-twist-layer {
+  transform-origin: 50% 50%;
+  transition:
+    transform 380ms cubic-bezier(0.34, 1.5, 0.64, 1),
+    opacity 180ms ease;
+}
