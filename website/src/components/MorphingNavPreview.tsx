@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { useAccentColor } from "@/components/ColorContext";
-import type { IconAnimationPreset } from "@/lib/animations";
+import type { IconAnimationPreset } from "@library/lib/animations";
 import { cn } from "@/lib/cn";
 
 interface DemoNavItem {
@@ -81,6 +81,7 @@ export function MorphingNavPreview({
   const [phase, setPhase] = useState<"idle" | "exiting" | "shifting" | "entering">("idle");
   const [activeId, setActiveId] = useState<string>("home");
   const [replayCount, setReplayCount] = useState(0);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
   const timersRef = useRef<number[]>([]);
 
   const clearTimers = () => {
@@ -89,6 +90,14 @@ export function MorphingNavPreview({
   };
 
   useEffect(() => () => clearTimers(), []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsSmallScreen(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const switchMode = (next: "desktop" | "mobile") => {
     if (next === targetMode) return;
@@ -118,8 +127,8 @@ export function MorphingNavPreview({
     timersRef.current = [t1, t2, t3];
   };
 
-  const isMobile = mode === "mobile";
-  const isTargetMobile = targetMode === "mobile";
+  const isMobile = isSmallScreen || mode === "mobile";
+  const isTargetMobile = isSmallScreen || targetMode === "mobile";
   const itemsHidden = phase === "exiting" || phase === "shifting";
   const activeIndex = Math.max(
     0,
@@ -142,11 +151,14 @@ export function MorphingNavPreview({
             Interactive Preview
           </p>
           <h2 className="text-lg font-bold tracking-tight text-[#181818]">
-            Desktop Sidebar ↔ Mobile Bottom Nav
+            <span className="md:hidden">Mobile Bottom Nav</span>
+            <span className="hidden md:inline">
+              Desktop Sidebar ↔ Mobile Bottom Nav
+            </span>
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="hidden flex-wrap items-center gap-2.5 md:flex">
           {/* Device Morph Toggle */}
           <div className="relative inline-flex items-center rounded-full bg-[#F8F8F8] p-1">
             <span
@@ -185,10 +197,9 @@ export function MorphingNavPreview({
               )}
             >
               <AnimatedIcon
-                name="Call1"
+                name="Phone"
                 active={isTargetMobile}
-                animation="call-ring"
-                size={14}
+                size={15}
               />
               Phone
             </button>

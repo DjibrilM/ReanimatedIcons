@@ -1,4 +1,4 @@
-import type { SvgPathDef } from "@/lib/icon-catalog";
+import type { SvgPathDef } from "./icon-catalog";
 
 export interface SubpathPart {
   d: string;

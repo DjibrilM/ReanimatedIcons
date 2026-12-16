@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "reanimated-icons/styles.css";
 import "./globals.css";
 import { ColorProvider } from "@/components/ColorContext";
 import { TopNav } from "@/components/TopNav";

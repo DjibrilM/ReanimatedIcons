@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./website/src/app/icon.svg" width="72" height="72" alt="reanimated-icons panda logo" />
+  <img src="./website/src/app/icon.svg" width="140" height="140" alt="reanimated-icons panda logo" />
   <h1>reanimated-icons</h1>
   <p>
     Every icon is a self-contained React component with its own SVG paths, CSS keyframes, and <code>forwardRef</code> controls.

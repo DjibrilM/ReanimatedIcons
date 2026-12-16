@@ -4,11 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { MorphingNavPreview } from "@/components/MorphingNavPreview";
 import { InstallGuide } from "@/components/InstallGuide";
+import { YoutubeLikeDemo } from "@/components/YoutubeLikeDemo";
 import { ColorPicker } from "@/components/ColorPicker";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { useAccentColor } from "@/components/ColorContext";
-import { ICON_CATALOG, ICON_CATEGORIES } from "@/lib/icon-catalog";
-import { ANIMATION_PRESETS, type IconAnimationPreset } from "@/lib/animations";
+import { ICON_CATALOG, ICON_CATEGORIES } from "@library/lib/icon-catalog";
+import { ANIMATION_PRESETS, type IconAnimationPreset } from "@library/lib/animations";
 
 export default function HomePage() {
   const { accentColor } = useAccentColor();
@@ -61,6 +62,9 @@ export default function HomePage() {
           setSelectedDemo({ icon, animation })
         }
       />
+
+      {/* Like & Dislike Interactive Showcase */}
+      <YoutubeLikeDemo />
 
       {/* Bento Stats Strip */}
       <section className="rounded-[34px] bg-white p-2.5">

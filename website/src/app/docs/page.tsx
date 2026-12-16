@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { AnimatedPairIcon } from "@/components/AnimatedPairIcon";
+import { AnimatedPairIcon } from "reanimated-icons/pairs";
 import { useAccentColor } from "@/components/ColorContext";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
-import type { IconAnimationPreset } from "@/lib/animations";
-import { ICON_PAIRS } from "@/lib/icon-pairs";
+import type { IconAnimationPreset } from "@library/lib/animations";
+import { ICON_PAIRS } from "@library/lib/icon-pairs";
 import { cn } from "@/lib/cn";
 
 const DOC_SECTIONS: Array<{

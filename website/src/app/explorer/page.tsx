@@ -9,7 +9,7 @@ import {
   ICON_CATALOG,
   ICON_CATEGORIES,
   type IconEntry,
-} from "@/lib/icon-catalog";
+} from "@library/lib/icon-catalog";
 import { cn } from "@/lib/cn";
 
 const PAGE_SIZE = 60;

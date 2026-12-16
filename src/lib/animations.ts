@@ -82,7 +82,8 @@ export type IconAnimationPreset =
   | "face-scan-smile"
   | "face-scan-frown"
   | "sunrise-mountain"
-  | "head-shake";
+  | "head-shake"
+  | "phone-rung-shake";
 
 export interface AnimationPresetMeta {
   id: IconAnimationPreset;
@@ -317,7 +318,8 @@ export const ANIMATION_PRESETS: AnimationPresetMeta[] = [
   {
     id: "thumb-down",
     label: "Thumb Down",
-    description: "Downward wrist tilt and settle",
+    description: "Bottom-to-top liquid fill paired with a downward tilt and shake",
+    usesWaterDrain: true,
   },
   {
     id: "star-twinkle",
@@ -583,6 +585,11 @@ export const ANIMATION_PRESETS: AnimationPresetMeta[] = [
     description: "Bottom-to-top liquid fill paired with a side-to-side head shake and 3D face parallax",
     usesWaterDrain: true,
     usesMaskParts: true,
+  },
+  {
+    id: "phone-rung-shake",
+    label: "Phone Rung Shake",
+    description: "Mobile phone frame transitions from outline to solid with a rapid ringing vibration shake",
   },
 ];
 
@@ -883,6 +890,7 @@ const VISUAL_INTENT_MAP: Record<string, IconAnimationPreset> = {
   Call3: "call-ring",
   Call4: "mute-shake",
   Call5: "slash-strike",
+  Phone: "phone-rung-shake",
 
   // ── Multimedia (visually verified from multimedia_call_text.svg.png) ────────
   Multimedia1: "shutter-snap",

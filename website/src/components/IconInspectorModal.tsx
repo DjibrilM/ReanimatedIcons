@@ -6,12 +6,12 @@ import { ColorPicker } from "@/components/ColorPicker";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
 import { useAccentColor } from "@/components/ColorContext";
-import { PRESET_MAP } from "@/lib/animations";
+import { PRESET_MAP } from "@library/lib/animations";
 import {
   buildReactSnippet,
   buildSvgMarkup,
   type IconEntry,
-} from "@/lib/icon-catalog";
+} from "@library/lib/icon-catalog";
 
 export function IconInspectorModal({
   entry,
