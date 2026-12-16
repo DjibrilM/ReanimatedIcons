@@ -11,10 +11,20 @@ function copyStylesPlugin() {
     name: "copy-styles",
     writeBundle() {
       fs.mkdirSync("dist", { recursive: true });
-      fs.copyFileSync(
-        path.resolve("src/styles/global.css"),
-        path.resolve("dist/styles.css")
-      );
+      const stylesDir = path.resolve("src/styles");
+      const globalCss = fs.readFileSync(path.join(stylesDir, "global.css"), "utf8").trim();
+      const seen = new Set();
+      const chunks = [globalCss];
+
+      for (const file of fs.readdirSync(stylesDir).sort()) {
+        if (!file.endsWith(".css") || file === "global.css") continue;
+        const content = fs.readFileSync(path.join(stylesDir, file), "utf8").trim();
+        if (!content || seen.has(content)) continue;
+        seen.add(content);
+        chunks.push(content);
+      }
+
+      fs.writeFileSync(path.resolve("dist/styles.css"), chunks.join("\n\n") + "\n");
     },
   };
 }

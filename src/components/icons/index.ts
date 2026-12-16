@@ -380,6 +380,7 @@ export { Multimedia67 } from "./Multimedia67";
 export { Multimedia7 } from "./Multimedia7";
 export { Multimedia8 } from "./Multimedia8";
 export { Multimedia9 } from "./Multimedia9";
+export { Phone } from "./Phone";
 export { Security1 } from "./Security1";
 export { Security10 } from "./Security10";
 export { Security11 } from "./Security11";

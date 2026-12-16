@@ -22,12 +22,11 @@ export function InstallGuide({ demoIcon: propDemoIcon }: { demoIcon?: string }) 
 
   const activePkg = PKG_MANAGERS.find((p) => p.id === pkg) ?? PKG_MANAGERS[0];
 
-  const usageCode = `import { AnimatedIcon } from "reanimated-icons";
+  const usageCode = `import { ${demoIcon} } from "reanimated-icons";
 
 export function NavTab({ active }: { active: boolean }) {
   return (
-    <AnimatedIcon
-      name="${demoIcon}"
+    <${demoIcon}
       active={active}
       color="${accentColor}"
       size={22}

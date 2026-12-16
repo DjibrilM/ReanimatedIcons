@@ -542,6 +542,11 @@ ${paths.map((p) => `      ${pathAttrs(p)}`).join("\n")}
   }
 }
 
+if (fs.existsSync(path.join(iconsDir, "Phone.tsx")) && !codes.includes("Phone")) {
+  animatedExports.push(`export { Phone } from "./Phone";`);
+  animatedExports.sort();
+}
+
 fs.writeFileSync(
   path.join(iconsDir, "index.ts"),
   animatedExports.join("\n") + "\n"

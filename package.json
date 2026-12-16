@@ -1,6 +1,6 @@
 {
   "name": "reanimated-icons",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Animated SVG icon pairs (Outline & Fill) and two-state transition pairs with zero runtime dependencies.",
   "homepage": "https://reanimated-icons.jibrilm.com/",
   "type": "module",
