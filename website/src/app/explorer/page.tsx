@@ -2,7 +2,6 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
-import { ColorPicker } from "@/components/ColorPicker";
 import { useAccentColor } from "@/components/ColorContext";
 import { IconInspectorModal } from "@/components/IconInspectorModal";
 import { ScrollableCategoryBar } from "@/components/ScrollableCategoryBar";
@@ -71,17 +70,13 @@ export default function ExplorerPage() {
     <div className="space-y-5">
       {/* Header + Controls Bento Frame */}
       <section className="rounded-[34px] bg-white p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
-              Icon Explorer
-            </p>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
-              Browse &amp; Customize All {ICON_CATALOG.length} Icons
-            </h1>
-          </div>
-
-          <ColorPicker />
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#8E8E93]">
+            Icon Explorer
+          </p>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#181818]">
+            Browse &amp; Customize All {ICON_CATALOG.length} Icons
+          </h1>
         </div>
 
         {/* Search & Replay Controls */}
