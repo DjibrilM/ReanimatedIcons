@@ -19,7 +19,7 @@
       "reanimated-icons": ["../src/motions/index.ts"],
       "reanimated-icons/motions": ["../src/motions/index.ts"],
       "reanimated-icons/pairs": ["../src/pairs/index.ts"],
-      "reanimated-icons/styles.css": ["../dist/styles.css"],
+      "reanimated-icons/styles.css": ["../src/styles/global.css"],
       "@library/*": ["../src/*"]
     }
   },
