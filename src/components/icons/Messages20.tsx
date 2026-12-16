@@ -12,17 +12,21 @@ export const Messages20 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Messages20 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 9.608 11.608 C 9.608 12.16 9.16 12.608 8.608 12.608 C 8.056 12.608 7.608 12.16 7.608 11.608 C 7.608 11.056 8.056 10.608 8.608 10.608 C 9.16 10.608 9.608 11.056 9.608 11.608 Z" />
@@ -54,7 +58,7 @@ export const Messages20 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-dots-wave ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

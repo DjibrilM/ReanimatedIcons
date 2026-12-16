@@ -12,17 +12,21 @@ export const FilesContent72 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const FilesContent72 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 8 16.25 C 7.586 16.25 7.25 16.586 7.25 17 C 7.25 17.414 7.586 17.75 8 17.75 H 16 C 16.414 17.75 16.75 17.414 16.75 17 C 16.75 16.586 16.414 16.25 16 16.25 H 8 Z" />
@@ -49,7 +53,7 @@ export const FilesContent72 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 12 2 C 13.861 2 14.792 2 15.545 2.245 C 16.863 2.673 17.935 3.625 18.519 4.861 C 17.899 4.595 17.202 4.45 16.402 4.367 C 15.27 4.25 13.849 4.25 12.043 4.25 H 11.957 C 10.151 4.25 8.73 4.25 7.598 4.367 C 6.798 4.45 6.101 4.595 5.481 4.861 C 6.065 3.625 7.137 2.673 8.455 2.245 C 9.208 2 10.139 2 12 2 Z" className="ri-part ri-part-1" />

@@ -12,17 +12,21 @@ export const Messages16 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Messages16 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 11.288 10.237 C 11.005 9.388 9.927 9.133 9.294 9.766 L 8.53 10.53 C 8.237 10.823 7.763 10.823 7.47 10.53 C 7.177 10.237 7.177 9.763 7.47 9.47 L 8.234 8.706 C 9.655 7.284 12.076 7.856 12.712 9.763 C 12.995 10.612 14.073 10.867 14.706 10.234 L 15.47 9.47 C 15.763 9.177 16.237 9.177 16.53 9.47 C 16.823 9.763 16.823 10.237 16.53 10.53 L 15.766 11.294 C 14.345 12.716 11.924 12.144 11.288 10.237 Z" />
@@ -51,7 +55,7 @@ export const Messages16 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-snake-wave ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

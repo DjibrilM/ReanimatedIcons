@@ -12,17 +12,21 @@ export const Security33 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Security33 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-scan-drain" : "ri-visible")}
         >
         <path d="M 10.306 2.935 C 10.684 2.766 10.854 2.323 10.685 1.944 C 10.516 1.566 10.073 1.396 9.694 1.565 C 8.928 1.907 8.039 2.421 6.898 3.079 L 6.831 3.118 C 5.754 3.74 4.903 4.232 4.242 4.696 C 3.563 5.173 3.041 5.652 2.643 6.268 C 2.54 6.428 2.445 6.593 2.358 6.762 C 1.893 7.669 1.776 8.658 1.74 9.98 C 1.728 10.394 2.055 10.739 2.469 10.75 C 2.883 10.761 3.228 10.435 3.239 10.02 C 3.274 8.736 3.39 8.036 3.692 7.447 C 3.757 7.322 3.827 7.2 3.903 7.082 C 4.16 6.684 4.517 6.337 5.105 5.923 C 5.704 5.502 6.498 5.043 7.612 4.4 C 8.798 3.715 9.62 3.242 10.306 2.935 Z" />
@@ -52,7 +56,7 @@ export const Security33 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-scan-laser" : "ri-hidden")}
         >
         <path d="M 10.685 1.944 C 10.854 2.323 10.684 2.766 10.306 2.935 C 9.62 3.242 8.798 3.715 7.612 4.4 C 6.498 5.043 5.704 5.502 5.105 5.923 C 4.517 6.337 4.16 6.684 3.903 7.082 C 3.827 7.2 3.757 7.322 3.692 7.447 C 3.39 8.036 3.274 8.736 3.239 10.02 C 3.228 10.435 2.883 10.761 2.469 10.75 C 2.055 10.739 1.728 10.394 1.74 9.98 C 1.776 8.658 1.893 7.669 2.358 6.762 C 2.445 6.593 2.54 6.428 2.643 6.268 C 3.041 5.652 3.563 5.173 4.242 4.696 C 4.903 4.232 5.754 3.74 6.831 3.118 L 6.898 3.079 C 8.039 2.421 8.928 1.907 9.694 1.565 C 10.073 1.396 10.516 1.566 10.685 1.944 Z" className="ri-part ri-part-1" />

@@ -12,17 +12,21 @@ export const TextEditor2 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const TextEditor2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 15.073 12 C 15.644 11.5 16.083 10.704 16.083 9.5 C 16.083 7.972 15.376 7.101 14.59 6.659 C 13.867 6.252 13.157 6.25 13.111 6.25 H 9.667 C 8.7 6.25 7.917 7.034 7.917 8 V 16 C 7.917 16.966 8.7 17.75 9.667 17.75 H 13.111 V 17 C 13.111 17.75 13.111 17.75 13.111 17.75 L 13.113 17.75 L 13.115 17.75 L 13.119 17.75 L 13.131 17.75 C 13.14 17.75 13.151 17.749 13.164 17.749 C 13.19 17.748 13.225 17.746 13.267 17.743 C 13.35 17.736 13.463 17.723 13.596 17.698 C 13.86 17.649 14.221 17.548 14.59 17.341 C 15.376 16.899 16.083 16.028 16.083 14.5 C 16.083 13.296 15.644 12.5 15.073 12 Z M 9.667 7.75 C 9.528 7.75 9.417 7.862 9.417 8 V 11.25 L 13.105 11.25 C 13.106 11.25 13.107 11.25 13.108 11.25 C 13.114 11.25 13.127 11.249 13.146 11.248 C 13.185 11.244 13.245 11.238 13.32 11.224 C 13.473 11.195 13.667 11.139 13.854 11.034 C 14.18 10.851 14.583 10.472 14.583 9.5 C 14.583 8.528 14.18 8.149 13.854 7.966 C 13.487 7.759 13.107 7.75 13.107 7.75 C 13.107 7.75 13.107 7.75 13.107 7.75 L 9.667 7.75 Z M 13.105 16.25 C 13.106 16.25 13.107 16.25 13.108 16.25 C 13.114 16.25 13.127 16.249 13.146 16.248 C 13.185 16.244 13.245 16.238 13.32 16.224 C 13.473 16.195 13.667 16.139 13.854 16.034 C 14.18 15.851 14.583 15.472 14.583 14.5 C 14.583 13.528 14.18 13.149 13.854 12.966 C 13.667 12.861 13.473 12.805 13.32 12.776 C 13.245 12.762 13.185 12.756 13.146 12.752 C 13.127 12.751 13.114 12.75 13.108 12.75 C 13.107 12.75 13.106 12.75 13.105 12.75 L 9.417 12.75 V 16 C 9.417 16.138 9.528 16.25 9.667 16.25 H 13.105 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const TextEditor2 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

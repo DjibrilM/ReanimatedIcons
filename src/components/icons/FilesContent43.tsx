@@ -12,17 +12,21 @@ export const FilesContent43 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const FilesContent43 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 11.75 10 C 11.75 9.586 11.414 9.25 11 9.25 C 10.586 9.25 10.25 9.586 10.25 10 V 12.25 H 8 C 7.586 12.25 7.25 12.586 7.25 13 C 7.25 13.414 7.586 13.75 8 13.75 H 10.25 V 16 C 10.25 16.414 10.586 16.75 11 16.75 C 11.414 16.75 11.75 16.414 11.75 16 V 13.75 H 14 C 14.414 13.75 14.75 13.414 14.75 13 C 14.75 12.586 14.414 12.25 14 12.25 H 11.75 V 10 Z" />
@@ -51,7 +55,7 @@ export const FilesContent43 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-spin-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

@@ -73,8 +73,12 @@ export interface AnimatedPairIconProps {
   iconStyle?: "solid" | "outline";
   /** Icon width/height in px */
   size?: number;
-  /** Active foreground color (defaults to live --accent CSS variable) */
+  /** Fallback foreground color for both states (supports CSS variables) */
   color?: string;
+  /** Initial / State A color — supports hex, rgb, or CSS variables e.g. "var(--foreground)" */
+  fromColor?: string;
+  /** Destination / State B color — supports hex, rgb, or CSS variables e.g. "var(--primary)" */
+  toColor?: string;
   className?: string;
 }
 
@@ -1400,7 +1404,9 @@ export const AnimatedPairIcon = forwardRef<
     toggled = false,
     iconStyle = "solid",
     size = 28,
-    color = "var(--accent)",
+    color,
+    fromColor,
+    toColor,
     className,
   },
   ref
@@ -1411,6 +1417,12 @@ export const AnimatedPairIcon = forwardRef<
   } | null>(null);
   const internalToggled =
     override !== null && override.base === toggled ? override.value : toggled;
+
+  const resolvedFromColor =
+    fromColor ?? color ?? "var(--ri-from-color, #181818)";
+  const resolvedToColor =
+    toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))";
+  const activeColor = internalToggled ? resolvedToColor : resolvedFromColor;
 
   const toggledRef = useRef(internalToggled);
   const basePropRef = useRef(toggled);
@@ -1496,8 +1508,8 @@ export const AnimatedPairIcon = forwardRef<
         sad={internalToggled}
         iconStyle={iconStyle}
         size={size}
-        color={color}
-        className={className}
+        color={activeColor}
+        className={cn("transition-colors duration-300", className)}
       />
     );
   }
@@ -1508,8 +1520,8 @@ export const AnimatedPairIcon = forwardRef<
       <MorphingMenuCrossPair
         open={internalToggled}
         size={size}
-        color={color}
-        className={className}
+        color={activeColor}
+        className={cn("transition-colors duration-300", className)}
       />
     );
   }
@@ -1522,8 +1534,8 @@ export const AnimatedPairIcon = forwardRef<
         toggled={internalToggled}
         iconStyle={iconStyle}
         size={size}
-        color={color}
-        className={className}
+        color={activeColor}
+        className={cn("transition-colors duration-300", className)}
       />
     );
   }
@@ -1541,8 +1553,8 @@ export const AnimatedPairIcon = forwardRef<
         toggled={internalToggled}
         iconStyle={iconStyle}
         size={size}
-        color={color}
-        className={className}
+        color={activeColor}
+        className={cn("transition-colors duration-300", className)}
       />
     );
   }
@@ -1559,7 +1571,12 @@ export const AnimatedPairIcon = forwardRef<
         )}
         style={{ width: size, height: size }}
       >
-        <MotionComp active={internalToggled} size={size} color={color} />
+        <MotionComp
+          active={internalToggled}
+          size={size}
+          fromColor={resolvedFromColor}
+          toColor={resolvedToColor}
+        />
       </span>
     );
   }
@@ -1573,12 +1590,12 @@ export const AnimatedPairIcon = forwardRef<
       return (
         <span
           className={cn(
-            "relative inline-flex shrink-0 items-center justify-center",
+            "relative inline-flex shrink-0 items-center justify-center transition-colors duration-300",
             className
           )}
           style={{ width: size, height: size }}
         >
-          <OutlineComp key={currentCode} size={size} color={color} />
+          <OutlineComp key={currentCode} size={size} color={activeColor} />
         </span>
       );
     }
@@ -1592,7 +1609,13 @@ export const AnimatedPairIcon = forwardRef<
         )}
         style={{ width: size, height: size }}
       >
-        <MotionComp key={currentCode} active size={size} color={color} />
+        <MotionComp
+          key={currentCode}
+          active
+          size={size}
+          fromColor={resolvedFromColor}
+          toColor={activeColor}
+        />
       </span>
     );
   }
@@ -1604,8 +1627,8 @@ export const AnimatedPairIcon = forwardRef<
       toggled={internalToggled}
       iconStyle={iconStyle}
       size={size}
-      color={color}
-      className={className}
+      color={activeColor}
+      className={cn("transition-colors duration-300", className)}
     />
   );
 });

@@ -12,17 +12,21 @@ export const TextEditor3 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const TextEditor3 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 10 6.25 C 8.481 6.25 7.25 7.481 7.25 9 V 10 C 7.25 10.414 7.586 10.75 8 10.75 C 8.414 10.75 8.75 10.414 8.75 10 V 9 C 8.75 8.31 9.31 7.75 10 7.75 H 11.25 V 16.25 H 10 C 9.586 16.25 9.25 16.586 9.25 17 C 9.25 17.414 9.586 17.75 10 17.75 H 14 C 14.414 17.75 14.75 17.414 14.75 17 C 14.75 16.586 14.414 16.25 14 16.25 H 12.75 V 7.75 H 14 C 14.69 7.75 15.25 8.31 15.25 9 V 10 C 15.25 10.414 15.586 10.75 16 10.75 C 16.414 10.75 16.75 10.414 16.75 10 V 9 C 16.75 7.481 15.519 6.25 14 6.25 H 10 Z" />
@@ -51,7 +55,7 @@ export const TextEditor3 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

@@ -12,17 +12,21 @@ export const Essential98 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Essential98 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 8.145 3.271 C 7.841 3.25 7.47 3.25 7.025 3.25 H 6.975 C 6.53 3.25 6.159 3.25 5.855 3.271 C 5.538 3.292 5.238 3.339 4.948 3.459 C 4.274 3.738 3.738 4.274 3.459 4.948 C 3.339 5.238 3.292 5.538 3.271 5.855 C 3.25 6.159 3.25 6.53 3.25 6.975 V 7.025 C 3.25 7.47 3.25 7.841 3.271 8.145 C 3.292 8.462 3.339 8.762 3.459 9.052 C 3.738 9.726 4.274 10.262 4.948 10.541 C 5.238 10.661 5.538 10.708 5.855 10.729 C 6.159 10.75 6.53 10.75 6.975 10.75 H 7.025 C 7.47 10.75 7.841 10.75 8.145 10.729 C 8.462 10.708 8.762 10.661 9.052 10.541 C 9.726 10.262 10.262 9.726 10.541 9.052 C 10.661 8.762 10.708 8.462 10.729 8.145 C 10.75 7.841 10.75 7.47 10.75 7.025 V 6.975 C 10.75 6.53 10.75 6.159 10.729 5.855 C 10.708 5.538 10.661 5.238 10.541 4.948 C 10.262 4.274 9.726 3.738 9.052 3.459 C 8.762 3.339 8.462 3.292 8.145 3.271 Z M 5.522 4.845 C 5.599 4.813 5.716 4.784 5.957 4.767 C 6.204 4.75 6.524 4.75 7 4.75 C 7.476 4.75 7.796 4.75 8.043 4.767 C 8.284 4.784 8.401 4.813 8.478 4.845 C 8.785 4.972 9.028 5.215 9.155 5.522 C 9.187 5.599 9.216 5.716 9.233 5.957 C 9.25 6.204 9.25 6.524 9.25 7 C 9.25 7.476 9.25 7.796 9.233 8.043 C 9.216 8.284 9.187 8.401 9.155 8.478 C 9.028 8.785 8.785 9.028 8.478 9.155 C 8.401 9.187 8.284 9.216 8.043 9.233 C 7.796 9.25 7.476 9.25 7 9.25 C 6.524 9.25 6.204 9.25 5.957 9.233 C 5.716 9.216 5.599 9.187 5.522 9.155 C 5.215 9.028 4.972 8.785 4.845 8.478 C 4.813 8.401 4.784 8.284 4.767 8.043 C 4.75 7.796 4.75 7.476 4.75 7 C 4.75 6.524 4.75 6.204 4.767 5.957 C 4.784 5.716 4.813 5.599 4.845 5.522 C 4.972 5.215 5.215 4.972 5.522 4.845 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const Essential98 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 4 7 C 4 6.068 4 5.602 4.152 5.235 C 4.355 4.745 4.745 4.355 5.235 4.152 C 5.602 4 6.068 4 7 4 C 7.932 4 8.398 4 8.765 4.152 C 9.255 4.355 9.645 4.745 9.848 5.235 C 10 5.602 10 6.068 10 7 C 10 7.932 10 8.398 9.848 8.765 C 9.645 9.255 9.255 9.645 8.765 9.848 C 8.398 10 7.932 10 7 10 C 6.068 10 5.602 10 5.235 9.848 C 4.745 9.645 4.355 9.255 4.152 8.765 C 4 8.398 4 7.932 4 7 Z" className="ri-part ri-part-1" />

@@ -9,7 +9,8 @@ export function useMotionIconControl(
   props: {
     active: boolean;
     replayKey: number;
-    color: string;
+    fromColor: string;
+    toColor: string;
   }
 ) {
   const [override, setOverride] = useState<{
@@ -17,7 +18,10 @@ export function useMotionIconControl(
     value: boolean;
   } | null>(null);
   const [internalReplay, setInternalReplay] = useState(0);
-  const [colorOverride, setColorOverride] = useState<string | undefined>(
+  const [fromColorOverride, setFromColorOverride] = useState<
+    string | undefined
+  >(undefined);
+  const [toColorOverride, setToColorOverride] = useState<string | undefined>(
     undefined
   );
 
@@ -56,8 +60,12 @@ export function useMotionIconControl(
       play(options?: PlayOptions) {
         clearTimer();
         const nextActive = options?.active ?? true;
-        if (options?.color !== undefined) {
-          setColorOverride(options.color);
+        if (options?.fromColor !== undefined) {
+          setFromColorOverride(options.fromColor);
+        }
+        const nextTo = options?.toColor ?? options?.color;
+        if (nextTo !== undefined) {
+          setToColorOverride(nextTo);
         }
         activeRef.current = nextActive;
         setOverride({ base: basePropRef.current, value: nextActive });
@@ -67,7 +75,8 @@ export function useMotionIconControl(
           timerRef.current = window.setTimeout(() => {
             activeRef.current = false;
             setOverride({ base: basePropRef.current, value: false });
-            setColorOverride(undefined);
+            setFromColorOverride(undefined);
+            setToColorOverride(undefined);
             timerRef.current = null;
           }, options.resetAfterMs);
         }
@@ -76,7 +85,8 @@ export function useMotionIconControl(
         clearTimer();
         activeRef.current = false;
         setOverride({ base: basePropRef.current, value: false });
-        setColorOverride(undefined);
+        setFromColorOverride(undefined);
+        setToColorOverride(undefined);
       },
       toggle(force?: boolean) {
         clearTimer();
@@ -96,6 +106,7 @@ export function useMotionIconControl(
   return {
     isActive,
     keyCount: props.replayKey + internalReplay,
-    resolvedColor: colorOverride ?? props.color,
+    resolvedFromColor: fromColorOverride ?? props.fromColor,
+    resolvedToColor: toColorOverride ?? props.toColor,
   };
 }

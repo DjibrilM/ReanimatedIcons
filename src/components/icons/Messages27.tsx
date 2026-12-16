@@ -12,17 +12,21 @@ export const Messages27 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Messages27 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 16.053 4.608 C 16.053 3.089 17.284 1.858 18.803 1.858 C 20.322 1.858 21.553 3.089 21.553 4.608 C 21.553 6.127 20.322 7.358 18.803 7.358 C 17.284 7.358 16.053 6.127 16.053 4.608 Z M 18.803 3.358 C 18.112 3.358 17.553 3.917 17.553 4.608 C 17.553 5.298 18.112 5.858 18.803 5.858 C 19.493 5.858 20.053 5.298 20.053 4.608 C 20.053 3.917 19.493 3.358 18.803 3.358 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -52,7 +56,7 @@ export const Messages27 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 21 5 C 21 6.105 20.105 7 19 7 C 17.895 7 17 6.105 17 5 C 17 3.895 17.895 3 19 3 C 20.105 3 21 3.895 21 5 Z" className="ri-part ri-part-1" />

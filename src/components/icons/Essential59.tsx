@@ -12,17 +12,21 @@ export const Essential59 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential59 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 17.673 9.473 C 17.856 9.101 17.702 8.652 17.33 8.469 C 16.958 8.287 16.509 8.441 16.327 8.812 L 14.866 11.79 C 14.414 12.712 13.083 12.667 12.694 11.716 C 11.815 9.567 8.809 9.465 7.787 11.55 L 6.327 14.527 C 6.144 14.899 6.298 15.348 6.67 15.53 C 7.041 15.713 7.491 15.559 7.673 15.187 L 9.134 12.21 C 9.586 11.288 10.917 11.333 11.306 12.284 C 12.185 14.433 15.19 14.535 16.213 12.45 L 17.673 9.473 Z" />
@@ -51,7 +55,7 @@ export const Essential59 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-snake-wave ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

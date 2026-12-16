@@ -12,17 +12,21 @@ export const Multimedia44 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Multimedia44 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 13.721 2.529 C 13.461 2.268 13.039 2.268 12.779 2.529 C 12.518 2.789 12.518 3.211 12.779 3.472 L 13.64 4.333 L 11.852 4.333 C 10.132 4.333 9.104 4.333 8.249 4.611 C 6.524 5.171 5.171 6.524 4.611 8.249 C 4.333 9.104 4.333 10.132 4.333 11.852 V 12.148 C 4.333 13.868 4.333 14.897 4.611 15.751 C 4.724 16.101 5.101 16.293 5.451 16.179 C 5.801 16.066 5.992 15.689 5.879 15.339 C 5.675 14.712 5.667 13.913 5.667 12 C 5.667 10.087 5.675 9.289 5.879 8.661 C 6.307 7.342 7.342 6.308 8.661 5.879 C 9.288 5.675 10.087 5.667 12 5.667 H 13.409 L 12.573 6.363 C 12.29 6.599 12.252 7.019 12.488 7.302 C 12.724 7.585 13.144 7.623 13.427 7.387 L 14.836 6.213 C 15.201 5.908 15.402 5.481 15.431 5.045 C 15.462 4.585 15.303 4.11 14.947 3.754 L 13.721 2.529 Z" />
@@ -49,7 +53,7 @@ export const Multimedia44 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-spin-refresh" : "ri-hidden")}
         >
         <path d="M 13.721 2.528 C 13.461 2.268 13.039 2.268 12.779 2.528 C 12.518 2.789 12.518 3.211 12.779 3.471 L 13.64 4.333 L 11.852 4.333 C 10.132 4.333 9.104 4.333 8.249 4.61 C 6.524 5.171 5.171 6.523 4.611 8.249 C 4.333 9.103 4.333 10.132 4.333 11.852 V 12.147 C 4.333 13.867 4.333 14.896 4.611 15.751 C 4.724 16.101 5.101 16.293 5.451 16.179 C 5.801 16.065 5.992 15.689 5.879 15.339 C 5.675 14.711 5.667 13.913 5.667 12 C 5.667 10.087 5.675 9.288 5.879 8.661 C 6.307 7.341 7.342 6.307 8.661 5.878 C 9.288 5.675 10.087 5.666 12 5.666 H 13.409 L 12.573 6.363 C 12.29 6.598 12.252 7.019 12.488 7.301 C 12.724 7.584 13.144 7.623 13.427 7.387 L 14.836 6.213 C 15.201 5.908 15.402 5.48 15.431 5.044 C 15.462 4.585 15.303 4.11 14.947 3.754 L 13.721 2.528 Z" className="ri-part ri-part-1" />

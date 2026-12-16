@@ -12,17 +12,21 @@ export const Essential63 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential63 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 15 5.25 C 13.481 5.25 12.25 6.481 12.25 8 C 12.25 9.519 13.481 10.75 15 10.75 C 16.519 10.75 17.75 9.519 17.75 8 C 17.75 6.481 16.519 5.25 15 5.25 Z M 13.75 8 C 13.75 7.31 14.31 6.75 15 6.75 C 15.69 6.75 16.25 7.31 16.25 8 C 16.25 8.69 15.69 9.25 15 9.25 C 14.31 9.25 13.75 8.69 13.75 8 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -54,7 +58,7 @@ export const Essential63 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-chart-bars ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

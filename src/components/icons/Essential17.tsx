@@ -12,17 +12,21 @@ export const Essential17 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 11.75 8 C 11.75 7.586 11.414 7.25 11 7.25 C 10.586 7.25 10.25 7.586 10.25 8 V 10.25 H 8 C 7.586 10.25 7.25 10.586 7.25 11 C 7.25 11.414 7.586 11.75 8 11.75 H 10.25 V 14 C 10.25 14.414 10.586 14.75 11 14.75 C 11.414 14.75 11.75 14.414 11.75 14 V 11.75 H 14 C 14.414 11.75 14.75 11.414 14.75 11 C 14.75 10.586 14.414 10.25 14 10.25 H 11.75 V 8 Z" />
@@ -52,7 +56,7 @@ export const Essential17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-loupe-plus-spin ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

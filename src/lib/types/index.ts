@@ -13,10 +13,14 @@ export interface MotionIconProps {
   replayKey?: number;
   /** Icon width/height in px */
   size?: number;
-  /** Active/foreground color */
+  /** Destination / active color (alias for toColor; supports CSS variables) */
   color?: string;
-  /** Inactive outline color */
+  /** Initial / inactive color (alias for fromColor; supports CSS variables) */
   inactiveColor?: string;
+  /** Initial (inactive/outline) color — supports hex, rgb, or CSS variables e.g. "var(--icon-from)" */
+  fromColor?: string;
+  /** Destination (active/fill) color — supports hex, rgb, or CSS variables e.g. "var(--primary)" */
+  toColor?: string;
   className?: string;
 }
 
@@ -25,8 +29,12 @@ export interface PlayOptions {
   active?: boolean;
   /** Optional ms delay before automatically resetting back to inactive */
   resetAfterMs?: number;
-  /** Optional color override for this animation */
+  /** Optional destination color override for this animation */
   color?: string;
+  /** Optional initial color override */
+  fromColor?: string;
+  /** Optional destination color override */
+  toColor?: string;
 }
 
 export interface MotionIconHandle {

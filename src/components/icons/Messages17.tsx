@@ -12,17 +12,21 @@ export const Messages17 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Messages17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-outline-drain" : "ri-visible")}
         >
         <path d="M 4.25 14 C 4.25 13.586 4.586 13.25 5 13.25 H 11 C 11.414 13.25 11.75 13.586 11.75 14 C 11.75 14.414 11.414 14.75 11 14.75 H 5 C 4.586 14.75 4.25 14.414 4.25 14 Z" />
@@ -49,7 +53,7 @@ export const Messages17 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-water-fill" : "ri-hidden")}
         >
         <path d="M 5.15 6.014 C 5.706 6 6.35 6 7.111 6 H 8.889 C 11.378 6 12.623 6 13.574 6.487 C 14.41 6.915 15.09 7.599 15.516 8.439 C 16 9.395 16 10.646 16 13.148 V 15.559 C 16 15.809 16 15.934 15.995 16.04 C 15.928 17.465 15.2 18.714 14.112 19.484 L 15.942 20.789 C 16.837 21.428 18.013 20.506 17.605 19.486 C 17.315 18.764 17.848 17.978 18.627 17.978 H 19.229 C 21.312 17.978 23 16.292 23 14.211 V 9.989 C 23 7.193 23 5.794 22.456 4.726 C 21.976 3.787 21.211 3.023 20.27 2.544 C 19.201 2 17.801 2 15 2 H 13 C 10.2 2 8.8 2 7.731 2.544 C 6.79 3.023 6.025 3.787 5.545 4.726 C 5.355 5.1 5.231 5.514 5.15 6.014 Z" className="ri-part ri-part-1" />

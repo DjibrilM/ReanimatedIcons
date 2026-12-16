@@ -12,17 +12,21 @@ export const Users9 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Users9 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 14.75 4 C 12.679 4 11 5.679 11 7.75 C 11 9.821 12.679 11.5 14.75 11.5 C 16.821 11.5 18.5 9.821 18.5 7.75 C 18.5 5.679 16.821 4 14.75 4 Z M 12.5 7.75 C 12.5 6.507 13.507 5.5 14.75 5.5 C 15.993 5.5 17 6.507 17 7.75 C 17 8.993 15.993 10 14.75 10 C 13.507 10 12.5 8.993 12.5 7.75 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -51,7 +55,7 @@ export const Users9 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-users-split" : "ri-hidden")}
         >
         <path d="M 18.5 7.75 C 18.5 5.679 16.821 4 14.75 4 C 12.679 4 11 5.679 11 7.75 C 11 9.821 12.679 11.5 14.75 11.5 C 16.821 11.5 18.5 9.821 18.5 7.75 Z" className="ri-part ri-part-1" />

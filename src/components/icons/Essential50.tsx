@@ -12,17 +12,21 @@ export const Essential50 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
   const uid = useId().replace(/:/g, "");
   const maskId = `ri-m-${uid}-${keyCount}`;
     return (
@@ -37,7 +41,7 @@ export const Essential50 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 14.652 10.652 C 14.945 10.359 14.945 9.884 14.652 9.591 C 14.359 9.298 13.884 9.298 13.591 9.591 L 12 11.182 L 10.409 9.591 C 10.116 9.298 9.641 9.298 9.348 9.591 C 9.055 9.884 9.055 10.359 9.348 10.652 L 10.939 12.243 L 9.348 13.834 C 9.055 14.127 9.055 14.601 9.348 14.894 C 9.641 15.187 10.116 15.187 10.409 14.894 L 12 13.303 L 13.591 14.894 C 13.884 15.187 14.359 15.187 14.652 14.894 C 14.945 14.601 14.945 14.127 14.652 13.834 L 13.061 12.243 L 14.652 10.652 Z" />
@@ -51,7 +55,7 @@ export const Essential50 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-inner-spin-pop ri-has-cutouts" : "ri-hidden")}
         >
         <defs>

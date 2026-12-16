@@ -12,17 +12,21 @@ export const Menu11 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Menu11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 4 1.25 C 2.481 1.25 1.25 2.481 1.25 4 C 1.25 5.519 2.481 6.75 4 6.75 C 5.519 6.75 6.75 5.519 6.75 4 C 6.75 2.481 5.519 1.25 4 1.25 Z M 2.75 4 C 2.75 3.31 3.31 2.75 4 2.75 C 4.69 2.75 5.25 3.31 5.25 4 C 5.25 4.69 4.69 5.25 4 5.25 C 3.31 5.25 2.75 4.69 2.75 4 Z" fillRule="evenodd" clipRule="evenodd" />
@@ -56,7 +60,7 @@ export const Menu11 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-dots-wave" : "ri-hidden")}
         >
         <path d="M 6 12 C 6 13.105 5.105 14 4 14 C 2.895 14 2 13.105 2 12 C 2 10.895 2.895 10 4 10 C 5.105 10 6 10.895 6 12 Z" className="ri-part ri-part-1" />

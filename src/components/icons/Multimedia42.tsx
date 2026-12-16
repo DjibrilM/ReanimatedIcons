@@ -12,17 +12,21 @@ export const Multimedia42 = forwardRef<MotionIconHandle, MotionIconProps>(
       active = false,
       replayKey = 0,
       size = 24,
-      color = "var(--accent)",
-      inactiveColor = "#8E8E93",
+      color,
+      inactiveColor,
+      fromColor,
+      toColor,
       className,
     },
     ref
   ) {
-    const { isActive, keyCount, resolvedColor } = useMotionIconControl(ref, {
-      active,
-      replayKey,
-      color,
-    });
+    const { isActive, keyCount, resolvedFromColor, resolvedToColor } =
+      useMotionIconControl(ref, {
+        active,
+        replayKey,
+        fromColor: fromColor ?? inactiveColor ?? "var(--ri-from-color, #8E8E93)",
+        toColor: toColor ?? color ?? "var(--ri-to-color, var(--accent, #181818))",
+      });
     return (
       <span
         className={cn("ri-icon", className)}
@@ -35,7 +39,7 @@ export const Multimedia42 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: inactiveColor }}
+          style={{ color: resolvedFromColor }}
           className={cn("ri-layer", isActive ? "ri-hidden" : "ri-visible")}
         >
         <path d="M 21.487 1.997 C 21.485 1.582 21.148 1.248 20.734 1.25 C 20.32 1.252 19.985 1.589 19.987 2.003 L 19.996 3.989 C 20 4.798 20.001 5.342 19.956 5.754 L 19.954 5.769 C 19.498 5.267 18.995 4.809 18.451 4.4 C 16.655 3.05 14.42 2.25 12 2.25 C 6.063 2.25 1.25 7.063 1.25 13 C 1.25 18.937 6.063 23.75 12 23.75 C 17.937 23.75 22.75 18.937 22.75 13 C 22.75 12.586 22.414 12.25 22 12.25 C 21.586 12.25 21.25 12.586 21.25 13 C 21.25 18.109 17.109 22.25 12 22.25 C 6.891 22.25 2.75 18.109 2.75 13 C 2.75 7.891 6.891 3.75 12 3.75 C 14.084 3.75 16.004 4.438 17.55 5.6 C 18.049 5.975 18.509 6.399 18.923 6.865 C 18.894 6.869 18.865 6.872 18.834 6.876 C 18.423 6.921 17.879 6.919 17.07 6.916 L 15.084 6.907 C 14.67 6.905 14.332 7.239 14.33 7.654 C 14.329 8.068 14.663 8.405 15.077 8.407 L 17.106 8.416 C 17.861 8.419 18.491 8.422 18.997 8.367 C 19.528 8.309 20.017 8.179 20.442 7.85 C 20.51 7.798 20.575 7.742 20.638 7.684 C 20.744 7.584 20.842 7.477 20.931 7.362 C 21.26 6.937 21.389 6.447 21.447 5.916 C 21.503 5.41 21.5 4.781 21.496 4.026 L 21.487 1.997 Z" />
@@ -50,7 +54,7 @@ export const Multimedia42 = forwardRef<MotionIconHandle, MotionIconProps>(
           viewBox="0 0 24 24"
           fill="currentColor"
           overflow="visible"
-          style={{ color: resolvedColor }}
+          style={{ color: resolvedToColor }}
           className={cn("ri-layer", isActive ? "ri-visible ri-anim-spin-refresh" : "ri-hidden")}
         >
         <path d="M 21.487 1.997 C 21.485 1.582 21.148 1.248 20.734 1.25 C 20.32 1.252 19.985 1.589 19.987 2.003 L 19.996 3.989 C 20 4.798 20.001 5.342 19.956 5.754 L 19.954 5.769 C 19.498 5.267 18.995 4.809 18.451 4.4 C 16.655 3.05 14.42 2.25 12 2.25 C 6.063 2.25 1.25 7.063 1.25 13 C 1.25 18.937 6.063 23.75 12 23.75 C 17.937 23.75 22.75 18.937 22.75 13 C 22.75 12.586 22.414 12.25 22 12.25 C 21.586 12.25 21.25 12.586 21.25 13 C 21.25 18.109 17.109 22.25 12 22.25 C 6.891 22.25 2.75 18.109 2.75 13 C 2.75 7.891 6.891 3.75 12 3.75 C 14.084 3.75 16.004 4.438 17.55 5.6 C 18.049 5.975 18.509 6.399 18.923 6.865 C 18.894 6.869 18.865 6.872 18.834 6.876 C 18.423 6.921 17.879 6.919 17.07 6.916 L 15.084 6.907 C 14.67 6.905 14.332 7.239 14.33 7.654 C 14.329 8.068 14.663 8.405 15.077 8.407 L 17.106 8.416 C 17.861 8.419 18.491 8.422 18.997 8.367 C 19.528 8.309 20.017 8.179 20.442 7.85 C 20.51 7.798 20.575 7.742 20.638 7.684 C 20.744 7.584 20.842 7.477 20.931 7.362 C 21.26 6.937 21.389 6.447 21.447 5.916 C 21.503 5.41 21.5 4.781 21.496 4.026 L 21.487 1.997 Z" className="ri-part ri-part-1" />
