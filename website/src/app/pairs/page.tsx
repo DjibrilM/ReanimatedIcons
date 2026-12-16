@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { AnimatedIcon } from "@/components/AnimatedIcon";
 import { AnimatedPairIcon } from "reanimated-icons/pairs";
 import { useAccentColor } from "@/components/ColorContext";
@@ -24,6 +24,31 @@ export default function PairsPage() {
   const [inspectedPair, setInspectedPair] = useState<IconPairEntry | null>(
     null
   );
+
+  useEffect(() => {
+    const pairParam = new URLSearchParams(window.location.search).get("pair");
+    if (!pairParam) return;
+    const match = ICON_PAIRS.find(
+      (p) => p.id.toLowerCase() === pairParam.toLowerCase()
+    );
+    if (match) {
+      setInspectedPair(match);
+    }
+  }, []);
+
+  const openPairInspector = (pair: IconPairEntry) => {
+    setInspectedPair(pair);
+    window.history.replaceState(
+      null,
+      "",
+      `/pairs?pair=${encodeURIComponent(pair.id)}`
+    );
+  };
+
+  const closePairInspector = () => {
+    setInspectedPair(null);
+    window.history.replaceState(null, "", "/pairs");
+  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { All: ICON_PAIRS.length };
@@ -201,13 +226,13 @@ export default function PairsPage() {
                         aria-label={`Inspect ${pair.name}`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          setInspectedPair(pair);
+                          openPairInspector(pair);
                         }}
                         onKeyDown={(e) => {
                           if (e.key === "Enter" || e.key === " ") {
                             e.preventDefault();
                             e.stopPropagation();
-                            setInspectedPair(pair);
+                            openPairInspector(pair);
                           }
                         }}
                         className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#8E8E93] transition-colors hover:text-[#181818]"
@@ -286,7 +311,7 @@ export default function PairsPage() {
           pair={inspectedPair}
           initialToggled={Boolean(toggledMap[inspectedPair.id])}
           initialStyle={iconStyle}
-          onClose={() => setInspectedPair(null)}
+          onClose={closePairInspector}
         />
       )}
     </div>

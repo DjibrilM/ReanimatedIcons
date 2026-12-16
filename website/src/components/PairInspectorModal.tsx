@@ -84,14 +84,27 @@ export function PairInspectorModal({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#F8F8F8] text-sm font-bold text-[#181818] hover:bg-[#EFEFEF]"
-            aria-label="Close pair inspector"
-          >
-            ✕
-          </button>
+          <div className="flex items-center gap-2">
+            <CopyButton
+              text={
+                typeof window !== "undefined"
+                  ? `${window.location.origin}/pairs?pair=${encodeURIComponent(pair.id)}`
+                  : `https://reanimated-icons.jibrilm.com/pairs?pair=${encodeURIComponent(pair.id)}`
+              }
+              label="Share Link"
+              copiedLabel="Link Copied!"
+              size="sm"
+              variant="gray"
+            />
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#F8F8F8] text-sm font-bold text-[#181818] hover:bg-[#EFEFEF]"
+              aria-label="Close pair inspector"
+            >
+              ✕
+            </button>
+          </div>
         </div>
 
         <div className="grid gap-3 md:grid-cols-12">
