@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { ColorPicker } from "@/components/ColorPicker";
 import { ICON_PAIRS } from "@library/lib/icon-pairs";
 import { cn } from "@/lib/cn";

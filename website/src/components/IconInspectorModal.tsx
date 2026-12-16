@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { ColorPicker } from "@/components/ColorPicker";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
@@ -32,7 +32,12 @@ export function IconInspectorModal({
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [onClose]);
 
   const triggerReplay = () => {
@@ -42,18 +47,18 @@ export function IconInspectorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-3 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[34px] bg-white p-3"
+        className="max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-[26px] bg-white p-2.5 sm:max-h-[90dvh] sm:rounded-[34px] sm:p-3"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-extrabold tracking-tight text-[#181818]">
+        <div className="flex items-start justify-between gap-2 px-2.5 pb-3 pt-2 sm:items-center sm:gap-3 sm:px-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="break-words text-lg font-extrabold tracking-tight text-[#181818] sm:text-xl">
                 {entry.name}
               </h2>
               <span className="rounded-full bg-[#F8F8F8] px-2.5 py-0.5 text-[11px] font-bold text-[#8E8E93]">
@@ -61,13 +66,13 @@ export function IconInspectorModal({
               </span>
             </div>
             {entry.name !== entry.codeName && (
-              <p className="text-xs font-medium text-[#8E8E93]">
+              <p className="truncate text-xs font-medium text-[#8E8E93]">
                 {entry.codeName}
               </p>
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <CopyButton
               text={
                 typeof window !== "undefined"
@@ -90,13 +95,13 @@ export function IconInspectorModal({
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           {/* Left: Interactive Stage */}
           <div className="flex min-w-0 flex-col justify-between gap-3 md:col-span-5">
             <button
               type="button"
               onClick={() => triggerReplay()}
-              className="group flex h-56 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-[26px] bg-[#F8F8F8] transition-colors hover:bg-[#F1F1F1]"
+              className="group flex h-44 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-[26px] bg-[#F8F8F8] transition-colors hover:bg-[#F1F1F1] sm:h-56"
             >
               <AnimatedIcon
                 name={entry.codeName}
@@ -177,7 +182,7 @@ export function IconInspectorModal({
               </p>
             </div>
 
-            <div className="rounded-[24px] bg-[#181818] p-4">
+            <div className="min-w-0 overflow-hidden rounded-[24px] bg-[#181818] p-4">
               <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-white/90">
                 <HighlightedCode
                   code={buildReactSnippet(entry, accentColor)}
@@ -187,7 +192,7 @@ export function IconInspectorModal({
             </div>
 
             {/* Action Buttons */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <CopyButton
                 text={buildReactSnippet(entry, accentColor)}
                 label="Copy React TSX"

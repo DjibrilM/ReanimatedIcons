@@ -30,7 +30,12 @@ export function PairInspectorModal({
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, [onClose]);
 
   const activeCode = toggled ? pair.to.codeName : pair.from.codeName;
@@ -60,31 +65,31 @@ export function PairInspectorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-3 backdrop-blur-xs sm:p-4"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[34px] bg-white p-3"
+        className="max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-x-hidden overflow-y-auto overscroll-contain rounded-[26px] bg-white p-2.5 sm:max-h-[90dvh] sm:rounded-[34px] sm:p-3"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-2">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-xl font-extrabold tracking-tight text-[#181818]">
+        <div className="flex items-start justify-between gap-2 px-2.5 pb-3 pt-2 sm:items-center sm:gap-3 sm:px-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="break-words text-lg font-extrabold tracking-tight text-[#181818] sm:text-xl">
                 {pair.name}
               </h2>
               <span className="rounded-full bg-[#F8F8F8] px-2.5 py-0.5 text-[11px] font-bold text-[#8E8E93]">
                 {pair.category}
               </span>
             </div>
-            <p className="text-xs font-medium text-[#8E8E93]">
+            <p className="truncate text-xs font-medium text-[#8E8E93]">
               {pair.from.label} ({pair.from.codeName}) ↔ {pair.to.label} (
               {pair.to.codeName})
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <CopyButton
               text={
                 typeof window !== "undefined"
@@ -107,13 +112,13 @@ export function PairInspectorModal({
           </div>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           {/* Left: Interactive Stage */}
           <div className="flex min-w-0 flex-col justify-between gap-3 md:col-span-5">
             <button
               type="button"
               onClick={() => setToggled((t) => !t)}
-              className="group flex h-56 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-[26px] bg-[#F8F8F8] transition-colors hover:bg-[#F1F1F1]"
+              className="group flex h-44 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-[26px] bg-[#F8F8F8] transition-colors hover:bg-[#F1F1F1] sm:h-56"
             >
               <AnimatedPairIcon
                 pair={pair}
@@ -198,38 +203,38 @@ export function PairInspectorModal({
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-[20px] bg-[#F8F8F8] p-3.5">
+              <div className="min-w-0 rounded-[20px] bg-[#F8F8F8] p-3.5">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
                   State A
                 </p>
-                <p className="mt-1 text-xs font-bold text-[#181818]">
+                <p className="mt-1 truncate text-xs font-bold text-[#181818]">
                   {pair.from.label}
                 </p>
-                <p className="text-[11px] font-medium text-[#8E8E93]">
+                <p className="truncate text-[11px] font-medium text-[#8E8E93]">
                   {pair.from.codeName}
                 </p>
               </div>
-              <div className="rounded-[20px] bg-[#F8F8F8] p-3.5">
+              <div className="min-w-0 rounded-[20px] bg-[#F8F8F8] p-3.5">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
                   State B
                 </p>
-                <p className="mt-1 text-xs font-bold text-[#181818]">
+                <p className="mt-1 truncate text-xs font-bold text-[#181818]">
                   {pair.to.label}
                 </p>
-                <p className="text-[11px] font-medium text-[#8E8E93]">
+                <p className="truncate text-[11px] font-medium text-[#8E8E93]">
                   {pair.to.codeName}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center justify-between rounded-[20px] bg-[#F8F8F8] px-4 py-2.5 text-xs">
-              <span className="font-bold text-[#8E8E93]">Active Icon</span>
-              <span className="font-bold text-[#181818]">
+            <div className="flex items-center justify-between gap-2 rounded-[20px] bg-[#F8F8F8] px-4 py-2.5 text-xs">
+              <span className="shrink-0 font-bold text-[#8E8E93]">Active Icon</span>
+              <span className="truncate text-right font-bold text-[#181818]">
                 {activeIconName} ({activeCode})
               </span>
             </div>
 
-            <div className="rounded-[24px] bg-[#181818] p-4">
+            <div className="min-w-0 overflow-hidden rounded-[24px] bg-[#181818] p-4">
               <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-white/90">
                 <HighlightedCode code={snippet} language="tsx" />
               </pre>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { cn } from "@/lib/cn";
 
 export interface CategoryPillItem {

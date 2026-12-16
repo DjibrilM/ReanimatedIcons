@@ -16,7 +16,7 @@ export function ColorPicker({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full bg-[#F8F8F8] p-1.5",
+        "inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl bg-[#F8F8F8] p-1.5 sm:rounded-full",
         className
       )}
     >

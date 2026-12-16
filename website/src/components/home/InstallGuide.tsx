@@ -2,10 +2,9 @@
 
 import React, { useState } from "react";
 import { useAccentColor } from "@/components/ColorContext";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import { useHomeDemo } from "@/components/home/HomeDemoContext";
 import { CopyButton } from "@/components/CopyButton";
 import { HighlightedCode } from "@/components/HighlightedCode";
-import type { IconAnimationPreset } from "@library/lib/animations";
 import { cn } from "@/lib/cn";
 
 const PKG_MANAGERS = [
@@ -15,14 +14,10 @@ const PKG_MANAGERS = [
   { id: "bun", label: "bun", cmd: "bun add reanimated-icons" },
 ] as const;
 
-export function InstallGuide({
-  demoIcon = "Essential11",
-  demoAnimation = "home-door",
-}: {
-  demoIcon?: string;
-  demoAnimation?: IconAnimationPreset;
-}) {
+export function InstallGuide({ demoIcon: propDemoIcon }: { demoIcon?: string }) {
   const { accentColor } = useAccentColor();
+  const { selectedDemo } = useHomeDemo();
+  const demoIcon = propDemoIcon ?? selectedDemo.icon;
   const [pkg, setPkg] = useState<(typeof PKG_MANAGERS)[number]["id"]>("pnpm");
 
   const activePkg = PKG_MANAGERS.find((p) => p.id === pkg) ?? PKG_MANAGERS[0];

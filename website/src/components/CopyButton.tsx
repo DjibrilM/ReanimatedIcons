@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
+import React, { useEffect, useReducer, useRef } from "react";
+import { AnimatedIcon } from "@/components/animated-icon/AnimatedIcon";
 import { useAccentColor } from "@/components/ColorContext";
 import { cn } from "@/lib/cn";
 
@@ -23,6 +23,13 @@ const COPY_SPARKLES = [
   { left: "50%", top: "0%", sx: "2px", sy: "-17px", sd: "20ms", size: 8 },
 ];
 
+interface CopyButtonState {
+  copied: boolean;
+  copyCount: number;
+  hovered: boolean;
+  hoverReplay: number;
+}
+
 export function CopyButton({
   text,
   label = "Copy",
@@ -33,10 +40,18 @@ export function CopyButton({
   className,
 }: CopyButtonProps) {
   const { accentColor } = useAccentColor();
-  const [copied, setCopied] = useState(false);
-  const [copyCount, setCopyCount] = useState(0);
-  const [hovered, setHovered] = useState(false);
-  const [hoverReplay, setHoverReplay] = useState(0);
+  const [{ copied, copyCount, hovered, hoverReplay }, dispatch] = useReducer(
+    (prev: CopyButtonState, next: Partial<CopyButtonState>) => ({
+      ...prev,
+      ...next,
+    }),
+    {
+      copied: false,
+      copyCount: 0,
+      hovered: false,
+      hoverReplay: 0,
+    }
+  );
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -48,14 +63,13 @@ export function CopyButton({
   }, []);
 
   const handleCopy = () => {
-    setCopied(true);
-    setCopyCount((c) => c + 1);
+    dispatch({ copied: true, copyCount: copyCount + 1 });
     navigator.clipboard?.writeText(text).catch(() => {});
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
     }
     timerRef.current = window.setTimeout(() => {
-      setCopied(false);
+      dispatch({ copied: false });
       timerRef.current = null;
     }, 1800);
   };
@@ -90,11 +104,10 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      onMouseEnter={() => {
-        setHovered(true);
-        setHoverReplay((k) => k + 1);
-      }}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={() =>
+        dispatch({ hovered: true, hoverReplay: hoverReplay + 1 })
+      }
+      onMouseLeave={() => dispatch({ hovered: false })}
       className={cn(
         "group relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center overflow-visible whitespace-nowrap rounded-full font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95",
         sizeClasses,
