@@ -1,6 +1,6 @@
 # reanimated-icons
 
-467 kinetic SVG motion icons (`reanimated-icons` / `reanimated-icons/motions`) and 77 two-state transition pairs (`reanimated-icons/pairs`), built as self-contained React components with zero runtime dependencies.
+Animated SVG icons (`reanimated-icons` / `reanimated-icons/motions`) and two-state transition pairs (`reanimated-icons/pairs`), built as self-contained React components with zero runtime dependencies.
 
 ## Install
 

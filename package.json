@@ -1,7 +1,7 @@
 {
   "name": "reanimated-icons",
   "version": "0.1.0",
-  "description": "467 kinetic SVG icon pairs (Outline & Fill) and 77 two-state transition pairs with zero runtime dependencies.",
+  "description": "Animated SVG icon pairs (Outline & Fill) and two-state transition pairs with zero runtime dependencies.",
   "type": "module",
   "main": "./dist/motions/index.cjs",
   "module": "./dist/motions/index.js",

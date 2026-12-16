@@ -332,7 +332,7 @@ export const ANIMATION_PRESETS: AnimationPresetMeta[] = [
   {
     id: "media-bounce",
     label: "Media Bounce",
-    description: "Kinetic playback squash-and-stretch",
+    description: "Expressive playback squash-and-stretch",
   },
   {
     id: "shop-bag",

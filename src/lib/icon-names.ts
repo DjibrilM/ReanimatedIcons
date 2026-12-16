@@ -1,5 +1,5 @@
 /**
- * Human-readable semantic names for the 467 icons in the library,
+ * Human-readable semantic names for the icons in the library,
  * derived from visual inspection of the icon sheets.
  */
 export const SEMANTIC_ICON_NAMES: Record<string, string> = {
