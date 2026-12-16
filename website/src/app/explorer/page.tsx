@@ -6,6 +6,7 @@ import { useAccentColor } from "@/components/ColorContext";
 import { IconInspectorModal } from "@/components/IconInspectorModal";
 import { ScrollableCategoryBar } from "@/components/ScrollableCategoryBar";
 import {
+  ICON_BY_CODE,
   ICON_CATALOG,
   ICON_CATEGORIES,
   type IconEntry,
@@ -24,6 +25,33 @@ export default function ExplorerPage() {
   const [globalReplay, setGlobalReplay] = useState(0);
   const [inspected, setInspected] = useState<IconEntry | null>(null);
   const replayTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const iconParam = new URLSearchParams(window.location.search).get("icon");
+    if (!iconParam) return;
+    const match =
+      ICON_BY_CODE[iconParam] ??
+      ICON_CATALOG.find(
+        (i) => i.codeName.toLowerCase() === iconParam.toLowerCase()
+      );
+    if (match) {
+      setInspected(match);
+    }
+  }, []);
+
+  const openInspector = (entry: IconEntry) => {
+    setInspected(entry);
+    window.history.replaceState(
+      null,
+      "",
+      `/explorer?icon=${encodeURIComponent(entry.codeName)}`
+    );
+  };
+
+  const closeInspector = () => {
+    setInspected(null);
+    window.history.replaceState(null, "", "/explorer");
+  };
 
   useEffect(() => {
     return () => {
@@ -183,7 +211,7 @@ export default function ExplorerPage() {
                       curr === icon.codeName ? null : curr
                     )
                   }
-                  onClick={() => setInspected(icon)}
+                  onClick={() => openInspector(icon)}
                   className="group flex cursor-pointer flex-col items-center justify-between gap-2.5 rounded-[22px] bg-[#F8F8F8] p-4 text-center transition-colors hover:bg-[#F0F0F0]"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-white">
@@ -244,7 +272,7 @@ export default function ExplorerPage() {
       {inspected && (
         <IconInspectorModal
           entry={inspected}
-          onClose={() => setInspected(null)}
+          onClose={closeInspector}
         />
       )}
     </div>
