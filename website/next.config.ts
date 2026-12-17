@@ -5,6 +5,7 @@ const libraryRoot = path.resolve(__dirname, "..");
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  transpilePackages: ["reanimated-icons"],
   eslint: {
     ignoreDuringBuilds: true,
   },
