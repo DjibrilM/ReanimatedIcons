@@ -83,7 +83,8 @@ export type IconAnimationPreset =
   | "face-scan-frown"
   | "sunrise-mountain"
   | "head-shake"
-  | "phone-rung-shake";
+  | "phone-rung-shake"
+  | "fire-burn";
 
 export interface AnimationPresetMeta {
   id: IconAnimationPreset;
@@ -591,6 +592,11 @@ export const ANIMATION_PRESETS: AnimationPresetMeta[] = [
     label: "Phone Rung Shake",
     description: "Mobile phone frame transitions from outline to solid with a rapid ringing vibration shake",
   },
+  {
+    id: "fire-burn",
+    label: "Fire Burn",
+    description: "Flame ignites from the base with organic flicker, dancing inner core, and rising embers",
+  },
 ];
 
 export const PRESET_MAP: Record<IconAnimationPreset, AnimationPresetMeta> =
@@ -891,6 +897,7 @@ const VISUAL_INTENT_MAP: Record<string, IconAnimationPreset> = {
   Call4: "mute-shake",
   Call5: "slash-strike",
   Phone: "phone-rung-shake",
+  Fire: "fire-burn",
 
   // ── Multimedia (visually verified from multimedia_call_text.svg.png) ────────
   Multimedia1: "shutter-snap",
