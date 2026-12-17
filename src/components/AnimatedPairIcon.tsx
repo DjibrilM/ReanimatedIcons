@@ -1304,14 +1304,18 @@ function MorphingPeoplePair({
     );
   }
 
-  // 4. User Verification (✓ ↔ ×): person anchored, checkmark draws in with nod / cross slashes in with shake
-  const entry = ICON_BY_CODE["Users8"];
-  if (!entry) return null;
-  const paths = iconStyle === "outline" ? entry.outlinePaths : entry.solidPaths;
-  const person =
+  // 4. User Verification (✓ ↔ ×): person anchored, Users8 (✓) ↔ Users7 (×) with matching cutouts
+  const verifiedEntry = ICON_BY_CODE["Users8"];
+  const blockedEntry = ICON_BY_CODE["Users7"];
+  if (!verifiedEntry || !blockedEntry) return null;
+  const verifiedPaths =
     iconStyle === "outline"
-      ? [paths[0], paths[2]].filter(Boolean)
-      : [paths[0], paths[1]].filter(Boolean);
+      ? verifiedEntry.outlinePaths
+      : verifiedEntry.solidPaths;
+  const blockedPaths =
+    iconStyle === "outline"
+      ? blockedEntry.outlinePaths
+      : blockedEntry.solidPaths;
 
   const showCheck = !toggled;
   const showCross = toggled;
@@ -1338,14 +1342,107 @@ function MorphingPeoplePair({
         className={animClass}
         style={{ overflow: "visible" }}
       >
-        {renderSvgPaths(person)}
+        <g
+          style={{
+            opacity: showCheck ? 1 : 0,
+            transform: showCheck ? "scale(1)" : "scale(0.95)",
+            transformOrigin: "12px 12px",
+            transition:
+              "opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          {renderSvgPaths(verifiedPaths)}
+        </g>
 
-        {/* Verified checkmark draws in left-to-right */}
+        <g
+          style={{
+            opacity: showCross ? 1 : 0,
+            transform: showCross
+              ? "translateX(-1px) scale(1)"
+              : "translateX(-1px) scale(0.95)",
+            transformOrigin: "12px 12px",
+            transition:
+              "opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1)",
+          }}
+        >
+          {renderSvgPaths(blockedPaths)}
+        </g>
+      </svg>
+    </span>
+  );
+}
+
+const PIN_SOLID_BODY =
+  "M 12 0.25 C 7.117 0.25 3.25 4.493 3.25 9.609 C 3.25 11.249 4.065 13.181 5.091 14.995 C 6.133 16.837 7.463 18.676 8.629 20.163 L 8.668 20.213 C 9.237 20.939 9.722 21.557 10.192 21.984 C 10.705 22.45 11.271 22.755 12 22.755 C 12.729 22.755 13.295 22.45 13.808 21.984 C 14.278 21.557 14.763 20.939 15.332 20.213 L 15.371 20.163 C 16.537 18.676 17.867 16.837 18.909 14.995 C 19.935 13.181 20.75 11.249 20.75 9.609 C 20.75 4.493 16.883 0.25 12 0.25 Z";
+
+const PIN_OUTLINE_BODY =
+  "M 12 0.25 C 7.117 0.25 3.25 4.493 3.25 9.609 C 3.25 11.249 4.065 13.181 5.091 14.995 C 6.133 16.837 7.463 18.676 8.629 20.163 L 8.668 20.213 C 9.237 20.939 9.722 21.557 10.192 21.984 C 10.705 22.45 11.271 22.755 12 22.755 C 12.729 22.755 13.295 22.45 13.808 21.984 C 14.278 21.557 14.763 20.939 15.332 20.213 L 15.371 20.163 C 16.537 18.676 17.867 16.837 18.909 14.995 C 19.935 13.181 20.75 11.249 20.75 9.609 C 20.75 4.493 16.883 0.25 12 0.25 Z M 4.75 9.609 C 4.75 5.216 8.047 1.75 12 1.75 C 15.953 1.75 19.25 5.216 19.25 9.609 C 19.25 10.835 18.61 12.476 17.604 14.256 C 16.614 16.006 15.334 17.779 14.191 19.238 C 13.572 20.027 13.164 20.543 12.799 20.874 C 12.466 21.176 12.244 21.255 12 21.255 C 11.756 21.255 11.534 21.176 11.201 20.874 C 10.836 20.543 10.428 20.027 9.809 19.238 C 8.666 17.779 7.386 16.006 6.396 14.256 C 5.39 12.476 4.75 10.835 4.75 9.609 Z";
+
+function MorphingPinPair({
+  pairId,
+  toggled,
+  iconStyle,
+  size,
+  color,
+  className,
+}: {
+  pairId: "pin-add-remove" | "pin-verify-cancel";
+  toggled: boolean;
+  iconStyle: "solid" | "outline";
+  size: number;
+  color: string;
+  className?: string;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const hasInteracted = useHasInteracted(toggled);
+  const maskId = `ri-pin-pair-${uid}`;
+  const isSolid = iconStyle === "solid";
+  const innerStroke = isSolid ? "black" : "currentColor";
+
+  const renderInner = () => {
+    if (pairId === "pin-add-remove") {
+      return (
+        <>
+          <line
+            x1="9"
+            y1="10"
+            x2="15"
+            y2="10"
+            stroke={innerStroke}
+            strokeWidth="1.65"
+            strokeLinecap="round"
+          />
+          <line
+            x1="12"
+            y1="7"
+            x2="12"
+            y2="13"
+            stroke={innerStroke}
+            strokeWidth="1.65"
+            strokeLinecap="round"
+            style={{
+              transformOrigin: "12px 10px",
+              transition:
+                "transform 380ms cubic-bezier(0.34, 1.5, 0.64, 1), opacity 200ms ease",
+              transform: toggled
+                ? "rotate(90deg) scaleY(0)"
+                : "rotate(0deg) scaleY(1)",
+              opacity: toggled ? 0 : 1,
+            }}
+          />
+        </>
+      );
+    }
+
+    const showCheck = !toggled;
+    const showCross = toggled;
+    return (
+      <>
         <path
-          d="M 14.8 17.3 L 16.8 19.2 L 21.1 14.1"
+          d="M 8.9 10.1 L 11.1 12.1 L 15.1 7.8"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.55"
+          stroke={innerStroke}
+          strokeWidth="1.65"
           strokeLinecap="round"
           strokeLinejoin="round"
           pathLength={100}
@@ -1356,15 +1453,13 @@ function MorphingPeoplePair({
             transitionDelay: showCheck ? "70ms" : "0ms",
           }}
         />
-
-        {/* Blocked cross slashes in staggered */}
         <line
-          x1="15.9"
-          y1="15.3"
-          x2="20.3"
-          y2="19.7"
-          stroke="currentColor"
-          strokeWidth="1.55"
+          x1="9.6"
+          y1="7.6"
+          x2="14.4"
+          y2="12.4"
+          stroke={innerStroke}
+          strokeWidth="1.65"
           strokeLinecap="round"
           pathLength={100}
           className="ri-shield-stroke"
@@ -1375,12 +1470,12 @@ function MorphingPeoplePair({
           }}
         />
         <line
-          x1="20.3"
-          y1="15.3"
-          x2="15.9"
-          y2="19.7"
-          stroke="currentColor"
-          strokeWidth="1.55"
+          x1="14.4"
+          y1="7.6"
+          x2="9.6"
+          y2="12.4"
+          stroke={innerStroke}
+          strokeWidth="1.65"
           strokeLinecap="round"
           pathLength={100}
           className="ri-shield-stroke"
@@ -1390,6 +1485,58 @@ function MorphingPeoplePair({
             transitionDelay: showCross ? "130ms" : "0ms",
           }}
         />
+      </>
+    );
+  };
+
+  return (
+    <span
+      className={cn(
+        "relative inline-flex shrink-0 items-center justify-center",
+        className
+      )}
+      style={{ width: size, height: size, color }}
+      aria-hidden="true"
+    >
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        className={
+          !hasInteracted
+            ? undefined
+            : toggled
+            ? "ri-shield-deny"
+            : "ri-shield-approve"
+        }
+        style={{ overflow: "visible" }}
+      >
+        {isSolid ? (
+          <>
+            <defs>
+              <mask id={maskId}>
+                <rect x="-6" y="-6" width="36" height="36" fill="white" />
+                {renderInner()}
+              </mask>
+            </defs>
+            <path
+              d={PIN_SOLID_BODY}
+              fill="currentColor"
+              mask={`url(#${maskId})`}
+            />
+          </>
+        ) : (
+          <>
+            <path
+              d={PIN_OUTLINE_BODY}
+              fill="currentColor"
+              fillRule="evenodd"
+              clipRule="evenodd"
+            />
+            {renderInner()}
+          </>
+        )}
       </svg>
     </span>
   );
@@ -1549,6 +1696,20 @@ export const AnimatedPairIcon = forwardRef<
   ) {
     return (
       <MorphingPeoplePair
+        pairId={pair.id}
+        toggled={internalToggled}
+        iconStyle={iconStyle}
+        size={size}
+        color={activeColor}
+        className={cn("transition-colors duration-300", className)}
+      />
+    );
+  }
+
+  // 1e. Map Pin choreography (anchored pin, + ↔ − collapse and ✓ ↔ × inside)
+  if (pair.id === "pin-add-remove" || pair.id === "pin-verify-cancel") {
+    return (
+      <MorphingPinPair
         pairId={pair.id}
         toggled={internalToggled}
         iconStyle={iconStyle}

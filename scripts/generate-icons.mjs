@@ -542,10 +542,12 @@ ${paths.map((p) => `      ${pathAttrs(p)}`).join("\n")}
   }
 }
 
-if (fs.existsSync(path.join(iconsDir, "Phone.tsx")) && !codes.includes("Phone")) {
-  animatedExports.push(`export { Phone } from "./Phone";`);
-  animatedExports.sort();
+for (const customCode of ["Fire", "Phone"]) {
+  if (fs.existsSync(path.join(iconsDir, `${customCode}.tsx`)) && !codes.includes(customCode)) {
+    animatedExports.push(`export { ${customCode} } from "./${customCode}";`);
+  }
 }
+animatedExports.sort();
 
 fs.writeFileSync(
   path.join(iconsDir, "index.ts"),

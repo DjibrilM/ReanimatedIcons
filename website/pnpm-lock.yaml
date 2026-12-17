@@ -21,8 +21,8 @@ importers:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
       reanimated-icons:
-        specifier: ^0.1.2
-        version: 0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.1.4
+        version: 0.1.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       tailwind-merge:
         specifier: ^3.3.1
         version: 3.7.3
@@ -542,8 +542,8 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
-  reanimated-icons@0.1.3:
-    resolution: {integrity: sha512-bfXKCTup+PXCmEXGNYJySnCY+K2wGzEnbak2htoe4cHtv3ntlaVTSWVGtpBa9fuNi7qYzyyzJZn/dlcSX6i1Dg==}
+  reanimated-icons@0.1.4:
+    resolution: {integrity: sha512-kyqhGkP6e+mre7mQRV0pGKpPDQv2GhYq0Adwfokcy1BHRoy7wiS0onBRPQ5DJwP202shOplRtDBgGabudTdhfw==}
     peerDependencies:
       react: '>=18.0.0'
       react-dom: '>=18.0.0'
@@ -964,7 +964,7 @@ snapshots:
 
   react@19.3.1: {}
 
-  reanimated-icons@0.1.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  reanimated-icons@0.1.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)

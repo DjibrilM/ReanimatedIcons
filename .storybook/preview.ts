@@ -5,7 +5,7 @@ const preview: Preview = {
   parameters: {
     options: {
       storySort: {
-        order: ["Explorer", ["Motion Icons", "Pairs"], "Motions", "Components"],
+        order: ["Explorer", ["Motion Icons", "Pairs", "Periodic"], "Motions", "Components"],
       },
     },
     controls: {

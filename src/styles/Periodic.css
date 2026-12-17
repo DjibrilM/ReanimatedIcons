@@ -1,0 +1,116 @@
+@keyframes riPeriodicCarDrive {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-0.8px) rotate(-1.2deg); }
+  75%      { transform: translateY(0.4px) rotate(1deg); }
+}
+
+@keyframes riPeriodicSpeedLine {
+  0%   { transform: translateX(4px); opacity: 0; }
+  35%  { opacity: 0.9; }
+  100% { transform: translateX(-5px); opacity: 0; }
+}
+
+@keyframes riPeriodicPhoneRing {
+  0%, 100% { transform: rotate(0deg); }
+  15%      { transform: rotate(-10deg); }
+  30%      { transform: rotate(10deg); }
+  45%      { transform: rotate(-8deg); }
+  60%      { transform: rotate(8deg); }
+  75%      { transform: rotate(-4deg); }
+}
+
+@keyframes riPeriodicWavePulse {
+  0%   { transform: scale(0.75); opacity: 0; }
+  40%  { opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes riPeriodicLinePulse {
+  0%, 100% { opacity: 0.35; transform: scaleX(0.75); }
+  50%      { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes riPeriodicTrashShake {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-6deg); }
+  75%      { transform: rotate(6deg); }
+}
+
+@keyframes riPeriodicBarShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes riPeriodicFailShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  18%      { transform: translateX(-2.4px) rotate(-5deg); }
+  38%      { transform: translateX(2.4px) rotate(5deg); }
+  58%      { transform: translateX(-1.6px) rotate(-3deg); }
+  78%      { transform: translateX(1px) rotate(1.5deg); }
+}
+
+@keyframes riPeriodicShieldScan {
+  0%, 100% { transform: translateY(-4.5px); opacity: 0.35; }
+  50%      { transform: translateY(5px); opacity: 1; }
+}
+
+.ri-periodic-car-drive {
+  transform-origin: 12px 15px;
+  animation: riPeriodicCarDrive 420ms ease-in-out infinite;
+}
+
+.ri-periodic-speed-1 {
+  animation: riPeriodicSpeedLine 620ms linear infinite;
+}
+
+.ri-periodic-speed-2 {
+  animation: riPeriodicSpeedLine 620ms linear 260ms infinite;
+}
+
+.ri-periodic-phone-ring {
+  transform-origin: 12px 12px;
+  animation: riPeriodicPhoneRing 750ms ease-in-out infinite;
+}
+
+.ri-periodic-wave-1 {
+  transform-origin: 14px 10px;
+  animation: riPeriodicWavePulse 950ms ease-out infinite;
+}
+
+.ri-periodic-wave-2 {
+  transform-origin: 14px 10px;
+  animation: riPeriodicWavePulse 950ms ease-out 280ms infinite;
+}
+
+.ri-periodic-line-1 {
+  transform-origin: 7px 9px;
+  animation: riPeriodicLinePulse 900ms ease-in-out infinite;
+}
+
+.ri-periodic-line-2 {
+  transform-origin: 7px 13px;
+  animation: riPeriodicLinePulse 900ms ease-in-out 200ms infinite;
+}
+
+.ri-periodic-line-3 {
+  transform-origin: 7px 17px;
+  animation: riPeriodicLinePulse 900ms ease-in-out 400ms infinite;
+}
+
+.ri-periodic-trash-shake {
+  transform-origin: 12px 14px;
+  animation: riPeriodicTrashShake 460ms ease-in-out infinite;
+}
+
+.ri-periodic-bar-shimmer {
+  animation: riPeriodicBarShimmer 950ms ease-in-out infinite;
+}
+
+.ri-periodic-failed {
+  transform-origin: 12px 12px;
+  animation: riPeriodicFailShake 520ms cubic-bezier(0.36, 0, 0.3, 1) both;
+}
+
+.ri-periodic-shield-scan {
+  animation: riPeriodicShieldScan 1050ms ease-in-out infinite;
+}

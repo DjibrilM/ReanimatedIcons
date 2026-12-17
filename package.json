@@ -1,6 +1,6 @@
 {
   "name": "reanimated-icons",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "description": "Animated SVG icon pairs (Outline & Fill) and two-state transition pairs with zero runtime dependencies.",
   "homepage": "https://reanimated-icons.jibrilm.com/",
   "type": "module",
@@ -22,6 +22,11 @@
       "types": "./dist/pairs/index.d.ts",
       "import": "./dist/esm/pairs/index.js",
       "require": "./dist/cjs/pairs/index.cjs"
+    },
+    "./periodic": {
+      "types": "./dist/periodic/index.d.ts",
+      "import": "./dist/esm/periodic/index.js",
+      "require": "./dist/cjs/periodic/index.cjs"
     },
     "./styles.css": "./dist/styles.css",
     "./motions.css": "./dist/styles.css"

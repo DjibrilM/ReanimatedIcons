@@ -65,3 +65,25 @@ export interface PairIconHandle {
   /** Returns whether the pair is currently in State B */
   isToggled: () => boolean;
 }
+
+export type PeriodicIconPhase = "initial" | "loading" | "completed" | "failed";
+
+export interface PeriodicIconProps {
+  /** Current lifecycle phase of the periodic icon */
+  phase?: PeriodicIconPhase;
+  /** Icon width/height in px */
+  size?: number;
+  /** Primary color (used for loading & completed unless overridden) */
+  color?: string;
+  /** Color during the initial phase */
+  initialColor?: string;
+  /** Color during the loading phase */
+  loadingColor?: string;
+  /** Color during the completed phase */
+  completedColor?: string;
+  /** Color during the failed phase */
+  failedColor?: string;
+  /** Optional per-phase color map override */
+  phaseColors?: Partial<Record<PeriodicIconPhase, string>>;
+  className?: string;
+}
