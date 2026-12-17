@@ -77,6 +77,7 @@ export default [
     input: {
       "motions/index": "src/motions/index.ts",
       "pairs/index": "src/pairs/index.ts",
+      "periodic/index": "src/periodic/index.ts",
     },
     external,
     onwarn,
@@ -114,4 +115,5 @@ export default [
   },
   createDtsBundle("src/motions/index.ts", "motions/index"),
   createDtsBundle("src/pairs/index.ts", "pairs/index"),
+  createDtsBundle("src/periodic/index.ts", "periodic/index"),
 ];

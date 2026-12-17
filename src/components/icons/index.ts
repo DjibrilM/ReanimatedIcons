@@ -227,6 +227,7 @@ export { FilesContent77 } from "./FilesContent77";
 export { FilesContent78 } from "./FilesContent78";
 export { FilesContent8 } from "./FilesContent8";
 export { FilesContent9 } from "./FilesContent9";
+export { Fire } from "./Fire";
 export { LikeSupport1 } from "./LikeSupport1";
 export { LikeSupport10 } from "./LikeSupport10";
 export { LikeSupport11 } from "./LikeSupport11";
